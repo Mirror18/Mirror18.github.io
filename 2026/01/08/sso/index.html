@@ -1,0 +1,1138 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="单点认证是什么, Mirror&#39;s blog">
+    <meta name="description" content="来源：个人学习笔记（SSO 概念参考 OAuth 2.0 RFC 6749 https://datatracker.ietf.org/doc/html/rfc6749 与 CAS 官方 https://apereo.github.io/ca">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>单点认证是什么 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-2.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">单点认证是什么</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E8%AE%A4%E8%AF%81/">
+                                <span class="chip bg-color">认证</span>
+                            </a>
+                        
+                            <a href="/tags/SSO/">
+                                <span class="chip bg-color">SSO</span>
+                            </a>
+                        
+                            <a href="/tags/OAuth2/">
+                                <span class="chip bg-color">OAuth2</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%90%8E%E7%AB%AF/" class="post-category">
+                                后端
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-01-08
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    901
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    3 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>来源：个人学习笔记（SSO 概念参考 OAuth 2.0 RFC 6749 <a target="_blank" rel="noopener" href="https://datatracker.ietf.org/doc/html/rfc6749">https://datatracker.ietf.org/doc/html/rfc6749</a> 与 CAS 官方 <a target="_blank" rel="noopener" href="https://apereo.github.io/cas/%EF%BC%89">https://apereo.github.io/cas/）</a></p>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li><strong>单点登录（SSO, Single Sign-On）</strong>：用户只需登录一次，就能访问多个相互信任的应用系统，避免在每个系统重复输入账号密码。</li>
+<li>SSO 解决的是「一次认证、多处信任」的问题，核心是<strong>认证与鉴权分离</strong>——认证中心负责证明”你是谁”，各业务系统信任认证中心签发的凭证。</li>
+<li>常见实现：CAS（中央认证服务）、OAuth2 &#x2F; OpenID Connect、SAML、JWT Token 共享、Sa-Token 的 SSO 模式。</li>
+<li>落地的关键不是协议本身，而是<strong>信任边界</strong>：哪些系统共享一个会话、凭证如何传递与校验、登出时如何同步失效。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="一、为什么需要-SSO"><a href="#一、为什么需要-SSO" class="headerlink" title="一、为什么需要 SSO"></a>一、为什么需要 SSO</h3><p>当一个系统拆分成多个应用（门户、用户中心、报表、工作流……）后，如果每个应用都要求独立登录，用户体验差且密码管理混乱。SSO 的思路是抽出一个<strong>认证中心</strong>，所有应用都跳转到它完成登录，登录成功后认证中心签发凭证，各应用凭凭证免登录进入。</p>
+<p>典型的企业微服务落地里：<code>auth</code> 模块就是那个「认证中心」，负责证明”你是谁”并签发 Token；<code>gateway</code> 在入口统一校验 Token；<code>user/system</code> 提供用户、角色、菜单等授权数据。</p>
+<h3 id="二、SSO-的核心概念"><a href="#二、SSO-的核心概念" class="headerlink" title="二、SSO 的核心概念"></a>二、SSO 的核心概念</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>认证（Authentication）</td>
+<td>证明”你是谁”，如密码、短信、扫码</td>
+</tr>
+<tr>
+<td>授权（Authorization）</td>
+<td>证明”你能干什么”，如角色、权限、菜单</td>
+</tr>
+<tr>
+<td>凭证（Token&#x2F;Ticket）</td>
+<td>认证通过后签发的可信标识，如 JWT、CAS Ticket</td>
+</tr>
+<tr>
+<td>信任边界</td>
+<td>哪些系统共享认证中心、凭证如何被信任</td>
+</tr>
+</tbody></table></div>
+<p>关键认知：<strong>认证、会话、授权、单点登录、OAuth2 是不同的问题</strong>。Token 只是凭证载体，不等于完整安全体系。</p>
+<h3 id="三、常见-SSO-实现方式"><a href="#三、常见-SSO-实现方式" class="headerlink" title="三、常见 SSO 实现方式"></a>三、常见 SSO 实现方式</h3><ol>
+<li><strong>CAS（Central Authentication Service）</strong>：经典 SSO 协议，浏览器跳转 + Ticket 换取用户信息，适合企业内部多系统。</li>
+<li><strong>OAuth2 + OpenID Connect</strong>：OAuth2 解决”第三方授权委托”，OIDC 在其上加了一层身份认证，适合对外开放平台。</li>
+<li><strong>SAML</strong>：基于 XML 的跨域单点登录，常见于企业级（如对接 Office365、Salesforce）。</li>
+<li><strong>JWT 共享</strong>：认证中心签发 JWT，各服务用同一公钥验签，无状态、适合微服务。</li>
+<li><strong>Sa-Token SSO</strong>：轻量级 Java 权限框架，提供登录会话、踢人下线、SSO 集成等开箱能力。</li>
+</ol>
+<h3 id="四、落地的关键权衡"><a href="#四、落地的关键权衡" class="headerlink" title="四、落地的关键权衡"></a>四、落地的关键权衡</h3><ul>
+<li><strong>有状态 vs 无状态</strong>：Session（有状态，服务端存会话，易注销但需共享存储如 Redis）vs JWT（无状态，客户端存凭证，易扩展但注销&#x2F;续期麻烦）。</li>
+<li><strong>网关校验 vs 服务端校验</strong>：网关可做统一粗粒度校验，但服务仍需做业务与数据权限，内部调用不能裸奔。</li>
+<li><strong>踢下线 &#x2F; 续期 &#x2F; 多端登录</strong>：三者之间存在明确取舍，选型取决于业务对安全与体验的要求。</li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>当前目标是「搞一个大而全的系统给自己」，SSO 是第一步要理清的地基。但<strong>不要一开始就上重协议</strong>（如完整 CAS&#x2F;SAML），先明确：单机自用 → 用简单 JWT + Redis 会话即可；多系统集成 → 再引入 OAuth2 &#x2F; Sa-Token SSO。</li>
+<li>优先理解现有实现（Spring Security OAuth + Redis TokenStore），再决定是否替换为更现代的技术栈（如 Spring Authorization Server、Sa-Token）。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/01/08/sso/">https://mirror18.github.io/2026/01/08/sso/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E8%AE%A4%E8%AF%81/">
+                                    <span class="chip bg-color">认证</span>
+                                </a>
+                            
+                                <a href="/tags/SSO/">
+                                    <span class="chip bg-color">SSO</span>
+                                </a>
+                            
+                                <a href="/tags/OAuth2/">
+                                    <span class="chip bg-color">OAuth2</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/04/18/zookeeper/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="zookeeper">
+                        
+                        <span class="card-title">zookeeper</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-04-18
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/docker/">
+                        <span class="chip bg-color">docker</span>
+                    </a>
+                    
+                    <a href="/tags/zookeeper/">
+                        <span class="chip bg-color">zookeeper</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E5%8D%8F%E8%B0%83/">
+                        <span class="chip bg-color">分布式协调</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2025/12/25/algolia-search/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-5.svg" class="responsive-img" alt="Algolia 全文搜索引擎">
+                        
+                        <span class="card-title">Algolia 全文搜索引擎</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2025-12-25
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%90%8E%E7%AB%AF/" class="post-category">
+                                    后端
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E/">
+                        <span class="chip bg-color">搜索引擎</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%85%A8%E6%96%87%E6%90%9C%E7%B4%A2/">
+                        <span class="chip bg-color">全文搜索</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

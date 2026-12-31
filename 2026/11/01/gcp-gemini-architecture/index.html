@@ -1,0 +1,1385 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Google Cloud Gemini 免费与收费线路架构与踩坑实战, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+账户与赠金边界完全隔离：Google Cloud 的 $300 赠金无法抵扣 Google AI Studio（Gemini API）的调用，只能用于 Vertex AI（Google 自有模型）；未绑卡的免费项目绝不能绑结算。
+">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Google Cloud Gemini 免费与收费线路架构与踩坑实战 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-6.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Google Cloud Gemini 免费与收费线路架构与踩坑实战</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/AI-%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
+                                <span class="chip bg-color">AI 大模型</span>
+                            </a>
+                        
+                            <a href="/tags/Google-Cloud/">
+                                <span class="chip bg-color">Google Cloud</span>
+                            </a>
+                        
+                            <a href="/tags/Vertex-AI/">
+                                <span class="chip bg-color">Vertex AI</span>
+                            </a>
+                        
+                            <a href="/tags/LiteLLM/">
+                                <span class="chip bg-color">LiteLLM</span>
+                            </a>
+                        
+                            <a href="/tags/DeepSeek-Harness/">
+                                <span class="chip bg-color">DeepSeek Harness</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BD%91%E5%85%B3%E5%8D%8F%E8%AE%AE%E7%BF%BB%E8%AF%91/">
+                                <span class="chip bg-color">网关协议翻译</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                运维
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-11-01
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    12 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li><strong>账户与赠金边界完全隔离</strong>：Google Cloud 的 $300 赠金无法抵扣 Google AI Studio（Gemini API）的调用，只能用于 Vertex AI（Google 自有模型）；未绑卡的免费项目绝不能绑结算。</li>
+<li><strong>官方生成代码与实际环境存在重大冲突</strong>：Google 控制台生成的 Python&#x2F;cURL 示例使用 <code>location=&quot;us-central1&quot;</code> 针对当前项目必然报 <strong>404 NOT_FOUND</strong>；实测文本模型必须使用多区域 <strong><code>location=&quot;us&quot;</code></strong>，图像模型必须使用 <strong><code>location=&quot;global&quot;</code></strong>。</li>
+<li><strong>宣传可用模型 vs 实测可用模型差异</strong>：官方文档与控制台概览宣称支持 pro 系列与 omni，但实测在 Vertex $300 赠金线下，<code>gemini-2.5-pro</code>、<code>gemini-3.5-pro</code>、<code>gemini-3.8-pro</code>、<code>gemini-3.1-pro-preview</code>、<code>gemini-omni</code> 全部 404；实测真正可用且吃赠金的只有 4 个文本模型（<code>gemini-3.8-flash</code>、<code>gemini-3.5-flash</code>、<code>gemini-3.5-flash-lite</code>、<code>gemini-4-argon</code>）与 1 个图像模型（<code>gemini-2.5-flash-image</code> 即 Nano Banana）。</li>
+<li><strong>协议转换与网关适配边界深度踩坑（Git 历史经验）</strong>：自研与成熟网关在承接 Claude Code &#x2F; DSH 客户端请求转换为 Gemini 原生协议时，存在四大关键语法差异：不能回显带 thought 签名的 <code>functionCall</code>、不能以 <code>model</code> 角色轮次收尾、流式中断必须补发 <code>message_stop</code>，以及 DSH 习惯请求不带 <code>/v1</code> 前缀的路由。</li>
+<li><strong>客户端与网关必须保持名称单向权威</strong>：DSH 等客户端配置的默认模型如果未在 LiteLLM 网关（<code>127.0.0.1:4000</code>）映射，会在起手握手时直接报 <code>400 Invalid model name</code>。客户端改动 profile 后必须重启 host 才能加载新 patch。</li>
+<li><strong>沙箱环境下的假死与真实验证</strong>：在 AI Agent 的 bwrap 沙箱（<code>--unshare-pid</code>）下运行 <code>systemctl --user</code> 会误报连接总线失败、<code>pgrep</code> 无法看到宿主进程，不能据此误判服务宕机；必须通过 <code>curl http://127.0.0.1:4000/health/liveliness</code> 及接口响应头进行端到端黑盒验证。</li>
+</ol>
+<hr>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="一、-整体调用架构演进历史"><a href="#一、-整体调用架构演进历史" class="headerlink" title="一、 整体调用架构演进历史"></a>一、 整体调用架构演进历史</h3><p>整个环境的演进经历了两大阶段（通过 Git 提交历史清晰追溯）：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">【阶段一：自研 Python 原生双网关（已作为完备备用保留）】
+             gateway_ctl.sh 控制脚本
+            /                       \
+   127.0.0.1:28471 (Free)     127.0.0.1:28472 (Paid)
+   [AI Studio AIza Key]       [Express AQ. Key - 独立计费]
+            \                       /
+             共享底层内核: gemini.py (统一重试/熔断/降级)
+
+                           │
+                           ▼ 演进升级
+
+【阶段二：生产级成熟网关架构（LiteLLM + 赠金 Vertex 接管）】
+[客户端调用 (DSH Web / cc-switch / Claude Code / Python 脚本)]
+                         |
+                         v
+             LiteLLM 网关 (127.0.0.1:4000)
+                         |
+       +-----------------+-----------------+
+       v                                   v
+【免费线 (Free)】                     【收费线 (Paid - 消耗 $300 赠金)】
+Gemini API (AI Studio)             Vertex AI (Google Cloud)
+- 项目: mirror-gemini-free-2026     - 项目: project-ed469486-a8df-48fd-9e3
+- 认证: AIzaSy... API Key           - 认证: 服务账号 ADC (.vertex-sa.json)
+- 端点: generativelanguage...       - 端点: aiplatform.us.rep.googleapis.com
+- 模型: gemini-3.5-flash            - 模型: 3.8-flash / 3.5-flash / 4-argon
+- 计费: 免费层，永不吃卡             - 计费: 扣 $300 Free Trial 赠金<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h3 id="二、-Git-历史沉淀：自研网关与协议转换深度踩坑记录"><a href="#二、-Git-历史沉淀：自研网关与协议转换深度踩坑记录" class="headerlink" title="二、 Git 历史沉淀：自研网关与协议转换深度踩坑记录"></a>二、 Git 历史沉淀：自研网关与协议转换深度踩坑记录</h3><p>在 Git 提交历史中，记录了自研网关在处理 Anthropic &#x2F; OpenAI 协议向 Google Gemini 原生格式转换时攻克的几个底层关键缺陷（这些规则同样指导后续任何自定义网关的编写）：</p>
+<h4 id="1-Gemini-FunctionCall-带签名导致-400（Commit-4330267c）"><a href="#1-Gemini-FunctionCall-带签名导致-400（Commit-4330267c）" class="headerlink" title="1. Gemini FunctionCall 带签名导致 400（Commit 4330267c）"></a>1. Gemini FunctionCall 带签名导致 400（Commit 4330267c）</h4><ul>
+<li><strong>问题</strong>：在 Claude Code &#x2F; DSH 发起 Tool Calling 时，Gemini 返回的 <code>functionCall</code> 带有内部思考签名（<code>thought_signature</code>）。</li>
+<li><strong>坑点</strong>：Anthropic 协议无法透传或识别这类签名，若将带有该签名的历史直接回显发回给 Gemini，Gemini 上游会判定请求非法直接返回 <strong>400 Bad Request</strong>。</li>
+<li><strong>修复方案</strong>：网关在 <code>ant_to_gemini</code> 翻译时，<strong>绝对不能回显带签名的 functionCall</strong>；只记录 <code>tool_use_id -&gt; name</code> 的映射字典，仅向 Gemini 上传纯净的 <code>functionResponse</code>（<code>tool_result</code>）。</li>
+</ul>
+<h4 id="2-Gemini-禁止以-Model（Assistant）轮次收尾（Commit-8f207269）"><a href="#2-Gemini-禁止以-Model（Assistant）轮次收尾（Commit-8f207269）" class="headerlink" title="2. Gemini 禁止以 Model（Assistant）轮次收尾（Commit 8f207269）"></a>2. Gemini 禁止以 Model（Assistant）轮次收尾（Commit 8f207269）</h4><ul>
+<li><strong>问题</strong>：客户端上下文剪裁或预填回复可能导致请求的最后一条消息 role 为 <code>assistant</code>。</li>
+<li><strong>坑点</strong>：Gemini 原生协议有严格的状态机校验：<strong>请求不允许以 model 角色收尾</strong>，否则直接拒绝执行抛 400。</li>
+<li><strong>修复方案</strong>：在组装请求前进行尾部扫描清理，丢掉末尾连续的 model 轮次：<figure class="code-block" data-lang="python"><figcaption class="code-block__bar"><span class="code-block__lang">PYTHON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-python" data-language="python" tabindex="0"><code class="language-python"><span class="token keyword">while</span> contents <span class="token keyword">and</span> contents<span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"role"</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token string">"model"</span><span class="token punctuation">:</span>
+    contents<span class="token punctuation">.</span>pop<span class="token punctuation">(</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure></li>
+</ul>
+<h4 id="3-上游流式中断导致客户端悬挂（Commit-351671e5）"><a href="#3-上游流式中断导致客户端悬挂（Commit-351671e5）" class="headerlink" title="3. 上游流式中断导致客户端悬挂（Commit 351671e5）"></a>3. 上游流式中断导致客户端悬挂（Commit 351671e5）</h4><ul>
+<li><strong>问题</strong>：上游因网络波动或限流提前中断 SSE 连接时，DSH 等客户端长时间等待并报错：<code>upstream stream ended before a completion event</code>。</li>
+<li><strong>修复方案</strong>：在 SSE 流式消费的异常处理块中，必须兜底向客户端补发 <code>message_delta</code> 和 <code>message_stop</code> 事件，优雅关闭客户端连接：<figure class="code-block" data-lang="python"><figcaption class="code-block__bar"><span class="code-block__lang">PYTHON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-python" data-language="python" tabindex="0"><code class="language-python">self<span class="token punctuation">.</span>ev<span class="token punctuation">(</span><span class="token string">"message_delta"</span><span class="token punctuation">,</span> <span class="token punctuation">&#123;</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"message_delta"</span><span class="token punctuation">,</span> <span class="token string">"delta"</span><span class="token punctuation">:</span> <span class="token punctuation">&#123;</span><span class="token string">"stop_reason"</span><span class="token punctuation">:</span> <span class="token string">"end_turn"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span class="token punctuation">)</span>
+self<span class="token punctuation">.</span>ev<span class="token punctuation">(</span><span class="token string">"message_stop"</span><span class="token punctuation">,</span> <span class="token punctuation">&#123;</span><span class="token string">"type"</span><span class="token punctuation">:</span> <span class="token string">"message_stop"</span><span class="token punctuation">&#125;</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure></li>
+</ul>
+<h4 id="4-DSH-Claude-Code-路由前缀兼容（Commit-4330267c-8f207269）"><a href="#4-DSH-Claude-Code-路由前缀兼容（Commit-4330267c-8f207269）" class="headerlink" title="4. DSH &#x2F; Claude Code 路由前缀兼容（Commit 4330267c &#x2F; 8f207269）"></a>4. DSH &#x2F; Claude Code 路由前缀兼容（Commit 4330267c &#x2F; 8f207269）</h4><ul>
+<li><strong>现象</strong>：不同客户端对路径规范不一，部分客户端（如 DSH）请求 <code>/chat/completions</code> 和 <code>/responses</code>，部分标准客户端请求 <code>/v1/chat/completions</code>。</li>
+<li><strong>修复方案</strong>：网关底层路由必须同时监听带 <code>/v1</code> 与不带 <code>/v1</code> 前缀的路由，并将 OpenAI Responses API 映射为 Chat Completions 标准处理。</li>
+</ul>
+<h4 id="5-客户端代码解耦重构（Commit-bf9dd44c）"><a href="#5-客户端代码解耦重构（Commit-bf9dd44c）" class="headerlink" title="5. 客户端代码解耦重构（Commit bf9dd44c）"></a>5. 客户端代码解耦重构（Commit bf9dd44c）</h4><ul>
+<li>将分散在 <code>gemini_call.py</code>、<code>gateway.py</code> 和 <code>agent_demo.py</code> 中的重复逻辑抽离为统一共享模块 <code>gemini.py</code>：<ul>
+<li>统一密钥管理（free &#x2F; paid &#x2F; auto 筛选）</li>
+<li>统一端点路由（AI Studio <code>generativelanguage</code> vs Express <code>aiplatform</code>）</li>
+<li>统一重试降级策略（404 重试、429 冷却 60 秒、fatal 错误停用 1 小时）</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="三、-实测模型矩阵与可用性核验（Vertex-赠金线）"><a href="#三、-实测模型矩阵与可用性核验（Vertex-赠金线）" class="headerlink" title="三、 实测模型矩阵与可用性核验（Vertex 赠金线）"></a>三、 实测模型矩阵与可用性核验（Vertex 赠金线）</h3><p>针对 Google 控制台页面声称的模型列表，在 Vertex AI 上进行了端到端全量实测：</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">模型名称 (Model ID)</th>
+<th align="left">实测端点 &#x2F; location</th>
+<th align="left">调用结果</th>
+<th align="left">业务定位与说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>gemini-3.8-flash</code></strong></td>
+<td align="left">多区域 <code>us</code></td>
+<td align="left"><strong>✅ 200 OK</strong></td>
+<td align="left"><strong>主力推荐</strong>。速度、推理、多模态平衡最好，消耗赠金。</td>
+</tr>
+<tr>
+<td align="left"><strong><code>gemini-3.5-flash-vertex</code></strong></td>
+<td align="left">多区域 <code>us</code></td>
+<td align="left"><strong>✅ 200 OK</strong></td>
+<td align="left">性能成熟的高性价比模型，消耗赠金。</td>
+</tr>
+<tr>
+<td align="left"><strong><code>gemini-3.5-flash-lite</code></strong></td>
+<td align="left">多区域 <code>us</code></td>
+<td align="left"><strong>✅ 200 OK</strong></td>
+<td align="left">超低时延、适合后台大批量自动化任务，消耗赠金。</td>
+</tr>
+<tr>
+<td align="left"><strong><code>gemini-4-argon</code></strong></td>
+<td align="left">多区域 <code>us</code></td>
+<td align="left"><strong>✅ 200 OK</strong></td>
+<td align="left">高级企业级深度推理模型（上下文上限 1M），消耗赠金。</td>
+</tr>
+<tr>
+<td align="left"><strong><code>gemini-2.5-flash-image</code></strong></td>
+<td align="left"><strong><code>global</code></strong></td>
+<td align="left"><strong>✅ 200 OK</strong></td>
+<td align="left"><strong>Nano Banana</strong> 图像生成模型。直接返回 PNG Base64。</td>
+</tr>
+<tr>
+<td align="left"><code>gemini-2.5-pro</code></td>
+<td align="left"><code>us</code> &#x2F; <code>us-central1</code></td>
+<td align="left">❌ 404 NOT_FOUND</td>
+<td align="left">宣传支持，但当前项目下不可用。</td>
+</tr>
+<tr>
+<td align="left"><code>gemini-3.5-pro</code> &#x2F; <code>3.8-pro</code></td>
+<td align="left"><code>us</code></td>
+<td align="left">❌ 404 NOT_FOUND</td>
+<td align="left">Pro 级别模型在此 Vertex 项目下未开放。</td>
+</tr>
+<tr>
+<td align="left"><code>gemini-3.1-pro-preview</code></td>
+<td align="left"><code>us</code> (Vertex)</td>
+<td align="left">❌ 404 NOT_FOUND</td>
+<td align="left">Vertex 不可用；仅在 express <code>AQ.</code> 独立付费线可用。</td>
+</tr>
+<tr>
+<td align="left"><code>gemini-omni</code></td>
+<td align="left"><code>us</code> &#x2F; <code>global</code></td>
+<td align="left">❌ 404 NOT_FOUND</td>
+<td align="left">不可用。</td>
+</tr>
+<tr>
+<td align="left"><code>imagen-4.0-*</code></td>
+<td align="left"><code>us</code> &#x2F; <code>global</code></td>
+<td align="left">❌ 404 NOT_FOUND</td>
+<td align="left">独立 Imagen 镜像生成接口在此项目下不可用。</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="四、-核心运维排查攻关复盘"><a href="#四、-核心运维排查攻关复盘" class="headerlink" title="四、 核心运维排查攻关复盘"></a>四、 核心运维排查攻关复盘</h3><h4 id="1-客户端起手报错-400（Invalid-model-name）"><a href="#1-客户端起手报错-400（Invalid-model-name）" class="headerlink" title="1. 客户端起手报错 400（Invalid model name）"></a>1. 客户端起手报错 400（Invalid model name）</h4><ul>
+<li><strong>现象</strong>：在 DeepSeek Harness 中使用模型时，对话立刻报错：<br><code>&#123;&quot;message&quot;:&quot;/chat/completions: Invalid model name passed in model=gemini-3.1-pro-preview. Call /v1/models to view available models...&quot;&#125;</code>。</li>
+<li><strong>根因分析</strong>：<br>查阅 <code>~/.dsh/profiles/web/cordis.patch.yml</code>，发现历史配置中将 DSH 默认代理模型硬编码为：<figure class="code-block" data-lang="yaml"><figcaption class="code-block__bar"><span class="code-block__lang">YAML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-yaml" data-language="yaml" tabindex="0"><code class="language-yaml"><span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> agent<span class="token punctuation">-</span>default<span class="token punctuation">-</span>model
+  <span class="token key atrule">config</span><span class="token punctuation">:</span>
+    <span class="token key atrule">provider</span><span class="token punctuation">:</span> google<span class="token punctuation">-</span>cloud<span class="token punctuation">-</span>paid
+    <span class="token key atrule">model</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.1<span class="token punctuation">-</span>pro<span class="token punctuation">-</span>preview<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+而 <code>google-cloud-paid</code> 指向的 LiteLLM 网关（端口 4000）只转发已在 <code>model_list</code> 注册的合法模型。由于 3.1-pro-preview 在 Vertex 下 404 从未在网关注册，LiteLLM 拒绝非法模型请求并返回 400。</li>
+<li><strong>解决方案</strong>：<ol>
+<li>备份原配置：<code>cp cordis.patch.yml cordis.patch.yml.bak</code>。</li>
+<li>将 <code>agent-default-model</code> 的 <code>model</code> 修改为实测可用的 <strong><code>gemini-3.8-flash</code></strong>。</li>
+<li>同步修正 DSH 模型下拉列表，移除非法模型，补齐 4 个文本模型及免费线标识。</li>
+<li>重启 DSH host 进程使 Cordis patch 重新加载生效。</li>
+</ol>
+</li>
+</ul>
+<h4 id="2-Google-官方-SDK-示例代码-404-陷阱"><a href="#2-Google-官方-SDK-示例代码-404-陷阱" class="headerlink" title="2. Google 官方 SDK 示例代码 404 陷阱"></a>2. Google 官方 SDK 示例代码 404 陷阱</h4><ul>
+<li><strong>现象</strong>：按 Google 控制台生成的 Python 代码调用 <code>genai.Client(vertexai=True, project=..., location=&quot;us-central1&quot;)</code>，全部请求报 404。</li>
+<li><strong>根因分析</strong>：本项目分配的配额位于多区域（Multi-region <code>us</code>），而非单一区域 <code>us-central1</code>。</li>
+<li><strong>解决方案</strong>：<br>所有直连 Vertex 请求及 LiteLLM 配置必须指定 <code>vertex_location: us</code>（图像模型使用 <code>global</code>），端点统一指向多区域端点 <code>aiplatform.us.rep.googleapis.com</code>。</li>
+</ul>
+<h4 id="3-免费线“计费伪像”误解"><a href="#3-免费线“计费伪像”误解" class="headerlink" title="3. 免费线“计费伪像”误解"></a>3. 免费线“计费伪像”误解</h4><ul>
+<li><strong>现象</strong>：调用免费线 <code>gemini-3.5-flash</code> 时，返回头中出现了 <code>vertex_ai_*</code> 字段，且响应头包含 <code>x-litellm-response-cost: 2.025e-05</code>，容易让人误以为免费线产生了扣费或消耗了赠金。</li>
+<li><strong>根因分析</strong>：这是 LiteLLM 代理内部统一的响应结构体映射和理论成本核算逻辑，并不代表向上游真正发起了计费请求。</li>
+<li><strong>验证手段</strong>：查看响应头 <strong><code>x-litellm-model-api-base</code></strong>：<ul>
+<li>免费线真实输出：<code>https://generativelanguage.googleapis.com/v1beta/models/...</code>（证实走 AI Studio，绝不扣费）。</li>
+<li>付费线真实输出：<code>us-aiplatform.googleapis.com/v1/projects/.../locations/us/...</code>（证实走 Vertex 赠金）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="4-Agent-执行环境沙箱机制致误判"><a href="#4-Agent-执行环境沙箱机制致误判" class="headerlink" title="4. Agent 执行环境沙箱机制致误判"></a>4. Agent 执行环境沙箱机制致误判</h4><ul>
+<li><strong>现象</strong>：在 Agent 会话内执行 <code>systemctl --user status</code> 报 <code>Failed to connect to user scope bus via local transport: No data available</code>，<code>pgrep</code> 也找不到宿主进程。</li>
+<li><strong>根因分析</strong>：Agent 执行环境默认处于 bubblewrap（bwrap）沙箱中，启用了 <code>--unshare-pid</code> 和只读隔离，无法感知宿主机的 systemd 用户总线。</li>
+<li><strong>解决方案</strong>：<ul>
+<li>判断网关存活改用端到端黑盒探针：<code>curl -s http://127.0.0.1:4000/health/liveliness</code>。</li>
+<li>需要在 Agent 中重启网关时，通过权限提升（<code>danger-full-access</code>）单次放宽权限执行 <code>systemctl --user restart litellm.service</code>。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="五、-核心生产配置文件参考"><a href="#五、-核心生产配置文件参考" class="headerlink" title="五、 核心生产配置文件参考"></a>五、 核心生产配置文件参考</h3><h4 id="1-LiteLLM-生产网关配置-litellm-config-yaml"><a href="#1-LiteLLM-生产网关配置-litellm-config-yaml" class="headerlink" title="1. LiteLLM 生产网关配置 (litellm-config.yaml)"></a>1. LiteLLM 生产网关配置 (litellm-config.yaml)</h4><figure class="code-block" data-lang="yaml"><figcaption class="code-block__bar"><span class="code-block__lang">YAML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-yaml" data-language="yaml" tabindex="0"><code class="language-yaml"><span class="token key atrule">model_list</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> gemini/gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash
+      <span class="token key atrule">api_key</span><span class="token punctuation">:</span> os.environ/GEMINI_API_KEY
+
+  <span class="token comment"># 付费线：Vertex AI 多区域 us（消耗 $300 赠金）</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.8<span class="token punctuation">-</span>flash
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> vertex_ai/gemini<span class="token punctuation">-</span>3.8<span class="token punctuation">-</span>flash
+      <span class="token key atrule">vertex_project</span><span class="token punctuation">:</span> project<span class="token punctuation">-</span>ed469486<span class="token punctuation">-</span>a8df<span class="token punctuation">-</span>48fd<span class="token punctuation">-</span><span class="token number">9e3</span>
+      <span class="token key atrule">vertex_location</span><span class="token punctuation">:</span> us
+
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>vertex
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> vertex_ai/gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash
+      <span class="token key atrule">vertex_project</span><span class="token punctuation">:</span> project<span class="token punctuation">-</span>ed469486<span class="token punctuation">-</span>a8df<span class="token punctuation">-</span>48fd<span class="token punctuation">-</span><span class="token number">9e3</span>
+      <span class="token key atrule">vertex_location</span><span class="token punctuation">:</span> us
+
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>lite
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> vertex_ai/gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>lite
+      <span class="token key atrule">vertex_project</span><span class="token punctuation">:</span> project<span class="token punctuation">-</span>ed469486<span class="token punctuation">-</span>a8df<span class="token punctuation">-</span>48fd<span class="token punctuation">-</span><span class="token number">9e3</span>
+      <span class="token key atrule">vertex_location</span><span class="token punctuation">:</span> us
+
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>4<span class="token punctuation">-</span>argon
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> vertex_ai/gemini<span class="token punctuation">-</span>4<span class="token punctuation">-</span>argon
+      <span class="token key atrule">vertex_project</span><span class="token punctuation">:</span> project<span class="token punctuation">-</span>ed469486<span class="token punctuation">-</span>a8df<span class="token punctuation">-</span>48fd<span class="token punctuation">-</span><span class="token number">9e3</span>
+      <span class="token key atrule">vertex_location</span><span class="token punctuation">:</span> us
+
+  <span class="token comment"># 图像线（Nano Banana）：只在 global 端点可用，us 上 404</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">model_name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>2.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>image
+    <span class="token key atrule">litellm_params</span><span class="token punctuation">:</span>
+      <span class="token key atrule">model</span><span class="token punctuation">:</span> vertex_ai/gemini<span class="token punctuation">-</span>2.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>image
+      <span class="token key atrule">vertex_project</span><span class="token punctuation">:</span> project<span class="token punctuation">-</span>ed469486<span class="token punctuation">-</span>a8df<span class="token punctuation">-</span>48fd<span class="token punctuation">-</span><span class="token number">9e3</span>
+      <span class="token key atrule">vertex_location</span><span class="token punctuation">:</span> global
+
+<span class="token key atrule">litellm_settings</span><span class="token punctuation">:</span>
+  <span class="token key atrule">drop_params</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+
+<span class="token key atrule">general_settings</span><span class="token punctuation">:</span>
+  <span class="token key atrule">master_key</span><span class="token punctuation">:</span> os.environ/LITELLM_MASTER_KEY<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="2-DSH-客户端-Profile-修复-cordis-patch-yml"><a href="#2-DSH-客户端-Profile-修复-cordis-patch-yml" class="headerlink" title="2. DSH 客户端 Profile 修复 (cordis.patch.yml)"></a>2. DSH 客户端 Profile 修复 (cordis.patch.yml)</h4><figure class="code-block" data-lang="yaml"><figcaption class="code-block__bar"><span class="code-block__lang">YAML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-yaml" data-language="yaml" tabindex="0"><code class="language-yaml"><span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> llm<span class="token punctuation">-</span>pi<span class="token punctuation">-</span>ai
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> <span class="token string">"@deepseek-ai/dsh-llm-pi-ai"</span>
+  <span class="token key atrule">config</span><span class="token punctuation">:</span>
+    <span class="token key atrule">providers</span><span class="token punctuation">:</span>
+      <span class="token key atrule">google-cloud-paid</span><span class="token punctuation">:</span>
+        <span class="token key atrule">displayName</span><span class="token punctuation">:</span> google<span class="token punctuation">-</span>cloud<span class="token punctuation">-</span>paid
+        <span class="token key atrule">api</span><span class="token punctuation">:</span> openai<span class="token punctuation">-</span>completions
+        <span class="token key atrule">baseURL</span><span class="token punctuation">:</span> http<span class="token punctuation">:</span>//127.0.0.1<span class="token punctuation">:</span><span class="token number">4000</span>
+        <span class="token key atrule">models</span><span class="token punctuation">:</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash (免费线，不吃赠金)
+            <span class="token key atrule">contextWindow</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+            <span class="token key atrule">maxTokens</span><span class="token punctuation">:</span> <span class="token number">65536</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.8<span class="token punctuation">-</span>flash
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.8<span class="token punctuation">-</span>flash
+            <span class="token key atrule">contextWindow</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+            <span class="token key atrule">maxTokens</span><span class="token punctuation">:</span> <span class="token number">65536</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>vertex
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>vertex
+            <span class="token key atrule">contextWindow</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+            <span class="token key atrule">maxTokens</span><span class="token punctuation">:</span> <span class="token number">65535</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>lite
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.5<span class="token punctuation">-</span>flash<span class="token punctuation">-</span>lite
+            <span class="token key atrule">contextWindow</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+            <span class="token key atrule">maxTokens</span><span class="token punctuation">:</span> <span class="token number">65536</span>
+          <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>4<span class="token punctuation">-</span>argon
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>4<span class="token punctuation">-</span>argon
+            <span class="token key atrule">contextWindow</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+            <span class="token key atrule">maxTokens</span><span class="token punctuation">:</span> <span class="token number">1048576</span>
+        <span class="token key atrule">apiKeyEnv</span><span class="token punctuation">:</span> GOOGLE_CLOUD_PAID_API_KEY
+
+<span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> agent<span class="token punctuation">-</span>default<span class="token punctuation">-</span>model
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> <span class="token string">"@deepseek-ai/dsh-agent-default-model"</span>
+  <span class="token key atrule">config</span><span class="token punctuation">:</span>
+    <span class="token key atrule">provider</span><span class="token punctuation">:</span> google<span class="token punctuation">-</span>cloud<span class="token punctuation">-</span>paid
+    <span class="token key atrule">model</span><span class="token punctuation">:</span> gemini<span class="token punctuation">-</span>3.8<span class="token punctuation">-</span>flash<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><h3 id="适用场景"><a href="#适用场景" class="headerlink" title="适用场景"></a>适用场景</h3><ol>
+<li><strong>主力高并发与长上下文场景</strong>：优先使用 <code>gemini-3.8-flash</code>。在 100 万 token 上下文内提供兼顾质量与响应速度的表现，费用全由赠金抵扣。</li>
+<li><strong>重推理复杂代码编写</strong>：选用 <code>gemini-4-argon</code>，适用于多模块重构、架构设计及疑难 Debug。</li>
+<li><strong>成本隔离红线</strong>：日常开发测试统一走 LiteLLM 网关（<code>127.0.0.1:4000</code>），通过模型名称前缀即可明确知道是否扣赠金，杜绝因为凭据混淆造成个人信用卡真实扣款。</li>
+</ol>
+<h3 id="限制与防坑备忘"><a href="#限制与防坑备忘" class="headerlink" title="限制与防坑备忘"></a>限制与防坑备忘</h3><ul>
+<li><strong>90 天赠金有效期</strong>：$300 赠金自激活起 90 天有效，需在到期前合理规划大吞吐量测试任务。</li>
+<li><strong>多端同步注意</strong>：凡是在网关新增或下线模型，除了更新 <code>litellm-config.yaml</code>，必须同步检查 DSH（<code>cordis.patch.yml</code>）或 <code>cc-switch</code> 等客户端的枚举列表，避免客户端携带陈旧模型名请求导致 400。</li>
+</ul>
+<hr>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/11/01/gcp-gemini-architecture/">https://mirror18.github.io/2026/11/01/gcp-gemini-architecture/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/AI-%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
+                                    <span class="chip bg-color">AI 大模型</span>
+                                </a>
+                            
+                                <a href="/tags/Google-Cloud/">
+                                    <span class="chip bg-color">Google Cloud</span>
+                                </a>
+                            
+                                <a href="/tags/Vertex-AI/">
+                                    <span class="chip bg-color">Vertex AI</span>
+                                </a>
+                            
+                                <a href="/tags/LiteLLM/">
+                                    <span class="chip bg-color">LiteLLM</span>
+                                </a>
+                            
+                                <a href="/tags/DeepSeek-Harness/">
+                                    <span class="chip bg-color">DeepSeek Harness</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BD%91%E5%85%B3%E5%8D%8F%E8%AE%AE%E7%BF%BB%E8%AF%91/">
+                                    <span class="chip bg-color">网关协议翻译</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/11/15/ai-project-docs/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-2.svg" class="responsive-img" alt="AI 项目文档编写通用指南">
+                        
+                        <span class="card-title">AI 项目文档编写通用指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-11-15
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/11/01/docker-middleware/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="Docker 中间件部署速查">
+                        
+                        <span class="card-title">Docker 中间件部署速查</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-01
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/docker/">
+                        <span class="chip bg-color">docker</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%83%A8%E7%BD%B2/">
+                        <span class="chip bg-color">部署</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%BF%90%E7%BB%B4/">
+                        <span class="chip bg-color">运维</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6/">
+                        <span class="chip bg-color">中间件</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

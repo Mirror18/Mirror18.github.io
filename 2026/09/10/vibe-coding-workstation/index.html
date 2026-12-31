@@ -1,0 +1,1708 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Vibe Coding 本地工作站与公共配置指南, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+Vibe Coding 工作站不是“装最多 AI 插件”，而是让 AI 能读取真实代码、运行真实环境、观察真实页面、获得失败反馈，并且所有写操作可限制、可审查、可撤销。
+配置应分为电脑公共层、用户级 Codex 层、仓库级配置、A">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Vibe Coding 本地工作站与公共配置指南 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-2.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Vibe Coding 本地工作站与公共配置指南</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                <span class="chip bg-color">AI 编程</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/">
+                                <span class="chip bg-color">开发环境</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/AI/" class="post-category">
+                                AI
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-10
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    5.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    19 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>Vibe Coding 工作站不是“装最多 AI 插件”，而是让 AI 能读取真实代码、运行真实环境、观察真实页面、获得失败反馈，并且所有写操作可限制、可审查、可撤销。</li>
+<li>配置应分为电脑公共层、用户级 Codex 层、仓库级配置、<code>AGENTS.md</code>、项目 Skill、条件 MCP 和知识库复盘七层；稳定共性向上放，项目差异向下放。</li>
+<li>当前电脑的基础开发栈已经完整，优先补齐独立 Ubuntu 24.04 WSL、Docker 运行态、Secret&#x2F;Vulnerability Scan 和项目统一门禁，不需要重装编辑器或重复增加文件&#x2F;Git&#x2F;浏览器 MCP；知识库仓库仅按需启用项目级只读审计 MCP。</li>
+<li>Skill 表达“反复执行的方法”，MCP 连接“AI 本来访问不到的实时外部系统”，Plugin 用于分发一组能力；三者不能混为一张安装清单。</li>
+<li>Obsidian 是跨项目经验层，Git 与项目台账是单个项目的事实层。复盘只沉淀方法和判断，不复制公司源码、凭据或敏感运行数据。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-目标：给-AI-配一间可验证的实验室"><a href="#1-目标：给-AI-配一间可验证的实验室" class="headerlink" title="1. 目标：给 AI 配一间可验证的实验室"></a>1. 目标：给 AI 配一间可验证的实验室</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">人的需求与决策
+      ↓
+Codex / 编码代理
+      ↓
+文件 + Git + Shell + Browser + 隔离数据库
+      ↓
+格式检查 + 静态检查 + 单测 + 集成测试 + E2E + 安全扫描
+      ↓
+干净 diff + 运行证据 + 人工 UAT
+      ↓
+任务提交记录 + Obsidian 复盘<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>这套环境必须同时满足：</p>
+<ul>
+<li><strong>能力足够</strong>：AI 能看代码、改代码、运行命令、启动服务、操作页面和查询必要资料；</li>
+<li><strong>反馈真实</strong>：测试、浏览器、数据库和日志能够反驳 AI，而不是由 AI 自己解释“应该能工作”；</li>
+<li><strong>权限有界</strong>：默认工作区写入，生产、远端写入、真实凭据和发布另行授权；</li>
+<li><strong>结果可接手</strong>：人能从任务、diff、测试和提交历史理解项目；</li>
+<li><strong>经验可复用</strong>：项目结束后把有效方法提炼为笔记或 Skill。</li>
+</ul>
+<h3 id="2-当前电脑能力盘点"><a href="#2-当前电脑能力盘点" class="headerlink" title="2. 当前电脑能力盘点"></a>2. 当前电脑能力盘点</h3><p>盘点时间：2026-09-10。版本是当时快照，后续以命令重新检查。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">能力</th>
+<th align="left">当前状态</th>
+<th align="left">判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Windows Terminal、CMD</td>
+<td align="left">已有</td>
+<td align="left">作为命令入口使用，结构化验证交给 Python 或项目任务工具</td>
+</tr>
+<tr>
+<td align="left">Git 2.49、GitHub CLI 2.97</td>
+<td align="left">已有</td>
+<td align="left">本地历史和 GitHub 工作流可用</td>
+</tr>
+<tr>
+<td align="left">VS Code 1.136 + Codex 扩展</td>
+<td align="left">已有</td>
+<td align="left">编辑、终端、Diff Review 可用</td>
+</tr>
+<tr>
+<td align="left">Codex CLI 0.149.1、Codex Desktop</td>
+<td align="left">已有</td>
+<td align="left">主编码代理可用</td>
+</tr>
+<tr>
+<td align="left">Node 22、npm、pnpm、yarn</td>
+<td align="left">已有</td>
+<td align="left">前端与 Node 工具链完整；项目只能选一个包管理器</td>
+</tr>
+<tr>
+<td align="left">Python 3.12 + uv</td>
+<td align="left">已有</td>
+<td align="left">Python 环境和一次性工具运行能力完整</td>
+</tr>
+<tr>
+<td align="left">Java 21 + Maven 3.9.6</td>
+<td align="left">已有</td>
+<td align="left">现代 Java 项目可用；旧项目仍按仓库基线切换 JDK</td>
+</tr>
+<tr>
+<td align="left">Docker Desktop 4.89</td>
+<td align="left">已安装但引擎未运行</td>
+<td align="left">必须补启动检查，不能把“已安装”当“环境可用”</td>
+</tr>
+<tr>
+<td align="left">WSL 2.6</td>
+<td align="left">已有，但只有 <code>docker-desktop</code></td>
+<td align="left">缺少独立 Ubuntu 发行版，无法作为干净 Linux 验收环境</td>
+</tr>
+<tr>
+<td align="left">Obsidian 1.13</td>
+<td align="left">已有</td>
+<td align="left">经验沉淀层完整</td>
+</tr>
+<tr>
+<td align="left">Playwright VS Code 扩展</td>
+<td align="left">已有</td>
+<td align="left">项目仍需安装并提交 Playwright 测试依赖</td>
+</tr>
+<tr>
+<td align="left">DBeaver Ultimate</td>
+<td align="left">已有</td>
+<td align="left">人工查看测试数据库足够，不急于增加数据库 MCP</td>
+</tr>
+<tr>
+<td align="left">Ollama</td>
+<td align="left">已有</td>
+<td align="left">可做非敏感、低风险、本地模型实验；不能自动替代强模型</td>
+</tr>
+<tr>
+<td align="left">Syft、Grype</td>
+<td align="left">已有</td>
+<td align="left">已具备 SBOM 和漏洞扫描基础</td>
+</tr>
+<tr>
+<td align="left"><code>jq</code>、<code>yq</code>、<code>just</code></td>
+<td align="left">未发现</td>
+<td align="left">建议补齐结构化数据处理和统一任务入口</td>
+</tr>
+<tr>
+<td align="left">Gitleaks、Trivy</td>
+<td align="left">未发现</td>
+<td align="left">建议补齐 Secret、依赖、镜像和 IaC 扫描</td>
+</tr>
+<tr>
+<td align="left">Bruno、<code>mkcert</code></td>
+<td align="left">未发现</td>
+<td align="left">API 调试和本地 HTTPS 项目出现真实需求后安装</td>
+</tr>
+<tr>
+<td align="left"><code>psql</code>、<code>redis-cli</code></td>
+<td align="left">未发现</td>
+<td align="left">优先用项目容器或 DBeaver；频繁诊断时再安装原生命令行客户端</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Important</strong> 当前最值得先做的不是增加模型数量<br>第一优先级是建立独立 Ubuntu 24.04、让 Docker 启动检查可重复、给每个仓库提供一个统一验证命令。它们会直接增加 AI 获得真实反馈的能力。</p>
+</blockquote>
+<h3 id="3-推荐的软件组合"><a href="#3-推荐的软件组合" class="headerlink" title="3. 推荐的软件组合"></a>3. 推荐的软件组合</h3><h4 id="3-1-P0：主工作台，当前基本齐全"><a href="#3-1-P0：主工作台，当前基本齐全" class="headerlink" title="3.1 P0：主工作台，当前基本齐全"></a>3.1 P0：主工作台，当前基本齐全</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">软件</th>
+<th align="left">用途</th>
+<th align="left">当前动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Windows 11 + Windows Terminal + CMD</td>
+<td align="left">主机和命令入口</td>
+<td align="left">保留；不在 CMD 中编写复杂审计逻辑</td>
+</tr>
+<tr>
+<td align="left">Git + GitHub CLI</td>
+<td align="left">历史、分支、PR、远端检查</td>
+<td align="left">保留；非 GitHub 远端继续用 Git 原生命令</td>
+</tr>
+<tr>
+<td align="left">VS Code + Codex</td>
+<td align="left">编辑、审查、终端和代理执行</td>
+<td align="left">保留；删除功能重复的 AI 扩展需先观察使用率</td>
+</tr>
+<tr>
+<td align="left">Obsidian</td>
+<td align="left">PARA、复盘、方法与 Skill 设计</td>
+<td align="left">保留；不存公司 Secret 和源码镜像</td>
+</tr>
+<tr>
+<td align="left"><code>rg</code></td>
+<td align="left">高速源码搜索</td>
+<td align="left">已由 Codex 提供，若要在普通终端使用可单独安装</td>
+</tr>
+<tr>
+<td align="left"><code>uv</code></td>
+<td align="left">Python 版本、虚拟环境、工具执行</td>
+<td align="left">保留，避免全局 <code>pip</code> 污染</td>
+</tr>
+</tbody></table></div>
+<h4 id="3-2-P0：隔离运行环境，需要补强"><a href="#3-2-P0：隔离运行环境，需要补强" class="headerlink" title="3.2 P0：隔离运行环境，需要补强"></a>3.2 P0：隔离运行环境，需要补强</h4><ol>
+<li><p><strong>安装独立 Ubuntu 24.04 WSL 发行版</strong>，用于 Linux 脚本、权限、路径大小写、容器编排和最终交付预演：</p>
+<figure class="code-block" data-lang="powershell"><figcaption class="code-block__bar"><span class="code-block__lang">POWERSHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-powershell" data-language="powershell" tabindex="0"><code class="language-powershell">wsl <span class="token operator">--</span>list <span class="token operator">--</span>online
+wsl <span class="token operator">--</span>install <span class="token operator">-</span>d Ubuntu-24<span class="token punctuation">.</span>04
+wsl <span class="token operator">--</span>list <span class="token operator">--</span>verbose<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+</li>
+<li><p><strong>启动并验证 Docker Desktop</strong>：</p>
+<figure class="code-block" data-lang="powershell"><figcaption class="code-block__bar"><span class="code-block__lang">POWERSHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-powershell" data-language="powershell" tabindex="0"><code class="language-powershell">docker version
+docker info
+docker run <span class="token operator">--</span><span class="token function">rm</span> hello-world<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+</li>
+<li><p>每个项目提供 <code>compose.yaml</code> 或等价脚本，一键创建可销毁的数据库、缓存和消息队列。</p>
+</li>
+</ol>
+<p>Microsoft 与 Docker 官方均推荐现代 Windows 开发环境使用 WSL 2；Docker 文档说明 WSL 2 后端覆盖大多数 Windows 用户需求。当前机器的 WSL 版本满足要求，但独立开发发行版尚未安装。<a target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/install">WSL 安装指南</a> · <a target="_blank" rel="noopener" href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop Windows 指南</a></p>
+<h4 id="3-3-P1：跨技术栈公共-CLI，建议补齐"><a href="#3-3-P1：跨技术栈公共-CLI，建议补齐" class="headerlink" title="3.3 P1：跨技术栈公共 CLI，建议补齐"></a>3.3 P1：跨技术栈公共 CLI，建议补齐</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">工具</th>
+<th align="left">价值</th>
+<th align="left">建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>jq</code></td>
+<td align="left">JSON 查询、API 和日志断言</td>
+<td align="left">安装</td>
+</tr>
+<tr>
+<td align="left"><code>yq</code></td>
+<td align="left">YAML、Compose、CI 配置检查</td>
+<td align="left">安装</td>
+</tr>
+<tr>
+<td align="left"><code>just</code></td>
+<td align="left">把不同语言命令统一为 <code>just check</code></td>
+<td align="left">安装；项目已有 Make&#x2F;Taskfile 时不重复引入</td>
+</tr>
+<tr>
+<td align="left">Gitleaks</td>
+<td align="left">提交前和历史 Secret 扫描</td>
+<td align="left">安装并接入项目检查</td>
+</tr>
+<tr>
+<td align="left">Trivy</td>
+<td align="left">依赖、文件系统、镜像、IaC 漏洞检查</td>
+<td align="left">安装；与已有 Grype 选定主路径，避免重复门禁</td>
+</tr>
+<tr>
+<td align="left"><code>mkcert</code></td>
+<td align="left">本地可信 HTTPS</td>
+<td align="left">有 OAuth、Cookie、PWA 或 HTTPS 联调时安装</td>
+</tr>
+<tr>
+<td align="left">Bruno</td>
+<td align="left">可进 Git 的 API 请求集合</td>
+<td align="left">API 密集项目再安装；避免把 Token 提交进集合</td>
+</tr>
+</tbody></table></div>
+<p>安装前用 <code>winget search &lt;名称&gt;</code> 核对当前包 ID，再固定实际采用的版本或升级策略。不要把未经核对的 <code>latest</code> 安装命令写进项目自动化。</p>
+<p>Gitleaks 用于检测 Git 仓库和文件中的密码、API Key 与 Token，也可作为提交钩子；Trivy 覆盖容器、文件系统、IaC、漏洞和 Secret。两者提供不同证据，项目可先使用 Gitleaks + 已有 Grype，再根据镜像&#x2F;IaC 需求决定是否增加 Trivy。<a target="_blank" rel="noopener" href="https://github.com/gitleaks/gitleaks">Gitleaks</a> · <a target="_blank" rel="noopener" href="https://github.com/aquasecurity/trivy">Trivy</a></p>
+<h4 id="3-4-P2：按项目技术栈安装"><a href="#3-4-P2：按项目技术栈安装" class="headerlink" title="3.4 P2：按项目技术栈安装"></a>3.4 P2：按项目技术栈安装</h4><ul>
+<li>前端：项目本地的 ESLint、Formatter、TypeScript、Vitest 和 Playwright；不要依赖全局 npm 包。</li>
+<li>Python：Ruff、Pyright&#x2F;Mypy、Pytest，通过 <code>uv</code> 固定在项目环境。</li>
+<li>Java：仓库固定 JDK、Maven Wrapper、Spotless&#x2F;Checkstyle、测试和 Testcontainers。</li>
+<li>数据库：迁移工具、同版本容器和专用测试角色；客户端只解决人工观察，不替代迁移测试。</li>
+<li>移动端、桌面端、GPU 或 Kubernetes：出现真实项目再增加对应 SDK，避免把工作站变成不可维护的工具仓库。</li>
+</ul>
+<p>Playwright 应作为项目依赖安装并提交配置，使本地和 CI 使用同一版本、浏览器目标和报告规则；VS Code 扩展本身不等于项目已经具备 E2E。<a target="_blank" rel="noopener" href="https://playwright.dev/docs/intro">Playwright 安装指南</a></p>
+<h3 id="4-公共配置的七层结构"><a href="#4-公共配置的七层结构" class="headerlink" title="4. 公共配置的七层结构"></a>4. 公共配置的七层结构</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">层级</th>
+<th align="left">保存什么</th>
+<th align="left">不保存什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">电脑公共层</td>
+<td align="left">Git、运行时、Docker、WSL、安全 CLI</td>
+<td align="left">项目业务规则</td>
+</tr>
+<tr>
+<td align="left">用户级 Codex</td>
+<td align="left">默认模型、推理、沙箱、稳定个人插件</td>
+<td align="left">项目端口、数据库、技术基线</td>
+</tr>
+<tr>
+<td align="left">项目 <code>.codex/config.toml</code></td>
+<td align="left">仓库所需沙箱、网络、项目 MCP 策略</td>
+<td align="left">Token、密码、个人绝对路径</td>
+</tr>
+<tr>
+<td align="left"><code>AGENTS.md</code></td>
+<td align="left">信息优先级、边界、命令、完成定义、Git 规则</td>
+<td align="left">长篇教程和一次性任务</td>
+</tr>
+<tr>
+<td align="left"><code>.agents/skills/</code></td>
+<td align="left">稳定重复的项目工作流和脚本</td>
+<td align="left">与 <code>AGENTS.md</code> 重复的通用规则</td>
+</tr>
+<tr>
+<td align="left">MCP &#x2F; Plugin</td>
+<td align="left">受权的外部实时数据和操作</td>
+<td align="left">内置文件、Git、Shell 的重复实现</td>
+</tr>
+<tr>
+<td align="left">Obsidian</td>
+<td align="left">跨项目方法、复盘、选型和判断标准</td>
+<td align="left">公司源码、真实数据、Secret</td>
+</tr>
+</tbody></table></div>
+<p>OpenAI 官方说明，用户默认配置位于 <code>~/.codex/config.toml</code>，受信任仓库可用 <code>.codex/config.toml</code> 覆盖；优先级从命令行、项目配置、Profile 到用户配置逐层下降。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/config-file/config-basic">Codex 配置基础</a></p>
+<h3 id="5-用户级-Codex-公共配置示例"><a href="#5-用户级-Codex-公共配置示例" class="headerlink" title="5. 用户级 Codex 公共配置示例"></a>5. 用户级 Codex 公共配置示例</h3><p>位置：<code>~/.codex/config.toml</code>。这是示意基线，应合并进现有配置，不能整文件覆盖桌面应用、插件、MCP 和信任项目生成的内容。</p>
+<figure class="code-block" data-lang="toml"><figcaption class="code-block__bar"><span class="code-block__lang">TOML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-toml" data-language="toml" tabindex="0"><code class="language-toml"><span class="token key property">model</span> <span class="token punctuation">=</span> <span class="token string">"gpt-5.6"</span>
+<span class="token key property">model_reasoning_effort</span> <span class="token punctuation">=</span> <span class="token string">"medium"</span>
+
+<span class="token key property">approval_policy</span> <span class="token punctuation">=</span> <span class="token string">"on-request"</span>
+<span class="token key property">sandbox_mode</span> <span class="token punctuation">=</span> <span class="token string">"workspace-write"</span>
+
+<span class="token punctuation">[</span><span class="token table class-name">windows</span><span class="token punctuation">]</span>
+<span class="token key property">sandbox</span> <span class="token punctuation">=</span> <span class="token string">"elevated"</span>
+
+<span class="token punctuation">[</span><span class="token table class-name">features</span><span class="token punctuation">]</span>
+<span class="token key property">apps</span> <span class="token punctuation">=</span> <span class="token boolean">true</span>
+<span class="token key property">goals</span> <span class="token punctuation">=</span> <span class="token boolean">true</span>
+<span class="token key property">hooks</span> <span class="token punctuation">=</span> <span class="token boolean">true</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>公共配置原则：</p>
+<ul>
+<li>默认值覆盖 80% 日常任务，复杂架构、安全和迁移再临时提高模型或推理；</li>
+<li><code>workspace-write</code> 是常规开发基线，不把 <code>danger-full-access</code> 写成所有项目默认值；</li>
+<li>Windows 原生开发优先使用 <code>elevated</code> sandbox，确有 Linux 原生工具需求时使用 WSL；</li>
+<li>不在配置中直接写 API Key、数据库密码或 Bearer Token，使用环境变量或 OAuth；</li>
+<li>不手工覆盖 Codex Desktop 自动维护的插件与界面配置段。</li>
+</ul>
+<p>OpenAI 官方 Windows 文档建议优先使用原生 <code>elevated</code> sandbox；它通过低权限用户、文件系统边界和防火墙约束命令。WSL 更适合明确需要 Linux 原生工具或 Linux 验收的任务。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/windows/windows-sandbox">Codex Windows sandbox</a></p>
+<h3 id="6-每个仓库的-codex-config-toml"><a href="#6-每个仓库的-codex-config-toml" class="headerlink" title="6. 每个仓库的 .codex/config.toml"></a>6. 每个仓库的 <code>.codex/config.toml</code></h3><p>建议新项目在确认可信后创建：</p>
+<figure class="code-block" data-lang="toml"><figcaption class="code-block__bar"><span class="code-block__lang">TOML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-toml" data-language="toml" tabindex="0"><code class="language-toml"><span class="token key property">sandbox_mode</span> <span class="token punctuation">=</span> <span class="token string">"workspace-write"</span>
+<span class="token key property">web_search</span> <span class="token punctuation">=</span> <span class="token string">"live"</span>
+
+<span class="token punctuation">[</span><span class="token table class-name">sandbox_workspace_write</span><span class="token punctuation">]</span>
+<span class="token key property">network_access</span> <span class="token punctuation">=</span> <span class="token boolean">true</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>按项目调整：</p>
+<ul>
+<li>纯离线或敏感项目将 <code>web_search</code> 关闭，并将 <code>network_access</code> 设为 <code>false</code>；</li>
+<li>需要下载依赖的项目允许网络，但在锁文件、代理和制品仓库规则中明确来源；</li>
+<li>数据库、日志或设计平台 MCP 只放在确实需要它的项目，默认关闭写工具；</li>
+<li>项目配置必须可提交、无密钥、换电脑仍然成立；</li>
+<li>修改后执行 Codex 严格配置检查或启动诊断，并在干净会话验证实际加载结果。</li>
+</ul>
+<h3 id="7-通用-AGENTS-md-骨架"><a href="#7-通用-AGENTS-md-骨架" class="headerlink" title="7. 通用 AGENTS.md 骨架"></a>7. 通用 <code>AGENTS.md</code> 骨架</h3><figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">
+<span class="token title important"><span class="token punctuation">##</span> 项目目标与边界</span>
+<span class="token list punctuation">-</span> 产品解决什么问题，当前明确不做什么。
+
+<span class="token title important"><span class="token punctuation">##</span> 信息优先级</span>
+<span class="token list punctuation">1.</span> 用户当前确认
+<span class="token list punctuation">2.</span> 运行、测试和源码
+<span class="token list punctuation">3.</span> 迁移、契约和配置
+<span class="token list punctuation">4.</span> 当前任务台账
+<span class="token list punctuation">5.</span> 文档和历史材料
+
+<span class="token title important"><span class="token punctuation">##</span> 技术基线</span>
+<span class="token list punctuation">-</span> 运行时、框架、包管理器、数据库和部署目标。
+<span class="token list punctuation">-</span> 不允许 AI 自行升级的核心版本。
+
+<span class="token title important"><span class="token punctuation">##</span> 标准命令</span>
+<span class="token list punctuation">-</span> 安装：
+<span class="token list punctuation">-</span> 开发：
+<span class="token list punctuation">-</span> format：
+<span class="token list punctuation">-</span> lint/typecheck：
+<span class="token list punctuation">-</span> unit：
+<span class="token list punctuation">-</span> integration：
+<span class="token list punctuation">-</span> e2e：
+<span class="token list punctuation">-</span> security：
+<span class="token list punctuation">-</span> full-check：
+
+<span class="token title important"><span class="token punctuation">##</span> 任务流程</span>
+<span class="token list punctuation">-</span> 先确认目标、验收标准、依赖、风险和不做项。
+<span class="token list punctuation">-</span> 修改前检查 Git 状态，保护无关改动。
+<span class="token list punctuation">-</span> 小步实现，每一步运行最窄验证。
+<span class="token list punctuation">-</span> 完成后运行 full-check、审查 diff、更新任务状态并提交。
+
+<span class="token title important"><span class="token punctuation">##</span> 权限与安全</span>
+<span class="token list punctuation">-</span> 不读取、输出、提交真实 Secret 或生产数据。
+<span class="token list punctuation">-</span> 默认不 push、不发布、不写生产、不执行不可逆迁移。
+<span class="token list punctuation">-</span> 外部系统写操作必须有当前任务的明确授权。
+
+<span class="token title important"><span class="token punctuation">##</span> 完成定义</span>
+<span class="token list punctuation">-</span> 代码、测试、运行证据、文档和 Git 记录一致。
+<span class="token list punctuation">-</span> 人能够按验收脚本重现主要业务路径。<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>AGENTS.md</code> 应短而稳定。大型项目可在子目录增加更具体的 <code>AGENTS.md</code>，但不要在多个文件复制同一规则。</p>
+<h3 id="8-应该建设的-Skills"><a href="#8-应该建设的-Skills" class="headerlink" title="8. 应该建设的 Skills"></a>8. 应该建设的 Skills</h3><p>先运行 2～3 次人工流程，再把稳定步骤变成 Skill。推荐形成以下组合：</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">Skill</th>
+<th align="left">触发任务</th>
+<th align="left">主要产物</th>
+<th align="left">优先级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>project-bootstrap</code></td>
+<td align="left">从空目录启动项目</td>
+<td align="left">规格、技术基线、Walking Skeleton、门禁</td>
+<td align="left">P0</td>
+</tr>
+<tr>
+<td align="left"><code>&lt;project&gt;-development</code></td>
+<td align="left">当前仓库实现、修复、测试、评审</td>
+<td align="left">项目专属路由与验证</td>
+<td align="left">P0，每个长期项目一个</td>
+</tr>
+<tr>
+<td align="left"><code>verify-delivery</code></td>
+<td align="left">提交、合并或发布前</td>
+<td align="left">全量门禁、diff、风险和证据</td>
+<td align="left">P0</td>
+</tr>
+<tr>
+<td align="left"><code>browser-acceptance</code></td>
+<td align="left">UI 主链验收</td>
+<td align="left">Playwright&#x2F;Browser 证据</td>
+<td align="left">P1，有 UI 时</td>
+</tr>
+<tr>
+<td align="left"><code>migration-review</code></td>
+<td align="left">数据库迁移与回滚</td>
+<td align="left">干净数据库验证、权限和回滚报告</td>
+<td align="left">P1，有数据库时</td>
+</tr>
+<tr>
+<td align="left"><code>security-gate</code></td>
+<td align="left">高风险模块或交付前</td>
+<td align="left">Secret、依赖、授权和攻击面检查</td>
+<td align="left">P1</td>
+</tr>
+<tr>
+<td align="left"><code>retrospective-to-obsidian</code></td>
+<td align="left">里程碑或项目结束</td>
+<td align="left">脱敏复盘、经验链接、Skill 候选</td>
+<td align="left">P0</td>
+</tr>
+</tbody></table></div>
+<p>Skill 的原则：</p>
+<ul>
+<li>一个 Skill 解决一个稳定工作流，不做“万能开发 Skill”；</li>
+<li><code>description</code> 明确何时触发、何时不触发；</li>
+<li>大段资料放 <code>references/</code>，确定性命令放 <code>scripts/</code>；</li>
+<li>仓库专用 Skill 放 <code>.agents/skills/</code> 并随项目提交；</li>
+<li>跨项目个人 Skill 放用户目录；两个以上相关 Skills 加 MCP 时再考虑打包为 Plugin；</li>
+<li>修改 Skill 后用真实任务回放，不以文字看起来完整作为验收。</li>
+</ul>
+<p>OpenAI 官方将 Skill 定义为包含必需 <code>SKILL.md</code> 和可选脚本、参考资料、资产的目录，并支持显式或按描述隐式触发；仓库级 Skill 应放在 <code>.agents/skills</code>。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/build-skills">Build skills</a></p>
+<h3 id="9-MCP-的选择与排序"><a href="#9-MCP-的选择与排序" class="headerlink" title="9. MCP 的选择与排序"></a>9. MCP 的选择与排序</h3><p>用户级环境只有 Browser&#x2F;Computer Use 所需的本地运行 MCP。这个知识库另外通过仓库级 <code>.codex/config.toml</code> 启用只读 <code>obsidian_vault</code> MCP；它是项目能力，不应复制到普通项目或用户全局配置。</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">MCP</th>
+<th align="left">决策</th>
+<th align="left">启用条件</th>
+<th align="left">权限边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Filesystem &#x2F; Git MCP</td>
+<td align="left">不安装</td>
+<td align="left">内置能力失效且能证明 MCP 更可靠</td>
+<td align="left">避免重复扩大文件权限</td>
+</tr>
+<tr>
+<td align="left">Playwright &#x2F; Chrome DevTools MCP</td>
+<td align="left">暂不安装</td>
+<td align="left">内置 Browser 无法取得 DOM、网络或性能证据</td>
+<td align="left">仅本地&#x2F;测试页面</td>
+</tr>
+<tr>
+<td align="left">GitHub MCP &#x2F; Plugin</td>
+<td align="left">条件安装</td>
+<td align="left">远端确为 GitHub，且需要读写 Issue、PR、Actions</td>
+<td align="left">先只读；合并、评论、关 Issue 单独授权</td>
+</tr>
+<tr>
+<td align="left">Context7 &#x2F; 文档 MCP</td>
+<td align="left">可选</td>
+<td align="left">官方 Web 搜索不足、确需版本化库文档</td>
+<td align="left">固定服务与版本，不上传公司源码</td>
+</tr>
+<tr>
+<td align="left">PostgreSQL MCP</td>
+<td align="left">条件安装</td>
+<td align="left">频繁 Schema&#x2F;查询诊断，CLI 不够高效</td>
+<td align="left">只读测试账号、限定数据库&#x2F;Schema</td>
+</tr>
+<tr>
+<td align="left">Sentry &#x2F; 日志 MCP</td>
+<td align="left">条件安装</td>
+<td align="left">项目正式采用对应观测平台</td>
+<td align="left">只读、脱敏、限定项目和时间范围</td>
+</tr>
+<tr>
+<td align="left">Figma MCP &#x2F; Plugin</td>
+<td align="left">条件安装</td>
+<td align="left">存在真实 Figma 设计源并要求设计到代码</td>
+<td align="left">只读文件优先，不擅自改设计</td>
+</tr>
+<tr>
+<td align="left">Cloud provider MCP</td>
+<td align="left">默认不安装</td>
+<td align="left">部署目标确定且需要受控云操作</td>
+<td align="left">测试账号优先，生产写入逐次批准</td>
+</tr>
+<tr>
+<td align="left">Obsidian Vault MCP</td>
+<td align="left">本知识库项目内启用</td>
+<td align="left">需要稳定复用健康快照、Base 查询和未解析链接证据</td>
+<td align="left">仅限当前 Vault；只读；无凭据、无外部网络、无 Git 写入</td>
+</tr>
+</tbody></table></div>
+<p>MCP 配置应使用环境变量承载凭据，并限制工具：</p>
+<figure class="code-block" data-lang="toml"><figcaption class="code-block__bar"><span class="code-block__lang">TOML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-toml" data-language="toml" tabindex="0"><code class="language-toml"><span class="token punctuation">[</span><span class="token table class-name">mcp_servers.example</span><span class="token punctuation">]</span>
+<span class="token key property">url</span> <span class="token punctuation">=</span> <span class="token string">"https://mcp.example.com/mcp"</span>
+<span class="token key property">bearer_token_env_var</span> <span class="token punctuation">=</span> <span class="token string">"EXAMPLE_MCP_TOKEN"</span>
+<span class="token key property">enabled_tools</span> <span class="token punctuation">=</span> <span class="token punctuation">[</span><span class="token string">"search"</span><span class="token punctuation">,</span> <span class="token string">"read"</span><span class="token punctuation">]</span>
+<span class="token key property">disabled_tools</span> <span class="token punctuation">=</span> <span class="token punctuation">[</span><span class="token string">"delete"</span><span class="token punctuation">,</span> <span class="token string">"publish"</span><span class="token punctuation">,</span> <span class="token string">"admin"</span><span class="token punctuation">]</span>
+<span class="token key property">default_tools_approval_mode</span> <span class="token punctuation">=</span> <span class="token string">"prompt"</span>
+<span class="token key property">startup_timeout_sec</span> <span class="token punctuation">=</span> <span class="token number">20</span>
+<span class="token key property">tool_timeout_sec</span> <span class="token punctuation">=</span> <span class="token number">45</span>
+<span class="token key property">enabled</span> <span class="token punctuation">=</span> <span class="token boolean">false</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>外部 MCP 先保持 <code>enabled = false</code>，在具体项目中确认服务、认证和工具名后再启用。无凭据、无外部访问且工具白名单固定的仓库内只读 MCP，可以在项目配置中启用，并用新会话验证实际加载。OpenAI 官方 MCP 配置支持命令或 HTTP 服务、环境变量、OAuth、启停和工具白名单。<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/extend/mcp">Codex MCP</a></p>
+<h3 id="10-Plugin-的采用顺序"><a href="#10-Plugin-的采用顺序" class="headerlink" title="10. Plugin 的采用顺序"></a>10. Plugin 的采用顺序</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Plugin</th>
+<th align="left">当前建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Browser &#x2F; Computer Use</td>
+<td align="left">保留；Browser 优先，只有桌面软件或 DOM 不可达时用 Computer Use</td>
+</tr>
+<tr>
+<td align="left">Codex Security</td>
+<td align="left">P1 候选；高风险代码和发布前试用，用真实项目评估误报和覆盖</td>
+</tr>
+<tr>
+<td align="left">GitHub</td>
+<td align="left">仓库迁到 GitHub且需要 PR&#x2F;Issue&#x2F;Actions 联动时再安装</td>
+</tr>
+<tr>
+<td align="left">Figma</td>
+<td align="left">有正式设计文件时安装</td>
+</tr>
+<tr>
+<td align="left">Documents&#x2F;PDF&#x2F;Spreadsheets&#x2F;Presentations</td>
+<td align="left">用户要求对应交付物时使用，不作为普通编码常驻流程</td>
+</tr>
+<tr>
+<td align="left">Sites&#x2F;Cloudflare</td>
+<td align="left">只有部署目标匹配时使用，不改变项目已经决定的部署架构</td>
+</tr>
+<tr>
+<td align="left">Trello&#x2F;Asana&#x2F;ClickUp&#x2F;Atlassian</td>
+<td align="left">团队任务事实已迁入对应平台后才连接，不与唯一任务台账并存两套真相</td>
+</tr>
+</tbody></table></div>
+<p>安装插件前回答：它连接什么真实数据、读取什么、能写什么、如何撤销、失败时能否看见、停用后项目是否仍可开发。</p>
+<h3 id="11-项目统一门禁"><a href="#11-项目统一门禁" class="headerlink" title="11. 项目统一门禁"></a>11. 项目统一门禁</h3><p>工具能否成为 AI 能力，取决于是否有单一、稳定、非交互的入口。建议每个仓库最终支持：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">setup       安装或校验依赖
+dev         启动本地开发环境
+format      格式化或格式检查
+lint        静态检查
+typecheck   类型检查
+unit        单元测试
+integration 集成测试
+e2e         浏览器主链
+security    Secret + 依赖 + 授权专项
+build       生产构建
+check       汇总所有提交前门禁<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>可以落到 Python、<code>justfile</code>、Makefile、npm scripts、Maven Profile 或 Gradle Task，但整个项目只能有一个权威入口。Windows 下 CMD 只适合做薄启动器，结构化检查优先使用 Python 或项目原生任务工具。新项目默认不为旧脚本保留双轨兼容；只有存在真实消费者和迁移计划时才增加兼容层。AI 每次完成任务都必须报告哪些已运行、哪些跳过、哪些无法运行。</p>
+<h3 id="12-从项目到-Obsidian-的闭环"><a href="#12-从项目到-Obsidian-的闭环" class="headerlink" title="12. 从项目到 Obsidian 的闭环"></a>12. 从项目到 Obsidian 的闭环</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">项目事实
+├─ AGENTS.md：稳定规则
+├─ 任务台账：当前目标和状态
+├─ Git commit：执行过程、命令、测试、风险
+├─ Tests/Evidence：可重现证据
+└─ Skills：重复执行的方法
+        ↓ 脱敏与抽象
+Obsidian
+├─ Project：本次学习目标和进度
+├─ Resource：可跨项目复用的方法
+├─ Weekly Review：本周变化和下一步
+└─ MOC：长期导航<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>进入 Obsidian 的内容：决策模式、检查表、失败原因、工具适用边界、匿名化案例和下一次流程。</p>
+<p>不能进入 Obsidian 的内容：公司源码复制、Token、客户数据、内网地址、生产日志、真实账号和未经允许的设计资料。</p>
+<h3 id="13-推荐实施顺序"><a href="#13-推荐实施顺序" class="headerlink" title="13. 推荐实施顺序"></a>13. 推荐实施顺序</h3><h4 id="第一阶段：让环境真的能运行"><a href="#第一阶段：让环境真的能运行" class="headerlink" title="第一阶段：让环境真的能运行"></a>第一阶段：让环境真的能运行</h4><ul>
+<li><input disabled="" type="checkbox"> 安装并初始化 Ubuntu 24.04 WSL；</li>
+<li><input disabled="" type="checkbox"> 启动 Docker，完成 <code>docker run --rm hello-world</code>；</li>
+<li><input disabled="" type="checkbox"> 选择一个真实项目，在 Windows 和 Ubuntu 记录构建差异；</li>
+<li><input disabled="" type="checkbox"> 为项目建立唯一 <code>check</code> 命令。</li>
+</ul>
+<h4 id="第二阶段：建立基本安全反馈"><a href="#第二阶段：建立基本安全反馈" class="headerlink" title="第二阶段：建立基本安全反馈"></a>第二阶段：建立基本安全反馈</h4><ul>
+<li><input disabled="" type="checkbox"> 安装 <code>jq</code>、<code>yq</code> 和 <code>just</code>，或确认项目已有等价工具；</li>
+<li><input disabled="" type="checkbox"> 安装 Gitleaks；</li>
+<li><input disabled="" type="checkbox"> 评估已有 Grype 是否够用，再决定是否增加 Trivy；</li>
+<li><input disabled="" type="checkbox"> 将 Secret、依赖扫描接入项目 <code>check</code> 和 CI。</li>
+</ul>
+<h4 id="第三阶段：形成-AI-项目模板"><a href="#第三阶段：形成-AI-项目模板" class="headerlink" title="第三阶段：形成 AI 项目模板"></a>第三阶段：形成 AI 项目模板</h4><ul>
+<li><input disabled="" type="checkbox"> 建立通用 <code>AGENTS.md</code> 骨架；</li>
+<li><input disabled="" type="checkbox"> 建立安全的项目 <code>.codex/config.toml</code>；</li>
+<li><input disabled="" type="checkbox"> 创建并回放 <code>project-bootstrap</code>、<code>verify-delivery</code>、<code>retrospective-to-obsidian</code>；</li>
+<li><input disabled="" type="checkbox"> 将一次完整 0→1 项目作为这些模板的验收。</li>
+</ul>
+<h4 id="第四阶段：由真实缺口引入-MCP-Plugin"><a href="#第四阶段：由真实缺口引入-MCP-Plugin" class="headerlink" title="第四阶段：由真实缺口引入 MCP&#x2F;Plugin"></a>第四阶段：由真实缺口引入 MCP&#x2F;Plugin</h4><ul>
+<li><input disabled="" type="checkbox"> Browser 不足时评估 Playwright&#x2F;DevTools MCP；</li>
+<li><input disabled="" type="checkbox"> GitHub 成为真实远端时评估 GitHub Plugin；</li>
+<li><input disabled="" type="checkbox"> 有只读测试账号时评估 PostgreSQL MCP；</li>
+<li><input disabled="" type="checkbox"> 有真实观测平台或设计源时评估 Sentry&#x2F;Figma；</li>
+<li><input disabled="" type="checkbox"> 每次只增加一个扩展，用代表任务对比收益后保留或移除。</li>
+</ul>
+<blockquote>
+<p><strong>Important</strong> 你必须亲自完成<br>决定项目事实源、批准外部连接和写权限、选择最终技术基线、阅读关键 diff、执行真实 UAT，并判断哪些经验值得进入 Obsidian。AI 可以盘点、安装、生成配置和执行验证，但不能替你承担这些决定。</p>
+</blockquote>
+<h3 id="14-新项目开工检查卡"><a href="#14-新项目开工检查卡" class="headerlink" title="14. 新项目开工检查卡"></a>14. 新项目开工检查卡</h3><figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">项目名称：
+仓库与远端：
+目标用户与核心问题：
+当前阶段：需求 / 骨架 / 实现 / 验收 / 发布
+
+主编码模型：
+升级模型条件：
+Codex 用户配置：已验证 / 待验证
+项目 .codex/config.toml：已创建 / 不需要
+AGENTS.md：已创建 / 待补
+项目 Skill：
+
+Windows 构建：通过 / 不适用
+Ubuntu 24.04 构建：通过 / 不适用
+Docker/Compose：通过 / 不适用
+隔离数据库：通过 / 不适用
+Browser/Playwright：通过 / 不适用
+Secret Scan：通过 / 待补
+Dependency Scan：通过 / 待补
+统一 check：
+
+已启用 MCP：
+每个 MCP 的只读范围：
+暂时禁止：生产写入 / 自动 push / 自动发布 / 真实数据复制
+人工 UAT 负责人：我
+复盘目标笔记：<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>数据平台项目 的经历说明，AI 写代码的速度已经不是主要瓶颈。真正限制项目质量的是：电脑没有真实环境、项目没有统一命令、AI 看不到页面和数据库、规则散落、失败没有形成反馈、经验没有进入下一次项目。</p>
+<p>因此，我需要建设的不是一台“插件很多”的电脑，而是一台能够不断完成以下循环的工程工作站：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">提出目标 → AI 实现 → 工具验证 → 人工验收 → Git 留痕 → Obsidian 抽象 → Skill 固化<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>电脑公共层负责提供稳定能力，项目层负责提供真实边界，Obsidian 负责让一次项目变成下一次项目的起点。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/10/vibe-coding-workstation/">https://mirror18.github.io/2026/09/10/vibe-coding-workstation/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                    <span class="chip bg-color">AI 编程</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/">
+                                    <span class="chip bg-color">开发环境</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/12/ai-coding-boundaries/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-2.svg" class="responsive-img" alt="AI 编程功能边界与兼容性审查">
+                        
+                        <span class="card-title">AI 编程功能边界与兼容性审查</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-12
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%8A%9F%E8%83%BD%E8%BE%B9%E7%95%8C/">
+                        <span class="chip bg-color">功能边界</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/10/ai-coding-tools/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="AI 编程模型与工具选择指南">
+                        
+                        <span class="card-title">AI 编程模型与工具选择指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-10
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E5%85%B7%E9%80%89%E6%8B%A9/">
+                        <span class="chip bg-color">工具选择</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,1717 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="后端项目架构, Mirror&#39;s blog">
+    <meta name="description" content="来源：企业级微服务架构实践总结。
+核心要点
+根据项目的大小有多种项目架构，根据业务的需求使用不同的框架模式。
+但如果说要可拓展性强，那么最适合的就是用模块和微服务来将各端解耦。
+但这个也不是万能的，因为会造成性能浪费，有一半的时间都是在进行">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>后端项目架构 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-4.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">后端项目架构</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/java/">
+                                <span class="chip bg-color">java</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%A1%86%E6%9E%B6/">
+                                <span class="chip bg-color">框架</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%A8%A1%E5%9D%97/">
+                                <span class="chip bg-color">模块</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-04-18
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    13 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>来源：企业级微服务架构实践总结。</p>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>根据项目的大小有多种项目架构，根据业务的需求使用不同的框架模式。</li>
+<li>但如果说要可拓展性强，那么最适合的就是用模块和微服务来将各端解耦。</li>
+<li>但这个也不是万能的，因为会造成性能浪费，有一半的时间都是在进行通信。但是对于可持续发展的项目来说是当前最优解。</li>
+<li><strong>真实案例</strong>：企业级微服务项目 是一个典型的企业级微服务项目，包含 8 个服务模块 + 1 个共享模块。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><p>这是一个长期的文档。<br>究其原因是未来的职业发展方向是完全自己独立做出一个完整的商业项目。<br>而作为一个商业项目最基础的点不在于业务如何，而是项目架构上的完善，如果无法做到这点的话，那么初期项目快速上线，后续维修补充就成了灾难。</p>
+<hr>
+<h3 id="1-架构分层模型"><a href="#1-架构分层模型" class="headerlink" title="1 架构分层模型"></a>1 架构分层模型</h3><p>企业级项目的架构分为 4 层：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">┌─────────────────────────────────────────────────────────────────┐
+│                      客户端层                                    │
+│   浏览器 &#x2F; APP &#x2F; 小程序 &#x2F; 第三方调用                              │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      基础设施层（前置处理）                        │
+│   Gateway（路由&#x2F;认证&#x2F;限流&#x2F;日志） → Auth（登录&#x2F;签发Token）          │
+│   Nacos（注册中心&#x2F;配置中心）                                      │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      业务服务层（微服务）                          │
+│   user（用户&#x2F;组织） system（系统&#x2F;文件） portal（门户&#x2F;消息）        │
+│   bpm（流程引擎） form（表单引擎） fpxt（飞屏&#x2F;大屏）              │
+│   job（定时任务） ureport（报表）                                 │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      数据与中间件层                                │
+│   MySQL &#x2F; Redis &#x2F; RocketMQ &#x2F; Elasticsearch &#x2F; MinIO               │
+└─────────────────────────────────────────────────────────────────┘<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="2-模块拆分原则"><a href="#2-模块拆分原则" class="headerlink" title="2 模块拆分原则"></a>2 模块拆分原则</h3><p><strong>为什么要拆分模块？</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>单体架构</th>
+<th>微服务架构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>修改一个功能</td>
+<td>整个应用重新部署</td>
+<td>只部署对应服务</td>
+</tr>
+<tr>
+<td>某模块流量激增</td>
+<td>无法单独扩容</td>
+<td>单独扩容该服务</td>
+</tr>
+<tr>
+<td>一个模块崩溃</td>
+<td>整个应用不可用</td>
+<td>其他服务正常运行</td>
+</tr>
+<tr>
+<td>团队协作</td>
+<td>代码冲突频繁</td>
+<td>各团队独立开发</td>
+</tr>
+<tr>
+<td>技术栈</td>
+<td>必须统一</td>
+<td>不同服务可用不同技术栈</td>
+</tr>
+</tbody></table></div>
+<p><strong>拆分原则</strong>：</p>
+<ol>
+<li><strong>单一职责</strong>：每个服务只负责一个业务领域</li>
+<li><strong>高内聚低耦合</strong>：服务内部高度聚合，服务之间松散耦合</li>
+<li><strong>业务边界</strong>：按业务能力划分服务</li>
+<li><strong>数据独立</strong>：每个服务独立数据库</li>
+<li><strong>渐进式拆分</strong>：从单体逐步拆分，不要一步到位</li>
+</ol>
+<h3 id="3-公共模块（framework）设计"><a href="#3-公共模块（framework）设计" class="headerlink" title="3 公共模块（framework）设计"></a>3 公共模块（framework）设计</h3><p>在进入业务模块之前，需要先搭建公共模块。这是所有微服务的基石。</p>
+<p><strong>分层设计</strong>：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">common（公共模块）
+├── common-core        # 核心工具（不依赖框架）
+│   ├── 通用实体类（IUser, JsonResult, BaseEntity）
+│   ├── 异常类（BusinessException, RuntimeException）
+│   ├── 常量类（SysConstant, SecurityConstants）
+│   ├── 工具类（StringUtils, BeanUtil, DateUtils）
+│   └── 响应封装（JsonResult, PageResult）
+│
+├── common-dto         # 数据传输对象
+│   ├── 用户 DTO（OsUserDto, OsInstDto）
+│   ├── 系统 DTO（SysMenuDto, SysAppDto）
+│   └── 通用 DTO
+│
+├── common-cloud       # 微服务公共配置
+│   ├── Nacos 配置
+│   ├── Feign 配置
+│   └── Ribbon 配置
+│
+└── common-spring-boot-starter  # Spring Boot Starter
+    ├── 自动配置类
+    ├── Bean 注入
+    └── 拦截器&#x2F;过滤器<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>common-core vs common-spring-boot-starter 的区别</strong>：</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>依赖框架</th>
+<th>内容</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>common-core</td>
+<td>不依赖</td>
+<td>纯 Java 工具类、实体类、常量</td>
+<td>所有模块都能用</td>
+</tr>
+<tr>
+<td>common-spring-boot-starter</td>
+<td>依赖 Spring</td>
+<td>Bean 注入、自动配置、拦截器</td>
+<td>只有 Spring 项目能用</td>
+</tr>
+</tbody></table></div>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">// common-core：不依赖框架的工具类</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">StringUtils</span> <span class="token punctuation">&#123;</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">boolean</span> <span class="token function">isEmpty</span><span class="token punctuation">(</span><span class="token class-name">String</span> str<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">return</span> str <span class="token operator">==</span> <span class="token keyword">null</span> <span class="token operator">||</span> str<span class="token punctuation">.</span><span class="token function">isEmpty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token comment">// common-spring-boot-starter：依赖框架的自动配置</span>
+<span class="token annotation punctuation">@Configuration</span>
+<span class="token annotation punctuation">@EnableConfigurationProperties</span><span class="token punctuation">(</span><span class="token class-name">SecurityProperties</span><span class="token punctuation">.</span><span class="token keyword">class</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">SecurityAutoConfiguration</span> <span class="token punctuation">&#123;</span>
+    <span class="token annotation punctuation">@Bean</span>
+    <span class="token annotation punctuation">@ConditionalOnMissingBean</span>
+    <span class="token keyword">public</span> <span class="token class-name">TokenStore</span> <span class="token function">tokenStore</span><span class="token punctuation">(</span><span class="token class-name">RedisConnectionFactory</span> factory<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token class-name">RedisTokenStore</span><span class="token punctuation">(</span>factory<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="4-基础设施层详解"><a href="#4-基础设施层详解" class="headerlink" title="4 基础设施层详解"></a>4 基础设施层详解</h3><h4 id="4-1-Gateway-网关模块"><a href="#4-1-Gateway-网关模块" class="headerlink" title="4.1 Gateway 网关模块"></a>4.1 Gateway 网关模块</h4><p><strong>职责</strong>：</p>
+<ul>
+<li>路由转发：将请求按 URL 分发到对应的微服务</li>
+<li>统一认证：解析 JWT Token，验证用户身份</li>
+<li>安全防护：XSS 防护、SQL 注入防护、IP 黑白名单</li>
+<li>日志记录：记录完整的请求&#x2F;响应日志</li>
+<li>熔断超时：Hystrix 超时保护</li>
+</ul>
+<p><strong>请求处理流程</strong>：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">客户端请求
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  1. CacheBodyGlobalFilter                                        │
+│     缓存 POST&#x2F;PUT 请求 Body（解决 Body 不能重复读的问题）          │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  2. UserFilter                                                    │
+│     敏感接口（druid&#x2F;actuator）的用户权限控制                        │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  3. XssRequestGlobalFilter                                       │
+│     XSS 攻击防护（GET 清理 QueryParam，POST 清理 Body）           │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  4. ApiTokenFilter                                               │
+│     外部 API 鉴权（Token 验证 + IP 黑白名单 + 接口授权）          │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  5. GatewayLogFilter                                             │
+│     记录完整请求&#x2F;响应日志（通过 ApplicationEventPublisher 发布）   │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+  转发到后端微服务<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>Gateway 的 Feign 客户端</strong>：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">// 网关需要调用用户服务验证 Token</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"user-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">UserClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token class-name">User</span> <span class="token function">findByUsername</span><span class="token punctuation">(</span><span class="token annotation punctuation">@RequestParam</span><span class="token punctuation">(</span><span class="token string">"username"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> username<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">JsonResult</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">User</span><span class="token punctuation">></span></span> <span class="token function">getLoginUserInfoByToken</span><span class="token punctuation">(</span><span class="token annotation punctuation">@RequestParam</span><span class="token punctuation">(</span><span class="token string">"token"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token comment">// 网关需要调用系统服务获取接口授权信息</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"system-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">SystemClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token class-name">JsonResult</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">SysAppManagerDto</span><span class="token punctuation">></span></span> <span class="token function">getAuthManagerByPkId</span><span class="token punctuation">(</span><span class="token class-name">String</span> id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">List</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">SysAppAuthDto</span><span class="token punctuation">></span></span> <span class="token function">findListByAppId</span><span class="token punctuation">(</span><span class="token class-name">String</span> appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">void</span> <span class="token function">save</span><span class="token punctuation">(</span><span class="token class-name">SysAppLogDto</span> sysAppLogDto<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="4-2-Auth-认证模块"><a href="#4-2-Auth-认证模块" class="headerlink" title="4.2 Auth 认证模块"></a>4.2 Auth 认证模块</h4><p><strong>职责</strong>：</p>
+<ul>
+<li>登录认证：用户名密码&#x2F;验证码&#x2F;企业微信&#x2F;钉钉</li>
+<li>Token 管理：生成&#x2F;刷新&#x2F;注销 Token</li>
+<li>OAuth2 授权服务器</li>
+</ul>
+<p><strong>Auth vs User 的区别</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>职责</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Auth</td>
+<td>登录认证</td>
+<td>验证用户合法性，签发 Token</td>
+</tr>
+<tr>
+<td>User</td>
+<td>用户管理</td>
+<td>用户 CRUD、组织架构、权限管理</td>
+</tr>
+</tbody></table></div>
+<p><strong>登录流程</strong>：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">用户输入用户名密码
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  Auth 模块                                                       │
+│  1. 验证用户名密码                                                │
+│  2. 调用 User 服务获取用户信息和权限                               │
+│  3. 将不变信息（userId）存入 JWT                                   │
+│  4. 将可变信息（name、权限、手机号）存入 Redis                      │
+│  5. 签发 Token 返回给前端                                         │
+└─────────────────────────────────────────────────────────────────┘
+    │
+    ▼
+前端存储 Token，后续请求携带 Token<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="4-3-Nacos-注册中心-配置中心"><a href="#4-3-Nacos-注册中心-配置中心" class="headerlink" title="4.3 Nacos 注册中心&#x2F;配置中心"></a>4.3 Nacos 注册中心&#x2F;配置中心</h4><p><strong>职责</strong>：</p>
+<ul>
+<li>注册中心：所有微服务启动时向 Nacos 注册，网关通过 Nacos 发现服务</li>
+<li>配置中心：所有配置托管到 Nacos，支持动态刷新</li>
+</ul>
+<p><strong>配置分离策略</strong>：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">本地 bootstrap.yml（最小配置）
+├── server.port: 7009
+├── spring.application.name: system-service
+└── management.endpoints.web.exposure.include: &#39;*&#39;
+
+Nacos 配置中心（业务配置）
+├── 数据源配置
+├── Redis 配置
+├── 日志配置
+├── 多租户配置
+└── 定时任务配置<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="5-业务服务层详解"><a href="#5-业务服务层详解" class="headerlink" title="5 业务服务层详解"></a>5 业务服务层详解</h3><h4 id="5-1-User-用户服务"><a href="#5-1-User-用户服务" class="headerlink" title="5.1 User 用户服务"></a>5.1 User 用户服务</h4><p><strong>职责</strong>：用户管理、组织架构、权限管理</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li>用户 CRUD（新建、修改、删除、查询）</li>
+<li>组织架构（机构、岗位、角色、用户组）</li>
+<li>权限管理（菜单、按钮、数据权限）</li>
+<li>消息发送（短信、邮件、推送）</li>
+<li>Activiti 工作流集成</li>
+</ul>
+<p><strong>被其他服务调用的接口</strong>：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">// 其他服务通过 Feign 调用 User 服务</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"user-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">UserClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token comment">// 用户信息</span>
+    <span class="token class-name">User</span> <span class="token function">findByUsername</span><span class="token punctuation">(</span><span class="token class-name">String</span> username<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">User</span> <span class="token function">getUserById</span><span class="token punctuation">(</span><span class="token class-name">String</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">User</span> <span class="token function">findByMobile</span><span class="token punctuation">(</span><span class="token class-name">String</span> mobile<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// 组织信息</span>
+    <span class="token class-name">String</span> <span class="token function">findTenanIdByDomain</span><span class="token punctuation">(</span><span class="token class-name">String</span> domain<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">List</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">SysMenuDto</span><span class="token punctuation">></span></span> <span class="token function">getMenusByAppId</span><span class="token punctuation">(</span><span class="token class-name">String</span> appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="5-2-System-系统服务"><a href="#5-2-System-系统服务" class="headerlink" title="5.2 System 系统服务"></a>5.2 System 系统服务</h4><p><strong>职责</strong>：应用管理、文件管理、字典管理、接口 API 管理</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li>应用管理（安装、卸载、导入导出）</li>
+<li>文件管理（上传、下载、预览）</li>
+<li>字典&#x2F;树形&#x2F;序列号管理</li>
+<li>系统配置&#x2F;站点设置</li>
+<li>接口 API 管理</li>
+<li>XXL-Job 定时任务集成</li>
+<li>多租户支持</li>
+</ul>
+<p><strong>跨服务调用示例</strong>（应用删除时需要删除多个服务的数据）：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token annotation punctuation">@Service</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">SysAppServiceImpl</span> <span class="token punctuation">&#123;</span>
+
+    <span class="token annotation punctuation">@Resource</span>
+    <span class="token keyword">private</span> <span class="token class-name">FormClient</span> formClient<span class="token punctuation">;</span>      <span class="token comment">// 表单服务</span>
+    <span class="token annotation punctuation">@Resource</span>
+    <span class="token keyword">private</span> <span class="token class-name">BpmClient</span> bpmClient<span class="token punctuation">;</span>        <span class="token comment">// 流程服务</span>
+    <span class="token annotation punctuation">@Resource</span>
+    <span class="token keyword">private</span> <span class="token class-name">PortalClient</span> portalClient<span class="token punctuation">;</span>  <span class="token comment">// 门户服务</span>
+    <span class="token annotation punctuation">@Resource</span>
+    <span class="token keyword">private</span> <span class="token class-name">UreportClient</span> ureportClient<span class="token punctuation">;</span><span class="token comment">// 报表服务</span>
+
+    <span class="token annotation punctuation">@GlobalTransactional</span>  <span class="token comment">// Seata 分布式事务</span>
+    <span class="token keyword">public</span> <span class="token keyword">boolean</span> <span class="token function">delete</span><span class="token punctuation">(</span><span class="token class-name">String</span> appId<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token comment">// 删除其他服务的数据</span>
+        formClient<span class="token punctuation">.</span><span class="token function">delete</span><span class="token punctuation">(</span>appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        bpmClient<span class="token punctuation">.</span><span class="token function">delete</span><span class="token punctuation">(</span>appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        portalClient<span class="token punctuation">.</span><span class="token function">delete</span><span class="token punctuation">(</span>appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// 报表服务可能未启动，做容错处理</span>
+        <span class="token keyword">try</span> <span class="token punctuation">&#123;</span>
+            ureportClient<span class="token punctuation">.</span><span class="token function">delete</span><span class="token punctuation">(</span>appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">RuntimeException</span> e<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span><span class="token function">getMessage</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">indexOf</span><span class="token punctuation">(</span><span class="token string">"Load balancer does not have available server"</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                log<span class="token punctuation">.</span><span class="token function">info</span><span class="token punctuation">(</span><span class="token string">"ureport 服务未启动"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">&#125;</span> <span class="token keyword">else</span> <span class="token punctuation">&#123;</span>
+                <span class="token keyword">throw</span> e<span class="token punctuation">;</span>
+            <span class="token punctuation">&#125;</span>
+        <span class="token punctuation">&#125;</span>
+
+        <span class="token comment">// 删除本服务数据</span>
+        <span class="token function">delDataOfApp</span><span class="token punctuation">(</span>appId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="5-3-Portal-门户服务"><a href="#5-3-Portal-门户服务" class="headerlink" title="5.3 Portal 门户服务"></a>5.3 Portal 门户服务</h4><p><strong>职责</strong>：门户首页、消息中心、提醒管理</p>
+<p><strong>Feign 客户端</strong>：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">// 调用 BPM 服务获取待办任务</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"bpm-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">BpmTaskClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token class-name">JsonResult</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">List</span><span class="token punctuation">&lt;</span><span class="token class-name">JSONObject</span><span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">getDataListByUserId</span><span class="token punctuation">(</span><span class="token class-name">String</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">JsonResult</span> <span class="token function">getMyApprovedTaskCount</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token comment">// 调用用户服务获取用户信息</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"user-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">OsUserClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token class-name">OsUserDto</span> <span class="token function">getById</span><span class="token punctuation">(</span><span class="token class-name">String</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="5-4-FPXT-飞屏服务"><a href="#5-4-FPXT-飞屏服务" class="headerlink" title="5.4 FPXT 飞屏服务"></a>5.4 FPXT 飞屏服务</h4><p><strong>职责</strong>：大屏数据展示、数据可视化</p>
+<p><strong>特殊依赖</strong>：</p>
+<ul>
+<li>RocketMQ：消息队列集成</li>
+<li>Elasticsearch：搜索引擎集成</li>
+<li>Seata：分布式事务</li>
+</ul>
+<h3 id="6-共享模块（shared-module）设计"><a href="#6-共享模块（shared-module）设计" class="headerlink" title="6 共享模块（shared-module）设计"></a>6 共享模块（shared-module）设计</h3><p><strong>设计目的</strong>：避免 Feign 接口在多个模块中重复定义</p>
+<p><strong>目录结构</strong>：</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">shared-module&#x2F;src&#x2F;main&#x2F;java&#x2F;com&#x2F;example&#x2F;feign&#x2F;
+├── common&#x2F;          # 通用 Feign 接口
+│   ├── BpmClient.java
+│   ├── FormClient.java
+│   ├── OrgClient.java
+│   ├── SystemClient.java    # 万能请求封装
+│   └── PortalClient.java
+├── org&#x2F;             # 用户组织相关
+│   ├── UserClient.java
+│   ├── OsGradeRoleClient.java
+│   └── OsGroupMenuClient.java
+├── form&#x2F;            # 表单相关
+│   └── FormClient.java
+├── bpm&#x2F;             # 流程相关
+│   └── BpmClient.java
+├── portal&#x2F;          # 门户相关
+│   └── PortalClient.java
+└── sys&#x2F;             # 系统相关
+    ├── SystemClient.java
+    ├── RemoteAppService.java
+    └── RemoteMenuService.java<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>万能请求封装</strong>（设计亮点）：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">/**
+ * 通过路径变量实现动态 URL 调用
+ * 一个 Feign 接口可以覆盖目标服务的所有 API
+ */</span>
+<span class="token annotation punctuation">@FeignClient</span><span class="token punctuation">(</span>name <span class="token operator">=</span> <span class="token string">"system-service"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">SystemClient</span> <span class="token punctuation">&#123;</span>
+    <span class="token annotation punctuation">@PostMapping</span><span class="token punctuation">(</span><span class="token string">"&#123;url&#125;"</span><span class="token punctuation">)</span>
+    <span class="token class-name">Object</span> <span class="token function">executePostApi</span><span class="token punctuation">(</span><span class="token annotation punctuation">@PathVariable</span><span class="token punctuation">(</span><span class="token string">"url"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> url<span class="token punctuation">,</span> <span class="token annotation punctuation">@RequestBody</span> <span class="token class-name">Object</span> params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token annotation punctuation">@GetMapping</span><span class="token punctuation">(</span><span class="token string">"&#123;url&#125;"</span><span class="token punctuation">)</span>
+    <span class="token class-name">Object</span> <span class="token function">executeGetApi</span><span class="token punctuation">(</span><span class="token annotation punctuation">@PathVariable</span><span class="token punctuation">(</span><span class="token string">"url"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> url<span class="token punctuation">,</span> <span class="token annotation punctuation">@SpringQueryMap</span> <span class="token class-name">Object</span> params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="7-服务间通信模型"><a href="#7-服务间通信模型" class="headerlink" title="7 服务间通信模型"></a>7 服务间通信模型</h3><h4 id="7-1-同步通信（OpenFeign）"><a href="#7-1-同步通信（OpenFeign）" class="headerlink" title="7.1 同步通信（OpenFeign）"></a>7.1 同步通信（OpenFeign）</h4><figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">┌─────────────────────────────────────────────────────────────────┐
+│                      服务间 Feign 调用                           │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   gateway-service                                                 │
+│       ├── Feign ──► user-service   (用户验证、Token 解析)          │
+│       ├── Feign ──► system-service (接口鉴权、日志保存)            │
+│       └── Feign ──► auth-service   (API 鉴权)                     │
+│                                                                 │
+│   system-service                                                  │
+│       ├── Feign ──► bpm-service    (应用数据管理)                  │
+│       ├── Feign ──► form-service   (应用数据管理)                  │
+│       ├── Feign ──► portal-service (应用数据管理)                  │
+│       └── Feign ──► report-service (应用数据管理)                 │
+│                                                                 │
+│   portal-service                                                  │
+│       ├── Feign ──► user-service   (用户信息)                      │
+│       └── Feign ──► bpm-service    (待办任务)                      │
+│                                                                 │
+│   data-service                                                    │
+│       ├── Feign ──► user-service   (用户信息)                      │
+│       ├── Feign ──► system-service (系统配置)                      │
+│       ├── Feign ──► bpm-service    (流程数据)                      │
+│       └── Feign ──► form-service   (表单数据)                      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="7-2-异步通信（RocketMQ）"><a href="#7-2-异步通信（RocketMQ）" class="headerlink" title="7.2 异步通信（RocketMQ）"></a>7.2 异步通信（RocketMQ）</h4><figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">gateway-service ──MQ──► 日志服务（异步记录请求日志）
+data-service   ──MQ──► 数据同步（大屏数据更新）<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h3 id="8-认证与鉴权模型"><a href="#8-认证与鉴权模型" class="headerlink" title="8 认证与鉴权模型"></a>8 认证与鉴权模型</h3><h4 id="8-1-本地化鉴权"><a href="#8-1-本地化鉴权" class="headerlink" title="8.1 本地化鉴权"></a>8.1 本地化鉴权</h4><p><strong>核心思想</strong>：微服务不做 JWT 解析，只做本地权限比较</p>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">┌─────────────────────────────────────────────────────────────────┐
+│                      本地化鉴权流程                               │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   1. 用户登录（Auth 模块）                                        │
+│      ├── 验证用户名密码                                           │
+│      ├── 调用 User 服务获取用户信息和权限                          │
+│      ├── 不变信息（userId）存入 JWT                               │
+│      ├── 可变信息（name、权限、手机号）存入 Redis                   │
+│      └── 签发 Token 返回给前端                                    │
+│                                                                 │
+│   2. 请求进入（Gateway 模块）                                     │
+│      ├── 解析 JWT，获取 userId                                    │
+│      ├── 从 Redis 获取用户完整信息                                │
+│      ├── 将用户信息写入请求头                                      │
+│      └── 转发到对应微服务                                         │
+│                                                                 │
+│   3. 微服务处理（业务模块）                                       │
+│      ├── 从请求头获取用户信息                                      │
+│      ├── 比较权限 code（本地比较，不调用其他服务）                  │
+│      └── 返回业务数据                                             │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="8-2-权限-code-比较"><a href="#8-2-权限-code-比较" class="headerlink" title="8.2 权限 code 比较"></a>8.2 权限 code 比较</h4><figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token comment">// 微服务本地鉴权示例</span>
+<span class="token annotation punctuation">@RestController</span>
+<span class="token annotation punctuation">@RequestMapping</span><span class="token punctuation">(</span><span class="token string">"/api/user"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">SysUserController</span> <span class="token punctuation">&#123;</span>
+
+    <span class="token annotation punctuation">@GetMapping</span><span class="token punctuation">(</span><span class="token string">"/list"</span><span class="token punctuation">)</span>
+    <span class="token keyword">public</span> <span class="token class-name">Result</span> <span class="token function">list</span><span class="token punctuation">(</span><span class="token annotation punctuation">@RequestHeader</span><span class="token punctuation">(</span><span class="token string">"X-User-Name"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> userName<span class="token punctuation">,</span>
+                       <span class="token annotation punctuation">@RequestHeader</span><span class="token punctuation">(</span><span class="token string">"X-User-Permission"</span><span class="token punctuation">)</span> <span class="token class-name">String</span> permissions<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token comment">// 本地比较权限 code</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>permissions<span class="token punctuation">.</span><span class="token function">contains</span><span class="token punctuation">(</span><span class="token string">"sys:user:list"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+            <span class="token keyword">return</span> <span class="token class-name">Result</span><span class="token punctuation">.</span><span class="token function">error</span><span class="token punctuation">(</span><span class="token number">403</span><span class="token punctuation">,</span> <span class="token string">"无权限"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span>
+        <span class="token keyword">return</span> <span class="token class-name">Result</span><span class="token punctuation">.</span><span class="token function">success</span><span class="token punctuation">(</span>userService<span class="token punctuation">.</span><span class="token function">list</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="9-部署架构"><a href="#9-部署架构" class="headerlink" title="9 部署架构"></a>9 部署架构</h3><h4 id="9-1-配置分离策略"><a href="#9-1-配置分离策略" class="headerlink" title="9.1 配置分离策略"></a>9.1 配置分离策略</h4><figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">release&#x2F;conf&#x2F;services&#x2F;
+├── gateway&#x2F;
+│   ├── bootstrap.yml    # 本地最小配置（端口、应用名）
+│   └── application.yml  # 路由规则、安全白名单
+├── auth&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml  # OAuth2 配置、Token 存储
+├── system&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml  # 数据源、多租户、Seata
+├── user&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml  # 数据源、Seata
+├── portal&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml
+├── job&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml
+├── ureport&#x2F;
+│   ├── bootstrap.yml
+│   └── application.yml
+└── fpxt&#x2F;
+    ├── bootstrap.yml
+    └── application.yml<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="9-2-各模块技术栈对比"><a href="#9-2-各模块技术栈对比" class="headerlink" title="9.2 各模块技术栈对比"></a>9.2 各模块技术栈对比</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>端口</th>
+<th>启动类</th>
+<th>特殊依赖</th>
+<th>Seata</th>
+<th>Feign 客户端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>gateway</td>
+<td>9900</td>
+<td>GatewayApplication</td>
+<td>WebFlux, Gateway, Zipkin, RocketMQ</td>
+<td>✗</td>
+<td>UserClient, SystemClient</td>
+</tr>
+<tr>
+<td>auth</td>
+<td>8009</td>
+<td>AuthApplication</td>
+<td>OAuth2, Thymeleaf, Session-Redis</td>
+<td>✗</td>
+<td>OsUserClient, FpxtClient</td>
+</tr>
+<tr>
+<td>user</td>
+<td>-</td>
+<td>UserApplication</td>
+<td>Activiti, 消息发送</td>
+<td>✓</td>
+<td>被其他服务调用</td>
+</tr>
+<tr>
+<td>system</td>
+<td>7009</td>
+<td>SystemApplication</td>
+<td>XXL-Job, 多租户</td>
+<td>✓</td>
+<td>BpmClient, FormClient, PortalClient, UreportClient</td>
+</tr>
+<tr>
+<td>portal</td>
+<td>-</td>
+<td>PortalApplication</td>
+<td>Activiti, Thymeleaf</td>
+<td>✓</td>
+<td>BpmTaskClient, OsUserClient</td>
+</tr>
+<tr>
+<td>job</td>
+<td>-</td>
+<td>JobApplication</td>
+<td>XXL-Job Admin, 多数据库</td>
+<td>✗</td>
+<td>UserClient</td>
+</tr>
+<tr>
+<td>ureport</td>
+<td>-</td>
+<td>ReportApplication</td>
+<td>UReport2, POI</td>
+<td>✓</td>
+<td>被其他服务调用</td>
+</tr>
+<tr>
+<td>fpxt</td>
+<td>-</td>
+<td>DataApplication</td>
+<td>RocketMQ, Elasticsearch</td>
+<td>✓</td>
+<td>BpmClient, FormClient, SystemClient, UserClient</td>
+</tr>
+</tbody></table></div>
+<h3 id="10-架构设计思维"><a href="#10-架构设计思维" class="headerlink" title="10 架构设计思维"></a>10 架构设计思维</h3><figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">1. 分层思维
+   ├── 表现层（Controller）
+   ├── 业务层（Service）
+   ├── 数据访问层（Repository）
+   └── 基础设施层（中间件、数据库）
+
+2. 抽象思维
+   ├── 接口抽象（Feign 接口定义）
+   ├── 模块抽象（shared-module 共享模块）
+   └── 服务抽象（服务名常量）
+
+3. 解耦思维
+   ├── 模块解耦（Maven 多模块）
+   ├── 服务解耦（微服务独立部署）
+   └── 数据解耦（每个服务独立数据库）
+
+4. 复用思维
+   ├── 组件复用（common-core 工具类）
+   ├── 服务复用（Feign 接口复用）
+   └── 配置复用（Nacos 共享配置）
+
+5. 扩展思维
+   ├── 水平扩展（集群部署）
+   ├── 垂直扩展（升级配置）
+   └── 功能扩展（新模块接入）
+
+6. 容错思维
+   ├── 熔断降级（Hystrix 超时）
+   ├── 限流保护（Sentinel）
+   └── 重试机制（Feign 重试）
+
+7. 安全思维
+   ├── 认证授权（OAuth2 + JWT）
+   ├── 数据加密（HTTPS + 敏感信息加密）
+   └── 攻击防护（XSS&#x2F;SQL注入&#x2F;IP黑白名单）
+
+8. 性能思维
+   ├── 缓存策略（Redis + 本地缓存）
+   ├── 异步处理（RocketMQ 异步消息）
+   └── 数据库优化（索引 + 分页）<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ol>
+<li>后端项目架构的核心是<strong>分层</strong>和<strong>解耦</strong>，通过模块化和微服务化实现业务隔离。</li>
+<li>公共模块（common-core）不依赖框架，是所有模块的基石。</li>
+<li>Gateway 是微服务的入口，承担认证、安全、日志等职责。</li>
+<li>Auth 只负责登录和签发 Token，User 负责用户管理，职责分离。</li>
+<li>Nacos 作为注册中心和配置中心，实现服务发现和配置统一管理。</li>
+<li>Feign 接口统一放在 shared-module 模块，避免重复定义。</li>
+<li>分布式事务使用 Seata @GlobalTransactional，对可能未启动的服务做容错处理。</li>
+<li>本地化鉴权：微服务不做 JWT 解析，只做权限 code 本地比较。</li>
+</ol>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/04/18/backend-architecture/">https://mirror18.github.io/2026/04/18/backend-architecture/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/java/">
+                                    <span class="chip bg-color">java</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%A1%86%E6%9E%B6/">
+                                    <span class="chip bg-color">框架</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%A8%A1%E5%9D%97/">
+                                    <span class="chip bg-color">模块</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/05/24/codex-skills/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-2.svg" class="responsive-img" alt="Codex Skills 使用指南">
+                        
+                        <span class="card-title">Codex Skills 使用指南</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-05-24
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%B7%A5%E5%85%B7/" class="post-category">
+                                    工具
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Codex/">
+                        <span class="chip bg-color">Codex</span>
+                    </a>
+                    
+                    <a href="/tags/Obsidian/">
+                        <span class="chip bg-color">Obsidian</span>
+                    </a>
+                    
+                    <a href="/tags/PARA/">
+                        <span class="chip bg-color">PARA</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/04/18/cassandra/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-0.svg" class="responsive-img" alt="Cassandra">
+                        
+                        <span class="card-title">Cassandra</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-04-18
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/docker/">
+                        <span class="chip bg-color">docker</span>
+                    </a>
+                    
+                    <a href="/tags/cassandra/">
+                        <span class="chip bg-color">cassandra</span>
+                    </a>
+                    
+                    <a href="/tags/nosql/">
+                        <span class="chip bg-color">nosql</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

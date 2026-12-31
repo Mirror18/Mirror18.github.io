@@ -1,0 +1,1345 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="AI 项目文档编写通用指南, Mirror&#39;s blog">
+    <meta name="description" content="本笔记是以后所有 AI 项目文档体系的通用母版：新增、修改或删除项目文档时，先按它判断三件事——写哪一类、放在哪里、写成什么样。内容提炼自一个真实量化交易项目的 documentation-guide.md 实战指南，去掉了项目特定细节，保">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>AI 项目文档编写通用指南 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-2.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">AI 项目文档编写通用指南</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                <span class="chip bg-color">AI 编程</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/AI/" class="post-category">
+                                AI
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-11-15
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    12 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>本笔记是以后所有 AI 项目文档体系的通用母版：新增、修改或删除项目文档时，先按它判断三件事——<strong>写哪一类、放在哪里、写成什么样</strong>。内容提炼自一个真实量化交易项目的 <code>documentation-guide.md</code> 实战指南，去掉了项目特定细节，保留经过实战验证的取舍；开新项目时把它裁剪为项目内的文档指南即可。</p>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>先回答”读者此刻要做什么”，再决定文档类型。教程、操作指南、参考、解释四类不混写，一篇文档只承担一种主要职责。</li>
+<li>单一事实源 + Docs as code：一个事实只在一处定义，其他文档链接过去；文档与代码同仓库、同评审、同提交，不通过”另发一个 Wiki”绕开评审。</li>
+<li>只写当前事实：计划中的能力必须显式标注 <code>&gt; 状态：目标态（尚未实现）</code>，不把路线图、里程碑和一次性验证证据写成永久现状。AI 项目里这条尤其致命——AI 会照文档执行，把计划当现状会直接误导它。</li>
+<li>每篇文档必须有 owner 和最近复核日期；无主文档会腐烂。复核超过一个季度且期间代码有变更，应在下一次相关改动中复核。</li>
+<li>AI 项目的特殊纪律：<code>AGENTS.md</code> 承载代理强制约束，与解释性文档分开；AI 生成的文档初稿必须人工核对事实、命令与链接后才能合入。</li>
+<li>动笔前写不出”本文读者是谁、读完能做什么”这句话，就不该写这篇文档，或应并入已有文档。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-依据与来源"><a href="#1-依据与来源" class="headerlink" title="1. 依据与来源"></a>1. 依据与来源</h3><p>这些取舍不是凭空制定的，来自公开标准与工程实践：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>被采用的做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://diataxis.fr/start-here/">Diátaxis</a></td>
+<td>按读者需求把文档分为教程、操作指南、参考、解释四类，不混写</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://www.writethedocs.org/guide/">Write the Docs</a></td>
+<td>Docs as code：与代码同仓库、同评审、可自动检查；文档应可扫读、一致、最新</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://opensource.guide/starting-a-project/">GitHub Open Source Guides</a></td>
+<td>根目录保留 README 与贡献说明；README 回答”是什么、为什么、怎么开始、去哪求助”</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://abseil.io/resources/swe-book/html/ch10.html">Software Engineering at Google, ch.10</a></td>
+<td>文档分类；单一职责；明确 owner 与最近复核日期；及时废弃过期文档</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://adr.github.io/">ADR</a></td>
+<td>架构决策逐条记录上下文、决策与后果；记录不可变，用新记录取代旧记录</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://arc42.org/overview">arc42</a> &#x2F; <a target="_blank" rel="noopener" href="https://c4model.com/">C4</a></td>
+<td>架构文档覆盖目标、约束、上下文、构建块、运行时、部署、决策、质量与风险</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a></td>
+<td>有版本发布时维护面向人的变更日志；提交记录不能代替变更日志</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://developers.google.com/style">Google developer documentation style guide</a></td>
+<td>术语、语气、格式的一致性；风格服务于清晰，不机械套用</td>
+</tr>
+</tbody></table></div>
+<h3 id="2-动笔前的三个判断"><a href="#2-动笔前的三个判断" class="headerlink" title="2. 动笔前的三个判断"></a>2. 动笔前的三个判断</h3><p><strong>第一，分类。</strong> 四类文档按读者需求划分，不按团队或时间划分：</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>读者的问题</th>
+<th>合格标准</th>
+<th>常见错误</th>
+<th>典型位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>教程 Tutorial</td>
+<td>我第一次怎么跑通？</td>
+<td>有前置条件、编号步骤、可复制命令、预期结果</td>
+<td>大段解释设计；步骤缺失导致跑不通</td>
+<td>README 快速开始</td>
+</tr>
+<tr>
+<td>操作指南 How-to</td>
+<td>我要完成某个任务，怎么做？</td>
+<td>面向已入门者；前提、步骤、验证、失败处理</td>
+<td>写成概念介绍；没有验收点</td>
+<td>运行手册、部署文档</td>
+</tr>
+<tr>
+<td>参考 Reference</td>
+<td>这个字段&#x2F;接口&#x2F;表&#x2F;参数到底是什么？</td>
+<td>完整、准确、结构化，不含叙事</td>
+<td>夹带教程；描述过期</td>
+<td>API 契约、数据模型、术语表</td>
+</tr>
+<tr>
+<td>解释 Explanation</td>
+<td>为什么这样设计？边界在哪？</td>
+<td>给出背景、权衡、被否决的方案</td>
+<td>只写结论；把目标态写成现状</td>
+<td>产品&#x2F;架构概述、策略文档、ADR</td>
+</tr>
+</tbody></table></div>
+<p>判定口诀：教新人做成一件事 → 教程；让会做的人按步骤完成工作 → 操作指南；供人查阅事实 → 参考；帮人理解原因与取舍 → 解释。</p>
+<p><strong>第二，位置。</strong> 推荐的仓库文档布局：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">README.md          # 项目入口：是什么、怎么开始、去哪找文档
+CONTRIBUTING.md    # 如何提交改动、评审与文档要求
+AGENTS.md          # 代理/开发者的强制约束
+docs/
+├── README.md               # 文档索引与维护规则
+├── documentation-guide.md  # 项目文档指南（从本笔记裁剪落地）
+├── glossary.md             # 术语表
+├── adr/                    # 架构决策记录（不可变）
+├── product/                # 产品范围、边界与阶段
+├── architecture/           # 架构概述、API 契约、数据模型
+├── operations/             # 运行手册、部署、依赖清单
+└── strategy/               # 决策与风险框架、领域策略<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>原则：不新建”阶段计划””发布证据””审计报告”目录——这些内容属于 Git 历史或任务系统；新增文档前先问能否并入已有文件。</p>
+<p><strong>第三，样式。</strong> 见第 5 节写作规范；动手前先用一句话明确”本文读者是谁，他读完要能做什么”。</p>
+<h3 id="3-核心原则"><a href="#3-核心原则" class="headerlink" title="3. 核心原则"></a>3. 核心原则</h3><ol>
+<li><strong>按读者需求分类</strong>：先问读者此刻要做什么，再决定类型；同一篇文档不塞第二种职责。</li>
+<li><strong>单一事实源</strong>：一个事实只在一个地方定义，其他文档链接过去。典型归属：接口契约 → API 契约文档；表结构与迁移语义 → 数据模型文档；启动、采集、备份步骤 → 运行手册；部署形态与环境变量 → 部署文档；架构决策的来龙去脉 → ADR。复制粘贴产生两份”真相”时，应在同一次提交里合并。</li>
+<li><strong>Docs as code</strong>：文档与代码使用同一套工具链——Git 版本控制、代码评审、链接检查、与代码同一次提交。</li>
+<li><strong>写之前先写一句”读者与目标”</strong>：写不出这句话，说明这篇文档还不该写，或者应该并入已有文档。</li>
+<li><strong>只写当前事实</strong>：已实现的行为写在实现类文档中；计划中的能力显式标注目标态；不把路线图、里程碑状态、一次性验证证据写成永久现状；不记录固定的测试数量、覆盖率数字或一次性统计，需要证据时给出可复现的命令与运行日期。</li>
+<li><strong>每篇文档有主人和复核日期</strong>：页脚写 <code>*Owner: &lt;角色或人名&gt; ｜ 最近复核：YYYY-MM-DD*</code>，复核日期在每次实质性修改时更新。</li>
+<li><strong>可扫读</strong>：先给结论，再给细节；标题层级不超过三级；优先使用表格、清单和短段落；长文档在开头给目录或”本文回答什么”。</li>
+</ol>
+<h3 id="4-AI-项目的特殊纪律"><a href="#4-AI-项目的特殊纪律" class="headerlink" title="4. AI 项目的特殊纪律"></a>4. AI 项目的特殊纪律</h3><ul>
+<li><strong>文档同时服务人和 AI</strong>：AI 代理读文档来理解边界、契约与流程。术语含糊、现状与目标态混淆、命令不可复制，对人是麻烦，对 AI 是错误指令。</li>
+<li><strong>AGENTS.md 是强制约束层</strong>：代理与开发者的硬规则放在 <code>AGENTS.md</code>（或等价文件），与解释性文档分开；项目文档指南在 <code>AGENTS.md</code> 中被引用，形成”规则 → 指南 → 文档”的引用链。</li>
+<li><strong>AI 生成内容必须人工核验</strong>：AI 写的文档初稿在合入前逐项核对——事实与代码一致、命令实跑过或明确标注”未实机验证”、链接指向仍然存在的文件。AI 容易把”信息丰富”当成”事实正确”。</li>
+<li><strong>明确 AI 输出的地位</strong>：涉及 AI 能力的文档必须写清边界——模型输出是参考，不自动成为系统事实；涉及数据、资金、风控等高风险语义的改动仍需人工验证，文档不得暗示”AI 已确认”。</li>
+<li><strong>安全红线</strong>：不写数据库连接串、令牌、内网拓扑、真实账号与个人数据；示例使用明显占位符；不写当前环境绝对路径。</li>
+</ul>
+<h3 id="5-写作规范"><a href="#5-写作规范" class="headerlink" title="5. 写作规范"></a>5. 写作规范</h3><p><strong>结构</strong>：每篇文档一个一级标题，标题用名词短语，不用”关于……”；开头两三句话说明目的与适用读者；章节按”结论 → 依据 → 操作细节 → 边界与风险”排列；超过 150 行的文档在开头给出小节导航。</p>
+<p><strong>语言</strong>：使用陈述句和主动语态，避免”应该可以””大概””可能”这类模糊表述；术语首次出现时给出中文与英文原文，之后统一使用一种；同一概念全文使用同一名称，不在同义词之间摇摆；不写营销式承诺、收益暗示或”保证有效”。</p>
+<p><strong>命令与示例</strong>：以项目主力 shell 为准，跨平台命令单独标注 shell；命令必须可复制执行，包含必要的前置目录、环境变量和参数；示例输出只保留判断所需字段，并在前后说明”成功&#x2F;失败分别意味着什么”。</p>
+<p><strong>链接与引用</strong>：仓库内链接使用相对路径，指向具体文件，正文中避免固定行号；外部链接给出可识别的标题，不贴裸 URL；删除或合并文档时，在同一次提交内修正所有引用。</p>
+<p><strong>图表</strong>：结构图优先使用 Mermaid，保证在代码评审中可 diff；架构图至少覆盖 C4 的上下文与容器两级，组件级只在确实需要时补充；每张图配一句文字说明其边界。</p>
+<p><strong>时间、数字与标识符</strong>：日期使用 <code>YYYY-MM-DD</code>，时间标明时区；金额标明币种，百分比与小数精度保持一致；迁移编号、schema 名、字段名使用反引号，避免与自然语言混淆。</p>
+<h3 id="6-四个模板"><a href="#6-四个模板" class="headerlink" title="6. 四个模板"></a>6. 四个模板</h3><p>通用文档模板：</p>
+<figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>一句话目的与适用读者。</span><span class="token punctuation">></span></span>
+
+<span class="token title important"><span class="token punctuation">##</span> 1. 结论 / 适用范围</span>
+
+<span class="token title important"><span class="token punctuation">##</span> 2. 细节</span>
+
+<span class="token title important"><span class="token punctuation">##</span> 3. 边界与已知风险</span>
+
+<span class="token title important">## 4. 相关文档
+<span class="token punctuation">---</span></span>
+<span class="token italic"><span class="token punctuation">*</span><span class="token content">Owner: &lt;owner> ｜ 最近复核：YYYY-MM-DD</span><span class="token punctuation">*</span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>操作指南模板：</p>
+<figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">
+<span class="token title important"><span class="token punctuation">##</span> 前置条件</span>
+<span class="token title important"><span class="token punctuation">##</span> 步骤</span>
+<span class="token list punctuation">1.</span> ...
+<span class="token list punctuation">2.</span> ...
+<span class="token title important"><span class="token punctuation">##</span> 验证</span>
+<span class="token title important"><span class="token punctuation">##</span> 失败与回滚</span>
+<span class="token title important"><span class="token punctuation">##</span> 相关文档</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>参考文档：以表格或字段清单为主体，每项说明”含义、取值、默认值、约束”；不写背景故事，背景放在解释类文档并链接过去。</p>
+<p>ADR 模板：</p>
+<figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">
+<span class="token list punctuation">-</span> 状态：提议 / 已接受 / 已废弃 / 被 NNNN 取代
+<span class="token list punctuation">-</span> 日期：YYYY-MM-DD
+<span class="token list punctuation">-</span> 决策者：<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>角色</span><span class="token punctuation">></span></span>
+
+<span class="token title important"><span class="token punctuation">##</span> 背景</span>
+
+<span class="token title important"><span class="token punctuation">##</span> 决策</span>
+
+<span class="token title important"><span class="token punctuation">##</span> 后果</span>
+
+<span class="token title important"><span class="token punctuation">##</span> 备选方案</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>ADR 一经接受不再修改内容；需要改变时新建一条，并将旧记录状态标为”被 NNNN 取代”。</p>
+<h3 id="7-评审与维护"><a href="#7-评审与维护" class="headerlink" title="7. 评审与维护"></a>7. 评审与维护</h3><p>提交前自检：</p>
+<ul>
+<li><input disabled="" type="checkbox"> 文档类型正确，没有把教程、参考、解释混在一篇里。</li>
+<li><input disabled="" type="checkbox"> 事实与代码&#x2F;配置一致；命令实际跑过，或明确标注”未实机验证”。</li>
+<li><input disabled="" type="checkbox"> 目标态内容已显式标注。</li>
+<li><input disabled="" type="checkbox"> 没有固定测试数量、覆盖率或一次性统计。</li>
+<li><input disabled="" type="checkbox"> 页脚有 owner 与最近复核日期。</li>
+<li><input disabled="" type="checkbox"> 新增&#x2F;删除文档后，索引与引用已同步。</li>
+<li><input disabled="" type="checkbox"> 项目配置的文档质量检查（链接检查、lint 等）通过。</li>
+</ul>
+<p>评审关注五点：准确性（能否在代码或运行结果中找到依据）、可执行性（读者照着做能否完成目标）、边界（安全边界、AI 输出边界、目标态与已实现的区分）、一致性（术语、命名、日期格式、命令风格）、链接（是否指向仍然存在的文件与章节）。</p>
+<p>复核节奏：每季度对 <code>docs/</code> 做一次全量复核，更新页脚日期或删除过时文档；schema&#x2F;迁移、API 路由或字段、部署形态、数据保留语义、AI&#x2F;MCP 边界、依赖与许可证发生变更时，必须在同一次提交中更新相关文档。</p>
+<p>过期处理顺序是”更新 → 合并 → 删除”，删除前先修引用：完全失效的直接删除，内容由 Git 历史承载；部分失效的更新或拆分，保留仍然成立的语义；被替代的标注 <code>&gt; 状态：已被 &lt;新文档&gt; 取代</code>，并在索引中移除入口。</p>
+<h3 id="8-反模式"><a href="#8-反模式" class="headerlink" title="8. 反模式"></a>8. 反模式</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>后果</th>
+<th>替代做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>把提交记录当 changelog</td>
+<td>噪声大、用户无法判断影响</td>
+<td>有发布节奏时维护 CHANGELOG；否则明确以 Git 历史为准</td>
+</tr>
+<tr>
+<td>把计划写成已实现</td>
+<td>误导使用者与 AI</td>
+<td>用”目标态”标注并链接当前基线</td>
+</tr>
+<tr>
+<td>同一事实多处复制</td>
+<td>更新遗漏、互相矛盾</td>
+<td>指定权威文档，其他位置链接</td>
+</tr>
+<tr>
+<td>只写结论不写权衡</td>
+<td>后续无法判断决策是否仍成立</td>
+<td>记录背景、备选方案与后果（ADR）</td>
+</tr>
+<tr>
+<td>教程与参考混写</td>
+<td>新手迷路、老手找不到事实</td>
+<td>拆成两类文档并互相链接</td>
+</tr>
+<tr>
+<td>无主文档长期堆积</td>
+<td>内容腐烂、无人敢删</td>
+<td>owner + 复核日期 + 季度清理</td>
+</tr>
+<tr>
+<td>用绝对路径&#x2F;真实凭据举例</td>
+<td>泄露与当前环境绑定</td>
+<td>相对路径与占位符</td>
+</tr>
+<tr>
+<td>追求文档数量或覆盖率</td>
+<td>维护成本高于收益</td>
+<td>以”能否回答读者的问题”衡量</td>
+</tr>
+</tbody></table></div>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>解决什么问题：以后每个 AI 项目不再重新发明文档规则。文档是 AI 协作里”意图、契约与验收口径”的载体——AI 按文档理解边界并执行，文档质量直接决定 AI 的工作质量。</li>
+<li>怎么用：<ol>
+<li>新项目初始化时，把本笔记裁剪为项目内 <code>docs/documentation-guide.md</code>——补上该项目实际的目录地图、主力 shell 与质量门命令，删掉用不到的部分。</li>
+<li>在项目 <code>AGENTS.md</code> 中引用该指南，作为代理写文档的强制约束来源。</li>
+<li>Review AI 生成的文档时，对照第 7 节的自检清单逐项核对，重点核对事实与命令。</li>
+</ol>
+</li>
+<li>限制：泛化自一个数据密集型量化项目的实战指南，命令风格、质量门细节、目录布局需按项目实际调整；模板是起点不是铁律，最终以”能否回答读者的问题”衡量文档价值，而不是数量。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/11/15/ai-project-docs/">https://mirror18.github.io/2026/11/15/ai-project-docs/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                    <span class="chip bg-color">AI 编程</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/04/multi-root-workspace/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="多根工作区插件与跨根协作">
+                        
+                        <span class="card-title">多根工作区插件与跨根协作</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-04
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%B7%A5%E5%85%B7/" class="post-category">
+                                    工具
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8F%92%E4%BB%B6/">
+                        <span class="chip bg-color">插件</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%A4%9A%E6%A0%B9%E5%B7%A5%E4%BD%9C%E5%8C%BA/">
+                        <span class="chip bg-color">多根工作区</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%B7%A8%E6%A0%B9%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">跨根协作</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9D%83%E9%99%90%E6%B2%99%E7%AE%B1/">
+                        <span class="chip bg-color">权限沙箱</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%BB%BB%E5%8A%A1%E7%9C%8B%E6%9D%BF/">
+                        <span class="chip bg-color">任务看板</span>
+                    </a>
+                    
+                    <a href="/tags/workspace/">
+                        <span class="chip bg-color">workspace</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/11/01/gcp-gemini-architecture/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="Google Cloud Gemini 免费与收费线路架构与踩坑实战">
+                        
+                        <span class="card-title">Google Cloud Gemini 免费与收费线路架构与踩坑实战</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-01
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
+                        <span class="chip bg-color">AI 大模型</span>
+                    </a>
+                    
+                    <a href="/tags/Google-Cloud/">
+                        <span class="chip bg-color">Google Cloud</span>
+                    </a>
+                    
+                    <a href="/tags/Vertex-AI/">
+                        <span class="chip bg-color">Vertex AI</span>
+                    </a>
+                    
+                    <a href="/tags/LiteLLM/">
+                        <span class="chip bg-color">LiteLLM</span>
+                    </a>
+                    
+                    <a href="/tags/DeepSeek-Harness/">
+                        <span class="chip bg-color">DeepSeek Harness</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%BD%91%E5%85%B3%E5%8D%8F%E8%AE%AE%E7%BF%BB%E8%AF%91/">
+                        <span class="chip bg-color">网关协议翻译</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,1276 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="pi-会话树与分支机制, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+会话是多叉树，不是线性数组：只追加、不删除；模型每轮只看到从当前叶子 leaf 沿 parentId 回溯到根的单条 active branch。原地换分支用 /tree，分化为独立任务用 /fork 或 /clone（新文件）。">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>pi-会话树与分支机制 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-1.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">pi-会话树与分支机制</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E4%BC%9A%E8%AF%9D%E6%A0%91/">
+                                <span class="chip bg-color">会话树</span>
+                            </a>
+                        
+                            <a href="/tags/Pi-Agent/">
+                                <span class="chip bg-color">Pi Agent</span>
+                            </a>
+                        
+                            <a href="/tags/JSONL/">
+                                <span class="chip bg-color">JSONL</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86/">
+                                <span class="chip bg-color">分支管理</span>
+                            </a>
+                        
+                            <a href="/tags/%E4%BC%9A%E8%AF%9D%E5%AD%98%E5%82%A8/">
+                                <span class="chip bg-color">会话存储</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-23
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    11 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li><strong>会话是多叉树，不是线性数组</strong>：只追加、不删除；模型每轮只看到从当前叶子 <code>leaf</code> 沿 <code>parentId</code> 回溯到根的单条 active branch。原地换分支用 <code>/tree</code>，分化为独立任务用 <code>/fork</code> 或 <code>/clone</code>（新文件）。</li>
+<li><strong>存储是 JSONL v3</strong>：<code>~/.pi/agent/sessions/--&lt;cwd&gt;--/&lt;timestamp&gt;_&lt;session-id&gt;.jsonl</code>，首行 <code>SessionHeader</code>（含 <code>parentSession</code> 记录血缘），其后是带 <code>id</code> &#x2F; <code>parentId</code> &#x2F; <code>timestamp</code> 的条目：<code>message</code>、<code>branch_summary</code>、<code>label</code>、<code>compaction</code>、<code>context_edit</code>、<code>custom_message</code> 等。</li>
+<li><strong><code>/tree</code> 的目标决议与摘要</strong>：<code>getTree()</code> 还原 N 叉树；选中 user 消息或 <code>custom_message</code> 时叶子回退到父节点并把原文回填编辑器，选中其他条目则叶子落到该节点；切走时可对“旧叶→LCA”的废弃区间做分支摘要，<code>branch_summary</code> 挂在目标节点之后。</li>
+<li><strong>上下文投影</strong>：<code>buildContextEntries()</code> 取当前路径上最新的 <code>compaction</code> 作为边界（摘要替代更早历史，保留 <code>firstKeptEntryId</code> 起的消息），<code>context_edit</code> 在投影时按 <code>targetId</code> 应用最后一次编辑（<code>replacement:null</code> 表示丢弃）。</li>
+<li><strong><code>/fork</code> 与 <code>/clone</code></strong>：<code>createBranchedSession()</code> 提取单链、剥离 <code>label</code> 节点并重串 <code>parentId</code>、重映射压缩的 <code>firstKeptEntryId</code>、生成新 UUID 文件与 <code>parentSession</code>，再热替换运行时；<code>/fork</code> 回到所选提问之前，<code>/clone</code> 等价于 <code>fork(&#123;position:&quot;at&quot;&#125;)</code>。</li>
+<li><strong>TUI 与快捷入口</strong>：树视图 DFS 扁平化渲染、当前分支高亮、<code>/</code> 搜索、<code>l</code> 打标签、<code>f</code> 折叠子树；<code>doubleEscapeAction:&quot;tree&quot;</code> 可在空输入框连按两次 Esc 直接呼出 <code>/tree</code>。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-心智模型：从线性聊天到树状时光机"><a href="#1-心智模型：从线性聊天到树状时光机" class="headerlink" title="1. 心智模型：从线性聊天到树状时光机"></a>1. 心智模型：从线性聊天到树状时光机</h3><p>传统对话界面通常是线性日志：消息单向追加，回退或编辑上一轮提问往往要抹掉其后的全部回答，探索出的代码、调试线索和工具结果随之丢失。</p>
+<p>Pi 的会话模型是多叉树（以下机制与源码以 Pi 1.11.0 为准）：</p>
+<ul>
+<li><strong>只追加，不删除（Append-only）</strong>：回溯历史节点或重新提问不会覆盖旧内容，而是在该节点上长出新分支。</li>
+<li><strong>单链激活投影（Active Branch）</strong>：模型看到的不是会话文件全量，而是从当前 <code>leaf</code> 沿 <code>parentId</code> 回溯到根的唯一因果链。追加新消息时，新条目的 <code>parentId</code> 设为当前 <code>leafId</code>，随后 <code>leafId</code> 推进到新条目。</li>
+<li><strong>物理分化</strong>：同一问题的不同尝试用 <code>/tree</code> 在同一个 <code>.jsonl</code> 内穿梭；分化为独立子任务用 <code>/fork</code> &#x2F; <code>/clone</code> 创建新文件。旧分支不会因切换而消失。</li>
+</ul>
+<h3 id="2-tree、-fork、-clone-对比"><a href="#2-tree、-fork、-clone-对比" class="headerlink" title="2. /tree、/fork、/clone 对比"></a>2. <code>/tree</code>、<code>/fork</code>、<code>/clone</code> 对比</h3><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th><code>/tree</code></th>
+<th><code>/fork</code></th>
+<th><code>/clone</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>物理表现</strong></td>
+<td>同一个 <code>.jsonl</code> 文件内穿梭</td>
+<td>创建新的 <code>.jsonl</code> 会话文件</td>
+<td>创建新的 <code>.jsonl</code> 会话文件</td>
+</tr>
+<tr>
+<td><strong>生效起点</strong></td>
+<td>树上的任意节点（消息、工具调用等）</td>
+<td>历史中的某一条用户提问</td>
+<td>当前会话的当前叶子 <code>leaf</code></td>
+</tr>
+<tr>
+<td><strong>目标位置</strong></td>
+<td>移至目标节点，或退至用户提问之前</td>
+<td>截断至目标提问的父节点，提问回填输入框</td>
+<td>复制当前分支全量上下文，输入框为空</td>
+</tr>
+<tr>
+<td><strong>旧分支经验</strong></td>
+<td>可选生成 Branch Summary 并挂在新分支</td>
+<td>纯单线抽取，不带废弃分支总结</td>
+<td>原样镜像复制，后续独立发展</td>
+</tr>
+<tr>
+<td><strong>切回原状态</strong></td>
+<td>随时再次 <code>/tree</code> 切换分支</td>
+<td>通过 <code>/resume</code> 切回原会话文件</td>
+<td>通过 <code>/resume</code> 切回原会话文件</td>
+</tr>
+<tr>
+<td><strong>典型场景</strong></td>
+<td>同一任务的方案 A&#x2F;B 试错、提示词重新生成</td>
+<td>环境母模板上分化不同功能子任务</td>
+<td>破坏性重构前的安全存档</td>
+</tr>
+</tbody></table></div>
+<h3 id="3-存储格式与条目类型"><a href="#3-存储格式与条目类型" class="headerlink" title="3. 存储格式与条目类型"></a>3. 存储格式与条目类型</h3><p>会话存储于 <code>~/.pi/agent/sessions/--&lt;cwd&gt;--/&lt;timestamp&gt;_&lt;session-id&gt;.jsonl</code>，每一行是一个独立 JSON 对象。所有参与树结构的条目继承 <code>SessionEntryBase</code>：</p>
+<figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">interface</span> <span class="token class-name">SessionEntryBase</span> <span class="token punctuation">&#123;</span>
+  type<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  id<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>              <span class="token comment">// 8 位十六进制或 UUID，当前文件内唯一</span>
+  parentId<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">|</span> <span class="token keyword">null</span><span class="token punctuation">;</span> <span class="token comment">// 父节点 ID，根节点为 null</span>
+  timestamp<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>       <span class="token comment">// ISO 8601</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<ul>
+<li><strong><code>SessionHeader</code></strong>：文件第一行，非树节点；<code>id</code> 是会话 UUID（不是条目节点 ID），没有条目的 <code>parentId</code>。<code>/fork</code> 或 <code>/clone</code> 产生的派生会话带父会话指针：</li>
+</ul>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"session"</span><span class="token punctuation">,</span><span class="token property">"version"</span><span class="token operator">:</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token property">"id"</span><span class="token operator">:</span><span class="token string">"&lt;session-uuid>"</span><span class="token punctuation">,</span><span class="token property">"timestamp"</span><span class="token operator">:</span><span class="token string">"&lt;ISO 8601>"</span><span class="token punctuation">,</span><span class="token property">"cwd"</span><span class="token operator">:</span><span class="token string">"/project"</span><span class="token punctuation">,</span><span class="token property">"parentSession"</span><span class="token operator">:</span><span class="token string">"&lt;原会话文件>.jsonl"</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<ul>
+<li><strong><code>SessionMessageEntry</code><strong>：对话消息（<code>user</code> &#x2F; <code>assistant</code> &#x2F; <code>toolResult</code> &#x2F; <code>system</code>）；</strong><code>custom_message</code></strong> 按 user 消息同样参与目标决议。</li>
+<li><strong><code>BranchSummaryEntry</code></strong>：<code>/tree</code> 跳转触发旧分支摘要时生成，带 <code>fromId</code>（旧叶）与 <code>summary</code>；<code>parentId</code> 指向目标节点，<code>fromId</code> 记录被放弃分支的叶。例如：</li>
+</ul>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"branch_summary"</span><span class="token punctuation">,</span><span class="token property">"id"</span><span class="token operator">:</span><span class="token string">"&lt;entry-id>"</span><span class="token punctuation">,</span><span class="token property">"parentId"</span><span class="token operator">:</span><span class="token string">"&lt;new-leaf-id>"</span><span class="token punctuation">,</span><span class="token property">"timestamp"</span><span class="token operator">:</span><span class="token string">"&lt;ISO 8601>"</span><span class="token punctuation">,</span><span class="token property">"fromId"</span><span class="token operator">:</span><span class="token string">"&lt;old-leaf-id>"</span><span class="token punctuation">,</span><span class="token property">"summary"</span><span class="token operator">:</span><span class="token string">"分支探索了方案 A，发现依赖冲突无法运行……"</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<ul>
+<li><strong><code>LabelEntry</code></strong>：书签标记，带 <code>targetId</code> 与 <code>label</code>（如 <code>checkpoint-1</code>）；它自身也是树节点，后续节点可能以它为父节点，<code>/tree</code> 视图可高亮。</li>
+<li><strong><code>compaction</code></strong>：压缩检查点，关键字段 <code>summary</code> &#x2F; <code>firstKeptEntryId</code> &#x2F; <code>tokensBefore</code>，机制见 pi-上下文注入压缩与缓存。</li>
+<li><strong><code>context_edit</code></strong>：对某个 <code>targetId</code> 的上下文编辑&#x2F;丢弃指令，字段含 <code>targetId</code> 与 <code>replacement</code>（<code>null</code> 表示省略）；只在投影时生效，不改写原始条目。</li>
+</ul>
+<h3 id="4-tree：建树、目标决议与-LCA-摘要"><a href="#4-tree：建树、目标决议与-LCA-摘要" class="headerlink" title="4. /tree：建树、目标决议与 LCA 摘要"></a>4. <code>/tree</code>：建树、目标决议与 LCA 摘要</h3><h4 id="4-1-getTree-建树"><a href="#4-1-getTree-建树" class="headerlink" title="4.1 getTree() 建树"></a>4.1 <code>getTree()</code> 建树</h4><ol>
+<li>遍历全部条目，初始化 <code>nodeMap.set(id, &#123; entry, children: [], label, labelTimestamp &#125;)</code>。</li>
+<li>二次遍历：通过 <code>entry.parentId</code> 找父节点并加入其 <code>children</code>；<code>parentId === null</code>、自引用或找不到父节点（孤儿条目容错）则作为根放入 <code>roots</code>。</li>
+<li>对子节点按时间戳升序排序，时间早的在上、新的在下。</li>
+</ol>
+<h4 id="4-2-resolveTreeNavigationTarget-entry-目标决议"><a href="#4-2-resolveTreeNavigationTarget-entry-目标决议" class="headerlink" title="4.2 resolveTreeNavigationTarget(entry) 目标决议"></a>4.2 <code>resolveTreeNavigationTarget(entry)</code> 目标决议</h4><figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">function</span> <span class="token function">resolveTreeNavigationTarget</span><span class="token punctuation">(</span>entry<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>entry<span class="token punctuation">.</span>type <span class="token operator">===</span> <span class="token string">"message"</span> <span class="token operator">&amp;&amp;</span> entry<span class="token punctuation">.</span>message<span class="token punctuation">.</span>role <span class="token operator">===</span> <span class="token string">"user"</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token punctuation">&#123;</span> newLeafId<span class="token operator">:</span> entry<span class="token punctuation">.</span>parentId<span class="token punctuation">,</span> editorText<span class="token operator">:</span> <span class="token function">contentText</span><span class="token punctuation">(</span>entry<span class="token punctuation">.</span>message<span class="token punctuation">.</span>content<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">)</span> <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>entry<span class="token punctuation">.</span>type <span class="token operator">===</span> <span class="token string">"custom_message"</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token punctuation">&#123;</span> newLeafId<span class="token operator">:</span> entry<span class="token punctuation">.</span>parentId<span class="token punctuation">,</span> editorText<span class="token operator">:</span> <span class="token function">contentText</span><span class="token punctuation">(</span>entry<span class="token punctuation">.</span>content<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">)</span> <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">&#123;</span> newLeafId<span class="token operator">:</span> entry<span class="token punctuation">.</span>id <span class="token punctuation">&#125;</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<ul>
+<li>选中 user 消息或 <code>custom_message</code>：<code>newLeafId</code> 回退到其 <code>parentId</code>，原提问文字回填输入框——把时钟拨回提问前一秒，方便改写后再问。</li>
+<li>选中 assistant 回答、工具调用或其他条目：<code>newLeafId</code> 设为该条目自身，输入框为空，之后的新消息从该节点生长。</li>
+<li>导航期间如果正在 streaming 或 compaction，会话会拒绝切换。</li>
+</ul>
+<h4 id="4-3-LCA-与废弃分支收集"><a href="#4-3-LCA-与废弃分支收集" class="headerlink" title="4.3 LCA 与废弃分支收集"></a>4.3 LCA 与废弃分支收集</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">[Root] ─── [A] ─── [B (LCA)] ─┬─ [C] ─── [D (Old Leaf)]   ← 需总结的废弃区间 [C, D]
+                              │
+                              └─ [New Target]<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>collectEntriesForBranchSummary(session, oldLeafId, newLeafId)</code>：</p>
+<ol>
+<li>取 <code>oldPath = Set(session.getBranch(oldLeafId).map(e =&gt; e.id))</code>（旧叶到根）。</li>
+<li>取新叶路径 <code>getBranch(newLeafId)</code>（root-first），从叶端向上回溯，第一个出现在 <code>oldPath</code> 中的节点就是最近公共祖先 <code>commonAncestorId</code>。</li>
+<li>从 <code>oldLeafId</code> 向上倒查直到 <code>commonAncestorId</code>（不含祖先），收集条目后反转为时间顺序。</li>
+<li>调 LLM 摘要；然后 <code>sessionManager.branchWithSummary(newLeafId, summaryText, details, fromHook, usage)</code>：新条目 <code>parentId</code> 是 <code>newLeafId</code>，<code>fromId</code> 记录旧叶，<code>summary</code> 为概括（含文件变动清单），并成为新的当前叶；新分支上下文 &#x3D; 目标节点路径 + 废弃分支摘要。</li>
+<li>不总结时只移动 <code>leaf</code>，不产生 <code>branch_summary</code>。切换前扩展可通过 <code>session_before_tree</code> 取消或自定义摘要；分支摘要的预算与文件清单累积由压缩管线同源处理，细节见 pi-上下文注入压缩与缓存。</li>
+</ol>
+<h3 id="5-上下文重构：buildContextEntries-与-context-edit-投影"><a href="#5-上下文重构：buildContextEntries-与-context-edit-投影" class="headerlink" title="5. 上下文重构：buildContextEntries() 与 context_edit 投影"></a>5. 上下文重构：<code>buildContextEntries()</code> 与 <code>context_edit</code> 投影</h3><ol>
+<li>沿 <code>leafId</code> 回溯得到单链 <code>path</code>（root→leaf）；路径上没有 <code>compaction</code> 时直接返回整条路径。</li>
+<li>路径上可能有多条 <code>compaction</code>，<strong>只有最新一条生效</strong>：循环扫描后取最后一条。</li>
+<li>结果 &#x3D; <code>[compaction]</code> + 保留区 + 压缩点之后的条目。保留区从路径起点到压缩点之前，遇到 <code>firstKeptEntryId</code> 才开始收集，并跳过 <code>message.role === &quot;system&quot;</code> 的消息；<code>firstKeptEntryId</code> 之前被摘要覆盖的旧条目全部丢弃。</li>
+<li>保留区里若还包含更早的 <code>compaction</code> 条目，它不再贡献消息；只有位于结果首位的最新压缩充当摘要&#x2F;检查点。</li>
+</ol>
+<p><code>context_edit</code> 的投影在 <code>buildSessionProjection()</code> &#x2F; <code>projectContextEntry()</code> 中完成：</p>
+<ul>
+<li>遍历当前上下文条目，建立 <code>targetId → 最新 context_edit</code> 的映射（后者覆盖前者）。</li>
+<li><code>replacement === null</code>：目标条目不贡献任何消息（omission）；否则替换 user &#x2F; assistant &#x2F; toolResult &#x2F; custom 消息的 <code>content</code>，assistant &#x2F; toolResult 的字符串 replacement 包成单个 text 块。</li>
+<li>原始 JSONL 条目保持不变；压缩与编辑都只影响后续投影。</li>
+</ul>
+<h3 id="6-TUI-树形渲染与快捷键"><a href="#6-TUI-树形渲染与快捷键" class="headerlink" title="6. TUI 树形渲染与快捷键"></a>6. TUI 树形渲染与快捷键</h3><ul>
+<li><strong><code>TreeSelectorComponent</code> &#x2F; <code>TreeList</code></strong>：把 N 叉树深度优先扁平化为线性行，计算每个节点的 <code>depth</code>，动态渲染 <code>├── </code>、<code>└── </code> 与 <code>│   </code> 前缀。</li>
+<li><strong>activePathIds</strong>：计算当前 <code>leafId</code> 到根的路径节点，高亮当前分支并标注 <code>(current)</code>。</li>
+<li><strong>快捷键</strong>：<code>/</code> 呼出即时搜索过滤行；<code>l</code> 为当前选中条目新增或编辑标签；<code>f</code> 折叠&#x2F;展开子树。</li>
+<li><strong><code>doubleEscapeAction</code></strong>：在 <code>~/.pi/agent/settings.json</code> 设 <code>&quot;doubleEscapeAction&quot;: &quot;tree&quot;</code>（或 <code>&quot;fork&quot;</code>），输入框为空时快速连按两次 Esc 即可直接呼出对应操作。</li>
+</ul>
+<h3 id="7-fork-与-clone：createBranchedSession"><a href="#7-fork-与-clone：createBranchedSession" class="headerlink" title="7. /fork 与 /clone：createBranchedSession()"></a>7. <code>/fork</code> 与 <code>/clone</code>：<code>createBranchedSession()</code></h3><p>与 <code>/tree</code> 留在同一物理文件不同，<code>/fork</code> 与 <code>/clone</code> 触发会话的“细胞分裂”，底层由运行时 <code>fork()</code> 和 <code>SessionManager.createBranchedSession(leafId)</code> 驱动：</p>
+<ol>
+<li><strong>提取单链</strong>：<code>getBranch(leafId)</code> 从目标节点回溯到根，只保留这条路径；<code>/fork</code> 的 <code>leafId</code> 是所选用户提问的父节点，<code>/clone</code> 的 <code>leafId</code> 是当前叶。</li>
+<li><strong>剥离标签并重串</strong>：路径中的 <code>LabelEntry</code> 不是内容节点；构建新链时跳过它们，把后面的实体条目 <code>parentId</code> 改为上一个保留实体，避免孤儿链。若 <code>compaction</code> 的 <code>firstKeptEntryId</code> 指向被剥离的标签，则重映射到标签之后的下一个实体；指向自身时保持不变。已有书签按 <code>targetId</code> 收集后，作为 <code>label</code> 条目在链尾重新追加。</li>
+<li><strong>建立新文件</strong>：分配新的 Session UUID，创建 <code>&lt;timestamp&gt;_&lt;new-id&gt;.jsonl</code>；Header 写入 <code>parentSession</code> 记录血缘；把单链上的消息、压缩节点与提取出的标签写入。</li>
+<li><strong>运行时热替换</strong>：<code>teardownCurrent(&quot;fork&quot;)</code> 关闭并清理当前会话的扩展与监听；用新文件构建新的 <code>SessionManager</code> 并初始化 Runtime；把选中的用户提问文字恢复到编辑器（<code>/clone</code> 输入框保持为空）。</li>
+</ol>
+<p><code>/clone</code> 在实现上等价于 <code>runtimeHost.fork(leafId, &#123; position: &quot;at&quot; &#125;)</code>：<code>/fork</code> 默认 <code>&#123; position: &quot;before&quot; &#125;</code>，退回到所选提问之前并把问题塞回输入框；<code>/clone</code> 取当前 <code>currentLeafId</code>，完整保留当前所有上下文，生成镜像，输入框为空。</p>
+<h3 id="8-三个实践工作流"><a href="#8-三个实践工作流" class="headerlink" title="8. 三个实践工作流"></a>8. 三个实践工作流</h3><ol>
+<li><strong>方案 A&#x2F;B 试错（<code>/tree</code>）</strong>：让 Agent 尝试方案 A，走不通后输入 <code>/tree</code>，选中当初“用方案 A 重构”的用户提问；确认框选 <strong>Summarize branch</strong>；编辑框恢复原问题，追加“方案 A 因……走不通，改用方案 B”；提交后新分支携带旧分支摘要，自动避开之前的坑，且原分支可随时切回。</li>
+<li><strong>环境母模板分叉（<code>/fork</code>）</strong>：在一个会话里完成仓库架构探测、配置本地数据库、调试外部依赖、打基础补丁；环境就绪后 <code>/fork</code> 到最后一条提问，得到独立会话专注功能 1；需要功能 2 时回原会话再次 <code>/fork</code>，两个任务彼此隔离、Token 预算干净。</li>
+<li><strong>破坏性变更的快速存档（<code>/clone</code>）</strong>：在依赖升级或迁移脚本前 <code>/clone</code>，当前状态在新会话完整备份；在副本里放手测试，一旦出错用 <code>/resume</code> 切回原会话，毫发无损。</li>
+</ol>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>树结构把“失败探索”也变成资产：分支保留证据，摘要把旧分支经验压进新分支。选择操作时先问目的——要保留旧分支经验并回到某个提问前，用 <code>/tree</code>；要把探索结果分成互不污染的子任务，用 <code>/fork</code>；只是给当前状态留可回退副本，用 <code>/clone</code>。</li>
+<li>存储与投影分离最值得借鉴：JSONL 永远保留原始事件，模型只看投影（compaction 边界、<code>context_edit</code>、分支摘要）。既能审计和重放，又能控制上下文窗口；自建 Agent 时不要把“存储历史”和“当前上下文”混成同一个可变数组。</li>
+<li><code>/tree</code> 把“点旧提问”解释为“回到提问前并恢复文字”，比“跳到该消息之后”更符合修改重问的直觉；<code>/fork</code> 与 <code>/clone</code> 用新文件和 <code>parentSession</code> 留下血缘，代价是额外复制上下文与摘要调用，适合有明确分叉价值的节点再使用。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/12/23/pi-session-tree/">https://mirror18.github.io/2026/12/23/pi-session-tree/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E4%BC%9A%E8%AF%9D%E6%A0%91/">
+                                    <span class="chip bg-color">会话树</span>
+                                </a>
+                            
+                                <a href="/tags/Pi-Agent/">
+                                    <span class="chip bg-color">Pi Agent</span>
+                                </a>
+                            
+                                <a href="/tags/JSONL/">
+                                    <span class="chip bg-color">JSONL</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86/">
+                                    <span class="chip bg-color">分支管理</span>
+                                </a>
+                            
+                                <a href="/tags/%E4%BC%9A%E8%AF%9D%E5%AD%98%E5%82%A8/">
+                                    <span class="chip bg-color">会话存储</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/23/pi-context-cache/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="pi-上下文注入压缩与缓存">
+                        
+                        <span class="card-title">pi-上下文注入压缩与缓存</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-23
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">上下文工程</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%8E%8B%E7%BC%A9/">
+                        <span class="chip bg-color">压缩</span>
+                    </a>
+                    
+                    <a href="/tags/Pi-Agent/">
+                        <span class="chip bg-color">Pi Agent</span>
+                    </a>
+                    
+                    <a href="/tags/Prompt-%E7%BC%93%E5%AD%98/">
+                        <span class="chip bg-color">Prompt 缓存</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%89%A9%E5%B1%95%E9%92%A9%E5%AD%90/">
+                        <span class="chip bg-color">扩展钩子</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/21/cloudbeaver/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="CloudBeaver 数据库网页客户端">
+                        
+                        <span class="card-title">CloudBeaver 数据库网页客户端</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-21
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="post-category">
+                                    数据库
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/CloudBeaver/">
+                        <span class="chip bg-color">CloudBeaver</span>
+                    </a>
+                    
+                    <a href="/tags/SQLite/">
+                        <span class="chip bg-color">SQLite</span>
+                    </a>
+                    
+                    <a href="/tags/Docker/">
+                        <span class="chip bg-color">Docker</span>
+                    </a>
+                    
+                    <a href="/tags/WSL2/">
+                        <span class="chip bg-color">WSL2</span>
+                    </a>
+                    
+                    <a href="/tags/docker-sqlite/">
+                        <span class="chip bg-color">docker,sqlite</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#060712"/><stop offset="0.55" stop-color="#11072a"/><stop offset="1" stop-color="#220a3a"/>
+</linearGradient>
+<linearGradient id="cy" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7df9ff"/><stop offset="1" stop-color="#00b8d4"/>
+</linearGradient>
+<linearGradient id="pk" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ff8ad8"/><stop offset="1" stop-color="#ff2e97"/>
+</linearGradient>
+<linearGradient id="pu" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/>
+</linearGradient>
+<linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#00f0ff"/><stop offset="0.5" stop-color="#9d4edd"/><stop offset="1" stop-color="#ff2e97"/>
+</linearGradient>
+<radialGradient id="glowC" cx="0.2" cy="0.2" r="0.6">
+  <stop offset="0" stop-color="#00f0ff" stop-opacity="0.32"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glowP" cx="0.85" cy="0.85" r="0.65">
+  <stop offset="0" stop-color="#ff2e97" stop-opacity="0.30"/><stop offset="1" stop-color="#ff2e97" stop-opacity="0"/>
+</radialGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+  <path d="M42 0H0V42" fill="none" stroke="#00f0ff" stroke-opacity="0.14"/>
+</pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+  <rect width="4" height="1" fill="#fff" fill-opacity="0.035"/>
+</pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="26"/></filter>
+<clipPath id="eyeClip"><path d="M150 330 Q420 140 700 300 Q420 430 150 330 Z"/></clipPath>
+<linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a4a"/><stop offset="0.4" stop-color="#00c2e0"/><stop offset="0.8" stop-color="#7df9ff"/><stop offset="1" stop-color="#ff2e97"/></linearGradient>
+</defs><rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#glowC)"/><rect width="1200" height="630" fill="url(#glowP)"/><rect width="1200" height="630" fill="url(#grid)"/><g transform="translate(140 0)"><path d="M150 330 Q420 140 700 300 Q420 430 150 330 Z" fill="#fdf8ff"/><g clip-path="url(#eyeClip)"><circle cx="420" cy="320" r="150" fill="url(#iris)"/><circle cx="420" cy="320" r="60" fill="#120a2c"/><circle cx="340" cy="240" r="44" fill="#fff" opacity="0.95"/><circle cx="500" cy="390" r="22" fill="#fff" opacity="0.85"/><path d="M150 330 Q420 130 700 300" fill="none" stroke="#150a2c" stroke-width="38" stroke-linecap="round"/></g></g><path d="M160 300 L90 250" stroke="#150a2c" stroke-width="22" stroke-linecap="round"/><path d="M900 280 L980 220" stroke="#150a2c" stroke-width="22" stroke-linecap="round"/><text x="1040" y="560" text-anchor="end" font-family="Orbitron, sans-serif" font-size="26" fill="#c4b5fd" letter-spacing="8" opacity="0.8">AWAKEN</text><rect width="1200" height="630" fill="url(#scan)"/></svg>

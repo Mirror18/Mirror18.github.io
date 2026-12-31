@@ -1,0 +1,1302 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="数据平台项目 AI 编程实践复盘, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+数据平台项目 最成功的不是“AI 写了很多代码”，而是较早建立了仓库规则、任务台账、技术基线、分支边界、安全约束和验证记录，让 AI 在明确轨道上工作。
+AI 极大提高了功能铺开速度，但速度也掩盖了人工理解、代码可读性、提交粒度和">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>数据平台项目 AI 编程实践复盘 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-1.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">数据平台项目 AI 编程实践复盘</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                <span class="chip bg-color">AI 编程</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                <span class="chip bg-color">工程实践</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-10
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    17 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>数据平台项目 最成功的不是“AI 写了很多代码”，而是较早建立了仓库规则、任务台账、技术基线、分支边界、安全约束和验证记录，让 AI 在明确轨道上工作。</li>
+<li>AI 极大提高了功能铺开速度，但速度也掩盖了人工理解、代码可读性、提交粒度和独立验收不足；“已经生成”不能等同于“已经掌握”。</li>
+<li>测试数量和提交正文很有价值，但它们主要证明执行者做过什么。没有独立流水线、真实环境和人工复核时，不能把它们升级为最终业务验收。</li>
+<li>最新空提交不是需要修复的目标，而是一个很好的复盘样本：只要关键规则仍靠操作者记忆，一次 amend 就可能抹掉原本完整的任务语义。</li>
+<li>后续采集与加工功能说明了新的风险：项目级护栏不能替代功能级边界；下次必须同时审查代码正确性、职责归属和兼容矩阵。</li>
+<li>第二阶段真正的新能力，是把业务边界从 Prompt 提醒升级为项目控制面中的受管对象，让范围、非目标、依赖、越界和收口都有固定位置。</li>
+<li>Backlog 与 Spec Kit 的分工方向正确，但控制面也需要预算：状态、规格、证据和 Git 颗粒度过细，会把“可追踪”变成“难以重建整体结论”。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-复盘范围与证据边界"><a href="#1-复盘范围与证据边界" class="headerlink" title="1. 复盘范围与证据边界"></a>1. 复盘范围与证据边界</h3><p>本复盘只提炼 <code>数据平台项目</code> 这次 AI 辅助开发的工程经验，不修改 数据平台项目、不整理其共享历史，也不把公司源码、凭据、真实配置或业务数据复制到知识库。</p>
+<p>结论依据包括：</p>
+<ul>
+<li>Git 提交、分支、reflog 与提交正文；</li>
+<li>当前前后端源码结构和关键调用路径；</li>
+<li>前后端测试文件、数据库迁移和构建脚本；</li>
+<li>仓库级 <code>AGENTS.md</code>、开发 Skill、任务台账和技术基线；</li>
+<li>提交中明确记录的通过、跳过、未部署和未验证边界。</li>
+</ul>
+<p>文档用于理解意图，代码和可重复验证用于确认事实。</p>
+<h3 id="2-项目规模透露出的信息"><a href="#2-项目规模透露出的信息" class="headerlink" title="2. 项目规模透露出的信息"></a>2. 项目规模透露出的信息</h3><p>截至 2026-09-10 的只读快照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">观察项</th>
+<th align="left">当前证据</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">开发节奏</td>
+<td align="left">2026-08-27 至 2026-09-10 共 86 笔提交，集中在 9 个活跃日期</td>
+<td align="left">AI 显著压缩了实现周期，也提高了审查压力</td>
+</tr>
+<tr>
+<td align="left">峰值提交日</td>
+<td align="left">9 月 3 日 24 笔、9 月 7 日 17 笔、9 月 8 日 13 笔</td>
+<td align="left">人工逐笔理解很容易落后于产出速度</td>
+</tr>
+<tr>
+<td align="left">后端</td>
+<td align="left">215 个主代码 Java 文件、60 个测试 Java 文件、18 个 Controller</td>
+<td align="left">已形成有相当广度的业务与基础设施实现</td>
+</tr>
+<tr>
+<td align="left">前端</td>
+<td align="left">23 个 Vue 页面&#x2F;组件、41 个 Vitest 规格文件</td>
+<td align="left">API、路由、页面与部署契约均有测试意识</td>
+</tr>
+<tr>
+<td align="left">数据库</td>
+<td align="left">V1～V23 共 23 个版本化迁移，另有直跑升级脚本</td>
+<td align="left">数据结构演进和目标环境差异被显式处理</td>
+</tr>
+<tr>
+<td align="left">文档</td>
+<td align="left">36 篇 Markdown 文档</td>
+<td align="left">上下文丰富，但也带来重复和漂移成本</td>
+</tr>
+<tr>
+<td align="left">大提交</td>
+<td align="left">多笔功能提交涉及 30～69 个文件、约 1,400～6,500 行变更</td>
+<td align="left">完成交付很快，但超出舒适的人工审查规模</td>
+</tr>
+<tr>
+<td align="left">自动门禁</td>
+<td align="left">前端有统一 <code>check</code> 脚本；根目录未发现常见 CI 配置，后端未发现格式化、Checkstyle、SpotBugs、PMD 或 JaCoCo 门禁</td>
+<td align="left">本地验证较强，独立和持续验证不足</td>
+</tr>
+</tbody></table></div>
+<p>这些数字不直接代表质量高低。它们最重要的含义是：AI 将瓶颈从“写代码”移动到了“澄清、审查、验证和掌握”。</p>
+<h3 id="3-可圈可点之处"><a href="#3-可圈可点之处" class="headerlink" title="3. 可圈可点之处"></a>3. 可圈可点之处</h3><h4 id="3-1-用仓库规则给-AI-建立护栏"><a href="#3-1-用仓库规则给-AI-建立护栏" class="headerlink" title="3.1 用仓库规则给 AI 建立护栏"></a>3.1 用仓库规则给 AI 建立护栏</h4><p><code>AGENTS.md</code> 不只描述代码风格，还固定了平台兼容版本、部署路径、认证边界、数据库 Schema、跨仓修改规则、敏感信息禁令和停止条件。仓库级 Skill 再按前端、后端、数据库和部署场景路由具体动作。</p>
+<p>这比在每次对话中重新描述背景更可靠。下次项目应继续保留：</p>
+<ul>
+<li>一个短而明确的项目宪法；</li>
+<li>不可违反的技术和安全边界；</li>
+<li>冲突时的信息优先级；</li>
+<li>遇到脏工作区、缺少环境或权限不明时的停止条件。</li>
+</ul>
+<h4 id="3-2-任务、提交和验证具有基本追踪链"><a href="#3-2-任务、提交和验证具有基本追踪链" class="headerlink" title="3.2 任务、提交和验证具有基本追踪链"></a>3.2 任务、提交和验证具有基本追踪链</h4><p>任务台账记录任务 ID、目标、依赖、验收边界、状态和分支；提交正文记录完成内容、影响文件、验证、风险和下一步。大多数近期提交都保留了完整正文。</p>
+<p>这一做法解决了 AI 编程常见的“聊天结束后不知道改了什么”。它值得保留，但要避免把所有即时细节重复写进多篇文档。更好的分层是：</p>
+<ul>
+<li>稳定设计放主题文档；</li>
+<li>任务定义与状态只放一个台账；</li>
+<li>真实执行命令、结果、风险和回滚放提交正文或机器产物；</li>
+<li>Git 历史保留已经发生的事实。</li>
+</ul>
+<h4 id="3-3-技术基线和平台复用边界明确"><a href="#3-3-技术基线和平台复用边界明确" class="headerlink" title="3.3 技术基线和平台复用边界明确"></a>3.3 技术基线和平台复用边界明确</h4><p>项目没有让 AI 随意追新版本，而是固定 Java 8、Spring Boot 2.7、Vue 3、Node&#x2F;npm、网关、认证和数据库边界；对外部智慧地价仓库默认只读，跨仓修改必须单独立项。</p>
+<p>这体现了企业项目比样例项目更重要的一点：正确适配现有系统，往往比使用最新技术更重要。</p>
+<h4 id="3-4-测试覆盖了多种工程风险"><a href="#3-4-测试覆盖了多种工程风险" class="headerlink" title="3.4 测试覆盖了多种工程风险"></a>3.4 测试覆盖了多种工程风险</h4><p>后端测试不只覆盖 Controller，还涉及领域算法、任务状态机、采集器、SQL 安全策略、权限、Redis&#x2F;PostgreSQL 集成、部署契约和全链路场景。前端测试覆盖 API、认证适配、路由、页面和部署菜单。</p>
+<p>尤其值得吸收的是：</p>
+<ul>
+<li>用测试固定网关和部署契约，而不仅验证业务返回值；</li>
+<li>对 SQL 危险语句、最小权限、限流和审计做专门验证；</li>
+<li>数据库迁移采用追加版本，不修改共享环境已执行脚本；</li>
+<li>对外部环境缺失明确标记跳过，而不是伪造通过。</li>
+</ul>
+<h4 id="3-5-代码已经具备清晰的分层雏形"><a href="#3-5-代码已经具备清晰的分层雏形" class="headerlink" title="3.5 代码已经具备清晰的分层雏形"></a>3.5 代码已经具备清晰的分层雏形</h4><p>后端按 <code>interfaces / application / domain / infrastructure / executor</code> 划分，业务主链可以从 Controller 追到应用服务、领域规则、持久化和任务执行器。数据库按元数据、ODS、DWD、DWS、ADS 分域，前端 API 与业务页面也基本对应。</p>
+<p>这为后续人工学习提供了良好入口：按一条业务链纵向阅读，比逐文件浏览更容易真正掌握。</p>
+<h4 id="3-6-对未完成边界相对诚实"><a href="#3-6-对未完成边界相对诚实" class="headerlink" title="3.6 对未完成边界相对诚实"></a>3.6 对未完成边界相对诚实</h4><p>多个任务会明确记录“外部条件测试跳过”“未连接共享数据库”“未发布容器”“无真实项目数据”。这类声明很重要，因为它避免把本地代码完成伪装成生产完成。</p>
+<p>真正需要改进的不是删掉这些边界，而是让状态模型能够表达它们。</p>
+<h3 id="4-这次-AI-编码暴露出的不足"><a href="#4-这次-AI-编码暴露出的不足" class="headerlink" title="4. 这次 AI 编码暴露出的不足"></a>4. 这次 AI 编码暴露出的不足</h3><h4 id="4-1-产出速度超过了人的理解速度"><a href="#4-1-产出速度超过了人的理解速度" class="headerlink" title="4.1 产出速度超过了人的理解速度"></a>4.1 产出速度超过了人的理解速度</h4><p>一天十几到二十几笔提交、多笔三四十个文件以上的功能变更，即使每笔都能构建，也很难由一个人完成充分的业务、架构和安全审查。</p>
+<p>风险不是“AI 一定写错”，而是：</p>
+<ul>
+<li>人无法指出关键业务规则实际位于哪里；</li>
+<li>出故障时只能继续询问 AI，无法独立定位；</li>
+<li>新需求到来时不知道哪些抽象可以复用，容易再次生成一套近似实现；</li>
+<li>验收变成检查测试是否绿色，而不是确认系统行为是否正确。</li>
+</ul>
+<h4 id="4-2-大提交削弱了审查与回滚能力"><a href="#4-2-大提交削弱了审查与回滚能力" class="headerlink" title="4.2 大提交削弱了审查与回滚能力"></a>4.2 大提交削弱了审查与回滚能力</h4><p>多个提交同时修改页面、API、应用服务、持久化、迁移、测试和文档。它们在业务上可能是一个功能，但在审查上已经包含多个风险维度。</p>
+<p>下次应把“业务上完整”与“提交上可审”同时作为约束：先形成最小垂直切片，再把迁移、核心逻辑、接口和 UI 分成有依赖顺序、可单独解释的原子步骤；最终交付可以是一个任务，但不必强求一个巨大提交。</p>
+<h4 id="4-3-后端可读性被完成速度牺牲"><a href="#4-3-后端可读性被完成速度牺牲" class="headerlink" title="4.3 后端可读性被完成速度牺牲"></a>4.3 后端可读性被完成速度牺牲</h4><p>当前 28 个后端主代码文件存在超过 160 字符的代码行，个别行接近或超过 1,000 字符；部分应用服务把授权、查询、判断和异常压在一行。项目也未发现后端格式化或静态质量门禁。</p>
+<p>这是一种典型 AI 痕迹：语法正确、测试可过，但人类阅读、调试、review 和 blame 成本很高。格式化不是美观问题，而是代码所有权能否从 AI 转交给人的基础。</p>
+<h4 id="4-4-横切逻辑出现重复"><a href="#4-4-横切逻辑出现重复" class="headerlink" title="4.4 横切逻辑出现重复"></a>4.4 横切逻辑出现重复</h4><p>多个应用服务各自实现“读取当前用户 → 判断权限 → 查询项目 → 检查组织范围”的授权流程。重复代码暂时让功能快速落地，却可能造成错误码、管理员语义和组织判断逐渐不一致。</p>
+<p>AI 很擅长复制最近的成功模式，但不会自动判断何时应该收敛抽象。下次每完成两个相似模块就应执行一次重复模式审查。</p>
+<h4 id="4-5-本地验证较强，独立证明较弱"><a href="#4-5-本地验证较强，独立证明较弱" class="headerlink" title="4.5 本地验证较强，独立证明较弱"></a>4.5 本地验证较强，独立证明较弱</h4><p>前端已经有 lint、类型检查、测试和构建的组合命令，后端也有大量测试；但未发现仓库级 CI，许多 PostgreSQL、Redis、全链路和负载测试通过环境变量决定是否执行。</p>
+<p>因此必须区分：</p>
+<ul>
+<li>测试文件存在；</li>
+<li>本次本地运行通过；</li>
+<li>独立环境重复运行通过；</li>
+<li>真实业务场景验收通过。</li>
+</ul>
+<p>提交正文属于重要证据，但仍是执行者自报。机器产物和独立流水线才是更高等级的证据。</p>
+<h4 id="4-6-DONE-承载了过多含义"><a href="#4-6-DONE-承载了过多含义" class="headerlink" title="4.6 DONE 承载了过多含义"></a>4.6 <code>DONE</code> 承载了过多含义</h4><p>有些任务代码、测试和交付包已经完成，但共享数据库、容器、菜单或真实业务数据尚未验证。如果全部标记为 <code>DONE</code>，下一位读者很难判断“到底完成到哪一层”。</p>
+<p>下次采用分层状态：<code>IMPLEMENTED → VERIFIED_LOCAL → VERIFIED_ENV → ACCEPTED → RELEASED</code>。任务可以结束，但证据等级必须单独记录。</p>
+<h4 id="4-7-文档丰富不等于认知已经沉淀"><a href="#4-7-文档丰富不等于认知已经沉淀" class="headerlink" title="4.7 文档丰富不等于认知已经沉淀"></a>4.7 文档丰富不等于认知已经沉淀</h4><p>36 篇文档能帮助 AI 获取上下文，也可能让人产生“项目已经很清楚”的错觉。真正的掌握应通过以下动作证明：</p>
+<ul>
+<li>能从用户操作讲到数据库变化；</li>
+<li>能从异常日志定位到所属模块；</li>
+<li>能解释一个关键设计为什么这样做、替代方案是什么；</li>
+<li>能在不让 AI 直接改代码的情况下完成一次 review；</li>
+<li>能用自己的话写出下一次修改的影响面。</li>
+</ul>
+<h4 id="4-8-AI-会话缺少可复现的最小清单"><a href="#4-8-AI-会话缺少可复现的最小清单" class="headerlink" title="4.8 AI 会话缺少可复现的最小清单"></a>4.8 AI 会话缺少可复现的最小清单</h4><p>提交正文记录了结果，但通常无法重建当时的基础提交、输入范围、模型&#x2F;工具版本、命令顺序、跳过条件和最终补丁摘要。也不应该为此保存完整聊天或私密推理。</p>
+<p>合适做法是保存脱敏 session manifest，只记录可验证元数据，不记录 Token、公司数据和思维过程。</p>
+<h4 id="4-9-功能正确，但职责已经越位"><a href="#4-9-功能正确，但职责已经越位" class="headerlink" title="4.9 功能正确，但职责已经越位"></a>4.9 功能正确，但职责已经越位</h4><p>2026-09-11 至 09-12 的新提交让问题更加具体：采集和加工先后吸收了数据源联动、HTTP 正文与分页、增量水位、目标 Schema、外部源&#x2F;目标库、字段映射、资产登记、版本快照、监控和部署要求。<code>DLH-468</code>、<code>DLH-474</code>、<code>DLH-479</code> 分别涉及 30、39、37 个文件；当前采集页面约 1292 行，PostgreSQL 采集引擎约 847 行。</p>
+<p>这些数字不是“大文件必然错误”的证据，而是职责变化原因过多的信号。现有测试覆盖了不少单点行为，但在把采集、加工、资产和数据服务串成业务流时，功能重叠和情况组合才变得明显。</p>
+<p>这说明之前的审查仍偏向“有没有 Bug、测试是否通过、是否越过安全边界”，没有充分追问“这项业务决定是否应该属于本功能”。后续应使用 AI 编程功能边界与兼容性审查，为每项功能声明拥有、不拥有、输入输出、状态所有者、兼容矩阵和越界触发条件。</p>
+<h3 id="5-空提交事故真正教会了什么"><a href="#5-空提交事故真正教会了什么" class="headerlink" title="5. 空提交事故真正教会了什么"></a>5. 空提交事故真正教会了什么</h3><p><code>47a0df7</code> 在 amend 前原本有完整的任务标题和正文，amend 后共享分支只剩一个空提交信息。这里最值得沉淀的不是修复方法，而是四条原则：</p>
+<ol>
+<li>关键规则不能只存在于说明文档和人的记忆里。</li>
+<li>amend、rebase、merge 和 push 都是新的验证边界，之前通过的检查不能自动继承。</li>
+<li>提交内容正确与提交元数据正确是两套门禁，两者都需要检查。</li>
+<li>AI 完成 Git 操作后，人应查看最终提交对象，而不是相信操作过程中的口头报告。</li>
+</ol>
+<h3 id="6-从成熟-GitHub-AI-项目吸收什么"><a href="#6-从成熟-GitHub-AI-项目吸收什么" class="headerlink" title="6. 从成熟 GitHub AI 项目吸收什么"></a>6. 从成熟 GitHub AI 项目吸收什么</h3><h4 id="6-1-GitHub-Spec-Kit：先管理意图，再管理代码"><a href="#6-1-GitHub-Spec-Kit：先管理意图，再管理代码" class="headerlink" title="6.1 GitHub Spec Kit：先管理意图，再管理代码"></a>6.1 GitHub Spec Kit：先管理意图，再管理代码</h4><p><a target="_blank" rel="noopener" href="https://github.com/github/spec-kit">Spec Kit</a> 把流程拆成 constitution、specify、clarify、plan、checklist、tasks、analyze、implement。最值得 数据平台项目 类项目吸收的不是工具本身，而是实现前的三个检查：需求是否有歧义、验收是否完整、规格&#x2F;计划&#x2F;任务是否一致。</p>
+<p>落地方式：复杂功能先写一页轻量规格，至少包含用户场景、非目标、异常路径、数据影响、安全边界和验收证据。</p>
+<h4 id="6-2-Aider：让编辑立即进入反馈循环"><a href="#6-2-Aider：让编辑立即进入反馈循环" class="headerlink" title="6.2 Aider：让编辑立即进入反馈循环"></a>6.2 Aider：让编辑立即进入反馈循环</h4><p><a target="_blank" rel="noopener" href="https://aider.chat/docs/usage/lint-test.html">Aider 的 lint&#x2F;test 机制</a> 会在 AI 修改后自动运行检查，并把非零退出码重新送回修复循环；其 <a target="_blank" rel="noopener" href="https://aider.chat/docs/git.html">Git 集成</a> 强调 AI 改动可撤销、可审查并与原有脏改动分离。</p>
+<p>落地方式：为项目提供唯一的快速检查入口，让 AI 每轮修改后执行，而不是等到几十个文件改完才统一测试。</p>
+<h4 id="6-3-SWE-agent：生成与评估必须分开"><a href="#6-3-SWE-agent：生成与评估必须分开" class="headerlink" title="6.3 SWE-agent：生成与评估必须分开"></a>6.3 SWE-agent：生成与评估必须分开</h4><p><a target="_blank" rel="noopener" href="https://github.com/SWE-agent/SWE-agent/blob/main/docs/usage/trajectories.md">SWE-agent trajectories</a> 保存配置、补丁、退出状态和可重复运行信息，并明确生成批次不等于完成评估。</p>
+<p>落地方式：AI 可以负责实现，但最终验收必须是单独阶段；至少保存基础 SHA、改动 SHA、验证命令、退出码和跳过项。</p>
+<h4 id="6-4-OpenHands：区分确定性测试与真实-AI-测试"><a href="#6-4-OpenHands：区分确定性测试与真实-AI-测试" class="headerlink" title="6.4 OpenHands：区分确定性测试与真实 AI 测试"></a>6.4 OpenHands：区分确定性测试与真实 AI 测试</h4><p><a target="_blank" rel="noopener" href="https://github.com/OpenHands/OpenHands/blob/main/AGENTS.md">OpenHands 的仓库规则</a> 将普通测试、Mock-LLM E2E 和真实 LLM E2E 分开，真实测试有独立入口、环境预检、重试边界和失败产物，同时避免泄露凭据或污染分析数据。</p>
+<p>落地方式：下一次 AI 项目应同时准备确定性的 mock 路径和少量真实环境验收；前者进入持续门禁，后者单独运行并记录非确定性。</p>
+<h3 id="7-第二阶段：把业务边界升级为项目管理对象"><a href="#7-第二阶段：把业务边界升级为项目管理对象" class="headerlink" title="7. 第二阶段：把业务边界升级为项目管理对象"></a>7. 第二阶段：把业务边界升级为项目管理对象</h3><p>从上一轮基线 <code>d105bc9</code> 到 2026-09-14 本地 <code>9a0898a</code>，数据平台项目 新增 220 笔提交，涉及 415 个文件。提交内容以规格和任务记录、测试、缺陷修复及交付治理为主，说明项目重心已经从快速铺开功能转向真实验收和收敛。</p>
+<p>这一阶段最可圈可点的变化，不是多了一套文档，而是形成了新的项目管理层：</p>
+<ol>
+<li><code>DLH-480</code> 暴露并重新分配业务职责，使“哪个能力拥有哪个决定”成为显式问题；</li>
+<li>Spec Kit 把复杂需求展开为规格、方案、契约和稳定 T 编号，不直接管理实时状态；</li>
+<li>Backlog 成为唯一任务状态、依赖、负责人、阻塞和证据入口，Spec Kit 步骤通过工具映射为子任务；</li>
+<li>实现中发现的新缺口追加新编号，已完成步骤不复用、不覆盖，<code>unrequested</code> 工作也可以被识别为业务越界；</li>
+<li>工具不会自动完成聚合主任务，因此局部实现、交付和最终业务接受仍由人区分。</li>
+</ol>
+<p>真正的新教训是：业务边界不能只在开工前写一次。实现中出现新状态、新数据写入点、未声明模块修改或兼容分支时，项目管理系统必须能阻断当前任务，要求回到规格澄清、抽取公共契约或建立新任务。</p>
+<p>这一阶段也没有完全收口：本地分支比远端多 6 笔提交；<code>TASK-92</code> 聚合任务仍为 <code>To Do</code>，主验收项未勾选；局部模块拆分后，核心 PostgreSQL 采集引擎仍约 1000 行。两天 219 笔提交还带来新的阅读成本，许多状态更新、测试和修复要跨提交才能重建一个业务结论。</p>
+<p>因此，不能把“提交多、子任务多、交付包存在”升级成整体完成。更合适的沉淀是：用 Spec Kit 管稳定意图，用 Backlog 管动态执行，用 Git 管事实，并让业务边界从规格一直贯穿到 Diff 审查和人工收口。完整方法见 Backlog 与 Spec Kit 业务边界治理实践。</p>
+<h3 id="8-对这次实践的总体评价"><a href="#8-对这次实践的总体评价" class="headerlink" title="8. 对这次实践的总体评价"></a>8. 对这次实践的总体评价</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">评价</th>
+<th align="left">下次处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">上下文治理</td>
+<td align="left">强</td>
+<td align="left">保留 <code>AGENTS.md</code>、Skill 和信息优先级</td>
+</tr>
+<tr>
+<td align="left">企业基线适配</td>
+<td align="left">强</td>
+<td align="left">继续先核实现有平台，再选技术</td>
+</tr>
+<tr>
+<td align="left">功能交付速度</td>
+<td align="left">很强</td>
+<td align="left">主动限速，按审查能力控制并发和提交规模</td>
+</tr>
+<tr>
+<td align="left">测试意识</td>
+<td align="left">较强</td>
+<td align="left">补独立 CI、证据分级和真实环境验收</td>
+</tr>
+<tr>
+<td align="left">安全边界</td>
+<td align="left">较强</td>
+<td align="left">保留最小权限、敏感信息禁令和失败关闭</td>
+</tr>
+<tr>
+<td align="left">Git 可追踪性</td>
+<td align="left">中上</td>
+<td align="left">保留任务正文，但增加最终对象复核与机器门禁</td>
+</tr>
+<tr>
+<td align="left">代码可读性</td>
+<td align="left">偏弱</td>
+<td align="left">后端格式化、静态检查、重复逻辑审查前置</td>
+</tr>
+<tr>
+<td align="left">人类掌握程度</td>
+<td align="left">未被证明</td>
+<td align="left">增加 teach-back、故障定位和人工 review 验收</td>
+</tr>
+</tbody></table></div>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>这次经验最值得改变的是自己的验收标准：以后不再用“AI 已经提交、测试数字很多”判断任务完成，而要问五个问题：</p>
+<ol>
+<li>我能不能用自己的话讲清业务链路？</li>
+<li>我能不能指出核心代码、数据表和失败路径？</li>
+<li>我能不能看懂 diff，并说明为什么没有越过边界？</li>
+<li>我能不能在另一台机器或独立环境复现关键验证？</li>
+<li>AI 离开后，我能不能继续维护这个功能？</li>
+</ol>
+<p>如果其中任何一项答案是否定的，这项工作最多只是“AI 已实现”，还不是“我已掌握”。</p>
+<p>本复盘适合在以下场景重读：启动新的 AI 编码项目、一天内产生大量改动、准备把任务标记完成、准备发布、发现自己越来越依赖 AI 解释代码时。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/10/ai-coding-retrospective/">https://mirror18.github.io/2026/09/10/ai-coding-retrospective/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                    <span class="chip bg-color">AI 编程</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">
+                                    <span class="chip bg-color">工程实践</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/10/ai-project-zero-to-one/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-7.svg" class="responsive-img" alt="AI 项目从 0 到 1 开发流程">
+                        
+                        <span class="card-title">AI 项目从 0 到 1 开发流程</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-10
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91%E6%B5%81%E7%A8%8B/">
+                        <span class="chip bg-color">项目开发流程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/10/ai-coding-workflow/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="AI 编程项目工作法">
+                        
+                        <span class="card-title">AI 编程项目工作法</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-10
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+                        <span class="chip bg-color">开发工作流</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

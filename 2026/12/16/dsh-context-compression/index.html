@@ -1,0 +1,1338 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="dsh-上下文与压缩治理, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+上下文不是一个东西，是三条流：静态 system prompt（会话级、变更才换）、动态 runtime-context（每步重算、值变才落盘）、按需 durable 注入（触发条件驱动）。三条流共同遵守两条铁律：Model-vi">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>dsh-上下文与压缩治理 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-3.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">dsh-上下文与压缩治理</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/">
+                                <span class="chip bg-color">上下文工程</span>
+                            </a>
+                        
+                            <a href="/tags/DSH/">
+                                <span class="chip bg-color">DSH</span>
+                            </a>
+                        
+                            <a href="/tags/dsh/">
+                                <span class="chip bg-color">dsh</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%8E%8B%E7%BC%A9/">
+                                <span class="chip bg-color">压缩</span>
+                            </a>
+                        
+                            <a href="/tags/billion-context/">
+                                <span class="chip bg-color">billion-context</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BC%93%E5%AD%98%E7%BB%8F%E6%B5%8E%E5%AD%A6/">
+                                <span class="chip bg-color">缓存经济学</span>
+                            </a>
+                        
+                            <a href="/tags/KV-cache/">
+                                <span class="chip bg-color">KV cache</span>
+                            </a>
+                        
+                            <a href="/tags/spill/">
+                                <span class="chip bg-color">spill</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-16
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    7.1k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    28 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>上下文不是一个东西，是<strong>三条流</strong>：静态 system prompt（会话级、变更才换）、动态 runtime-context（每步重算、值变才落盘）、按需 durable 注入（触发条件驱动）。三条流共同遵守两条铁律：<strong>Model-visible ⟺ logged</strong>（每条注入都是 durable 事件）与<strong>注入位置即契约</strong>（谁先谁后有消费者依赖）。</li>
+<li>KV cache 稳定性的关键设计：可变的东西（路径、端点、时间）<strong>不进 system prompt</strong>，而是进 runtime-context 的 user 消息；摘要指令作为<strong>最终 user 消息</strong>而非独立 system，保持「重放会话真前缀」让 provider 端 cache 可复用。</li>
+<li>压缩是<strong>事务</strong>不是截断：<code>compaction/start</code>（durable 锁）→ <code>compaction/summary</code>（含影子计价）→ 紧接 <code>user/message(replace)</code> → <code>compaction/end</code>；锁必须是 durable 事件而非内存锁，才能对 resume&#x2F;fork 后的进程成立。替换消息必须<strong>紧跟计价事件</strong>，否则影子计价失效。</li>
+<li>阈值数学（宿主 <code>compaction-basic</code> 默认）：<code>messageBudget = contextWindow − reserved</code>；<code>pressureBudget = messageBudget − headroom(65536)</code>；<code>thresholdTokens = floor(min(contextWindow×0.8, pressureBudget))</code>；<code>retainTokens = floor(messageBudget×0.16)</code>（必须 &lt; threshold）。摘要必须比被替换内容小，否则拒收。</li>
+<li>压缩失败<strong>永不杀轮</strong>：<code>agent/pre-step</code> 压缩失败只 warn 并 <code>return next()</code>；只有 <code>CONTEXT_WINDOW_EXCEEDED</code> 才在 <code>agent/request-error</code> 介入 retry（以 <code>surface.replaceGeneration</code> 作 durable 进度证据，计数上限 <code>maxOverflowRetries</code>）。</li>
+<li>上下文经济学的两本账：<strong>会话内租金</strong>归压缩（<code>billion-context</code> &#x2F; 宿主 <code>compaction-basic</code>，折叠已消费区间）；<strong>会话间租金</strong>归记忆分层。token 是每轮复付的租金，注入层只住「现在为真 + 高频复用」的房客。</li>
+<li>工具面是隐藏的第三本账：工具 schema 每轮常驻、压缩救不了；按需挂载（从 <code>dsh.profile.bundles</code> 关 bundle）比任何压缩都直接。</li>
+<li><strong>当前运行路径</strong>：<code>billion-context</code> 接管压缩（模型按需调用 <code>compress</code> &#x2F; <code>decompress</code> &#x2F; <code>search_context</code> &#x2F; <code>acp_status</code> &#x2F; <code>acp_cache</code>）；bili bundle 把宿主 <code>compaction-basic.auto</code> 设为 <code>false</code>，profile patch 禁用 <code>command-compact</code>。全局 bili 配置 <code>~/.config/billion-context/billion-context.json</code> 把 <code>compress.nudgeGrowthTokens</code> 覆盖为 <code>300000</code>（默认 <code>50000</code>），压力带 <code>maxContextLimit</code> 仍为默认 75%、紧急 95%。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-三条注入流与铁律"><a href="#1-三条注入流与铁律" class="headerlink" title="1. 三条注入流与铁律"></a>1. 三条注入流与铁律</h3><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>流</th>
+<th>载体</th>
+<th>生命周期</th>
+<th>归属</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静态 system prompt</td>
+<td><code>system/message</code> 表面节点 0</td>
+<td>会话级，变更才替换</td>
+<td>核心 <code>system-prompt</code></td>
+</tr>
+<tr>
+<td>动态 runtime-context</td>
+<td><code>user/message</code>（<code>source.kind: &#39;runtime-context&#39;</code>，<code>form: &#39;snapshot&#39;</code>）</td>
+<td>每步重算，<strong>值变才落盘</strong></td>
+<td>核心 <code>agent-loop</code> 的 runtime-context</td>
+</tr>
+<tr>
+<td>按需 durable 注入</td>
+<td><code>user/message</code>（agent-instructions &#x2F; time-context &#x2F;…）</td>
+<td>触发条件驱动（文件触碰&#x2F;节流&#x2F;状态变化）</td>
+<td><code>agent-instructions</code>、<code>time-context</code>、压缩、spill 等</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Model-visible ⟺ logged</strong>：每条注入都 append 成 durable 事件，不是请求期私货。推论——锁、计价、进度证据都必须落成事件，不能用内存态。</li>
+<li><strong>注入位置即契约</strong>（system prompt 的 <code>SECTION_ORDERS</code>）：<code>HARNESS_IDENTITY(-1000)</code> → deployment persona prefix（0）→ 策略节（500–900）→ 工具节（1000–3100：bash 1000、read 1100、write 1200、edit 1300、glob 1400、grep 1500、web_search 2000、tool_lsp 2200、subagent 2800、MCP 3100）→ <code>TOOLS_SDK(5000)</code> → <code>DELIVERABLE_FILE_REFERENCES(9000)</code> → <code>STRUCTURED_OUTPUT(9900)</code> → <code>HARNESS_SOURCE(10000)</code> → <code>WEB_SURFACE(10100)</code> → persona suffix（10200）。</li>
+<li><strong><code>CONTEXT_ORDERS</code></strong>（runtime context 位置）：<code>WORKING_DIRECTORY=100</code>、<code>SANDBOX_POLICY=110</code>、<code>APPROVAL_POLICY=115</code>、<code>SUBAGENT_DELEGATION=120</code>、<code>HARNESS_SOURCE=200</code>、<code>WEB_SURFACE=210</code>。本地路径与端点放在可复用指令之后，保持 prompt-cache 前缀稳定。</li>
+<li><strong>插值严格 fail loud</strong>：<code>&#123;&#123;name&#125;&#125;</code> 名字必须匹配 <code>/^[a-z][a-z0-9_]*$/</code>；malformed、未注册名、值为 <code>undefined</code> 全部抛错并列出已注册变量名；孤立的 <code>&#123;&#123;` 后面没有 `&#125;&#125;</code> 时当字面散文；替换值不再二次扫描；用 <code>Object.hasOwn</code> 防原型链污染。</li>
+<li><strong>工具排序</strong>：<code>Config.toolOrder</code> 必须含 <code>TOOL_ORDER_REST=&#39;&lt;unlisted-tools&gt;&#39;</code> <strong>恰一次</strong>；未列工具按字典序插在 rest 位；未知配置名在 assemble 期抛错并列出 knownNames；tool provider 不得返回保留名。</li>
+<li><strong>assemble 顺序</strong>：变量按 global→scope 链由远到近求值，近层覆盖远层；section 按 <code>layers.merge(scope)</code> 近层 shadow 远层后再稳定排序；工具 provider 取 global + 整条 scope 链；多个 <code>complete: true</code> section 抛错；<code>system-prompt/assemble</code> waterfall 的返回值是权威结果；runtime-context 被抑制时 contexts 只保留 <code>required</code> 项；scoped 变化发 <code>system-prompt/change</code>。</li>
+<li><strong>AGENTS.md 注入</strong>（<code>agent-instructions</code>）：发现顺序为两个用户全局根 <code>$DSH_HOME/AGENTS.md</code>、<code>$DSH_AGENTS_HOME/AGENTS.md</code>（默认 <code>~/.agents</code>） → 项目根（从 cwd 向上找 markers，默认 <code>[&#39;.git&#39;]</code>）→ root→cwd 祖先链；每目录候选 <code>AGENTS.md</code>、<code>CLAUDE.md</code> 与 <code>AGENTS.local.md</code>、<code>CLAUDE.local.md</code>，同组 trim 后 digest 相同则后者丢弃；单文件读取上限 <code>maxSourceBytes</code> 默认 1 MiB。渲染在字节预算内做省略&#x2F;截断，尾部标注 <code>Workspace instruction budget N bytes: omitted …; truncated …</code>；缓存状态只存 <code>path</code>、<code>version</code>、<code>digest</code>、<code>trimmedDigest</code> 等元数据，不存正文。</li>
+<li><strong>触碰冒泡</strong>：<code>FILE_TOUCH_TOOL_NAMES=&#123;read,write,edit&#125;</code> 的成功结果沿 <code>exec.parent</code> 冒泡（PTC 子调用回归根）；pre-step waterfall 先 <code>await next()</code> 再后处理；next-step 队列最多一条 agent-instructions。</li>
+<li><strong>time-context</strong>：投影状态含 <code>lastMessageTime</code>、<code>lastInjectionTime</code>、<code>lastTurnInjectionTime</code>（stateVersion 3）；非法 IANA 时区在装载期抛错；<code>agent/pre-step</code> 用 <code>&#123;prepend: true&#125;</code> 先 <code>await next()</code>，节流门 <code>refreshIntervalMs</code> 默认 <code>600000</code>（10 分钟；0 &#x3D; 每步），节流通过后向 <code>decision.messages</code> 追加一条上下文消息；elapsed 在 step 1 用 <code>lastMessageTime</code>、step&gt;1 用 <code>lastTurnInjectionTime</code>；浏览器时区推不出时渲染 <code>&quot;Browser time zone for this request: unavailable.&quot;</code>。<code>dsh-preset-longctx</code> 的 <code>longctx</code> 预设只把 <code>time-context.refreshIntervalMs</code> 改成 <code>3600000</code>（1 小时），默认预设 <code>standard</code> 仍为 10 分钟。</li>
+</ul>
+<h3 id="2-缓存经济学：为什么摘要是-user-消息"><a href="#2-缓存经济学：为什么摘要是-user-消息" class="headerlink" title="2. 缓存经济学：为什么摘要是 user 消息"></a>2. 缓存经济学：为什么摘要是 user 消息</h3><ul>
+<li><strong>runtime-context 用 user 消息而非 system</strong>：system prompt 要 cache 稳定，可变投影每步可能变，进 system 会反复打碎 KV cache。投影文本与 retained 完全一致时 <code>project()</code> 返回 <code>undefined</code>，不产生新事件——这是 cache 稳定的直接来源。这段投影包在 <code>&lt;system-reminder&gt;</code> 里；首次导入说明这是当前会话信息，后续则说明它替换更早的版本（包括摘要里保留的内容）；无内容时渲染 <code>Current runtime context: none. Earlier runtime-context snapshots no longer apply.</code>。</li>
+<li><strong>摘要指令用最终 user 消息而非独立 summarizer system</strong>：<code>buildSummarizationInput</code> 只用 <code>header.tools</code>、表面节点 0 派生的 system message 与区域消息；<code>COMPACTION_INSTRUCTION</code> 作为最后一条 user 消息追加。保持对话自身的 system prompt、tools 和消息前缀不变，这张摘要请求就是上次路由请求的真前缀，可复用 provider 端 KV cache。</li>
+<li><strong>影子计价用 heuristic、shrink 检查用 route 价</strong>：影子计价是消费者协议（必须稳定可重算，靠计价事件邻接），使用 fixed heuristicTokens；shrink 检查问的是「下次请求压力是否真降低」，必须用真实 route tokens。摘要是纯文本，所以其 framed 计价的两种价相同——比较的正是替换后是否降低了压力。</li>
+<li>结论：<strong>注入成本 &#x3D; 每轮复付，不是一次性</strong>。控制手段是按需挂载工具（关 bundle）、折叠已消费区间（压缩）、降档过期记忆（分层），三者是同一经济学在不同层的体现。<code>acp_cache</code> 把 prefix-cache miss 拆成新内容 &#x2F; 压缩重付 &#x2F; 上游 TTL 或客户端重写，并给出每次折叠的净收益；命中持续偏低时先看归因，不要盲目调压缩频率。</li>
+</ul>
+<h3 id="3-宿主压缩：阈值、触发与事务-12-步"><a href="#3-宿主压缩：阈值、触发与事务-12-步" class="headerlink" title="3. 宿主压缩：阈值、触发与事务 12 步"></a>3. 宿主压缩：阈值、触发与事务 12 步</h3><blockquote>
+<p>当前 profile 中 bili 接管压缩：bili bundle 设 <code>compaction-basic.auto: false</code>，profile patch 禁用 <code>command-compact</code>（bili bundle 自身也禁用该命令）。下面描述的是宿主内置实现与契约；理解它能读懂日志、摘要事件、fallback 与回归测试，但改阈值前先确认当前压缩的「唯一写入者」是不是 bili。</p>
+</blockquote>
+<figure class="code-block" data-lang="none"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-none" tabindex="0"><code class="language-none">messageBudget  &#x3D; contextWindow − reserved(请求封套 maxTokens ?? adapter 默认 maxTokens ?? 0)
+pressureBudget &#x3D; messageBudget − headroomTokens(默认 65536)
+thresholdTokens &#x3D; floor(min(contextWindow × thresholdRatio(0.8), pressureBudget))
+retainTokens   &#x3D; retainRatio ? floor(messageBudget × retainRatio(0.16)) : retainTokens   &#x2F;&#x2F; 必须 &lt; threshold<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<ul>
+<li>配置校验：<code>maxTokens</code>（摘要生成上限）默认等于 <code>headroomTokens</code>（默认 65536），与预算公式里<strong>请求封套</strong>的 <code>reservedCompletionTokens</code> 不是同一个字段；<code>retainRatio</code> 与 <code>retainTokens</code> 互斥；<code>retainTokens</code> 必须小于 threshold；<code>summarizationProvider</code> &#x2F; <code>summarizationModel</code> 必须成对出现（都为空表示继承）；<code>modelPolicies</code> 按精确 <code>provider\0model</code> 覆盖，重复目标加载期抛错；<code>auto</code> 默认 true。预算为 0 有专属报错：<code>&#39;reserves N completion tokens … leaving no message budget&#39;</code>、<code>&#39;reserves N completion tokens and N headroom tokens … leaving no pressure budget&#39;</code>。预算公式中的 <code>reservedCompletionTokens = header.config.maxTokens ?? adapter 默认 maxTokens ?? 0</code>。</li>
+<li><strong><code>compactIfNeeded(agent, trigger, signal)</code></strong>：<code>trigger</code> 为 <code>&#39;pressure&#39;</code> 或 <code>&#39;context-overflow&#39;</code>。pressure 用最近一次 durable 路由请求的 header；overflow 绕过正常阈值与保留尾策略，允许低于阈值强压。请求封套超限、单条消息超限这类「表面压缩救不了」的情况照抛。pressure 路径：measure 达到 threshold 后，若有 tool-result-pruner 先做 model-free prune 并重新 measure，低于 threshold 就返回 <code>null</code>，否则进入摘要循环（重试上限 <code>compactionRetries</code> 默认 1，即最多 2 次尝试；耗尽抛 <code>&#39;compaction still above threshold after N compaction attempts&#39;</code>；找不到安全区间时返回 <code>null</code>，强制路径抛 <code>&#39;no safe compaction range can reduce context below threshold&#39;</code>）。overflow 路径：先 <code>toolResultPruner.pruneSession</code>，measure 后以 <code>retainTokens=0</code> 选安全区间，选到就 <code>compactRegion</code>，选不到返回 <code>null</code>（绕过正常阈值与保留尾策略）。</li>
+<li><strong>模型切换触发</strong>：<code>agent/request</code> 检测到新 provider&#x2F;model 与上次请求 header 不同，会按新 header 先做一次强制压力压缩；失败抛 <code>LlmError</code>（code <code>MODEL_SWITCH_COMPACTION_FAILED</code>）并保留上一个模型，不把不可压缩的历史带进新窗口。</li>
+<li><strong><code>compactNow(agent, signal, sourceCommandId?)</code></strong>：手动压缩要求 agent 空闲；通过 <code>agent.runMaintenance</code> 预留下一轮准入，忙时抛 <code>ManualCompactionError(&#39;busy&#39;, &#39;manual compaction requires an idle agent with no waking queued work&#39;)</code>。使用独立 marker 对（<code>turn: null</code>）、selected-span 稳定检查、提交后 flush；没有安全区间时返回 <code>null</code>；flush 失败抛 <code>ManualCompactionError(&#39;persistence&#39;, &#39;manual compaction durability checkpoint failed&#39;)</code>。</li>
+<li><strong><code>compactRegion(start, end, agent, signal?)</code><strong>：按</strong>当前表面位置</strong>的闭区间压缩，不是按 seq 数值大小；<code>start</code> &#x2F; <code>end</code> 必须在当前表面存在，且 start 位置不能排在 end 之后，两端必须 tool-pairing 平衡；active &#x2F; missing &#x2F; reversed &#x2F; unbalanced 一律拒绝。自动调用带 <code>owner: current-turn</code> 与 whole-surface 稳定检查；手动 <code>compactNow</code> 用 selected-span 稳定检查。</li>
+<li><strong>区间选择</strong>：meter 与 surface 节点逐一比对，不一致抛 <code>&#39;compaction: token-meter surface does not match the current session surface&#39;</code>；表面节点 0 是 system 时从位置 1 开始（<strong>system 头永不进压缩区间</strong>）；从尾向前累加到 <code>retainTokens</code> 定 keepFromIdx，再向前找 <code>toolPairingBalancedBefore</code> 切点；压力循环受 <code>compactionRetries</code> 限制。</li>
+<li><strong>tool-pairing</strong>：安全切点从当前表面的 tool-call &#x2F; tool-result 顺序推导，不依赖 step 标记。<code>assistant/message</code> 按 tool-call 块数 +1、<code>tool/result</code> −1，出现负数抛 corrupt surface；按会话缓存 <code>BalanceCache&#123;generation, cutBalanced, indexBySeq, inProgressToolCalls&#125;</code>，代际变化或缓存超长时全量重建，否则做短增量扩展。</li>
+<li><strong>事务步骤（提交路径）</strong>：<ol>
+<li><code>validateSurfaceRegion</code>：校验 start&#x2F;end 在表面内、start 位置不晚于 end、两端配对平衡。</li>
+<li><code>inspectCompactionEntryState</code>：倒序扫日志取 openTurn、unmatched <code>compaction/start</code>、最新 <code>session/end-seed</code> 边界。</li>
+<li><code>assertCompactionInactive</code>：若存在未闭合的 compaction start 且不在 seed 边界之前，抛 <code>ManualCompactionError(&#39;busy&#39;, &#39;compaction: compaction already in progress; the session compaction lock is already active&#39;)</code>。</li>
+<li>同步 append <code>compaction/start&#123;compactionId, sourceCommandId?, turn&#125;</code>：log-only，不写 surface；摘要让出前锁已 durable。</li>
+<li><code>prepareCompaction</code>：measure 节点与表面序列逐一比对；<code>shadowedTokenCount</code> 用各节点 <code>heuristicTokens</code> 求和，<code>shadowedRouteTokenCount</code> 用 route <code>tokens</code> 求和；<code>buildSummarizationInput</code> 取节点 0 system 与区域消息。</li>
+<li><code>summarizeCompaction</code>：调用 <code>summarize</code>；失败时先 <code>assertStable</code>，再走 <code>compaction/summary-error</code> waterfall；监听器同步记录 durable 变更并返回 <code>true</code> 表示可重试，此时重新 validate + prepare 再试，否则抛出。成功后把 framed checkpoint 计价做 shrink 检查（<code>framedSummaryTokenCount &gt;= shadowedRouteTokenCount</code> 抛 <code>&#39;summary is not smaller than the shadowed content (…)&#39;</code>）。</li>
+<li>摘要返回后再做一次 <code>assertStable</code>：whole-surface 检查全表面 meter 节点完全一致；selected-span 只要求选中 span 仍 present、contiguous、等价计价且平衡，span 外新增不会使其失效。</li>
+<li>提交：append <code>compaction/summary&#123;compactionId, sourceCommandId?, summary, shadowedRange, shadowedSeqs, shadowedTokenCount, provider, model, maxTokens?, usage?, rawOutput?, llmStreamCall?&#125;</code>（log-only，无 surfaceOp）；<strong>紧接着</strong> append <code>user/message</code>（checkpoint，<code>surfaceOp: &#123;op:&#39;replace&#39;, startSeq, endSeq&#125;</code>，<code>sourceEventSeqs: [start, summary, ...shadowedSeqs]</code>）。</li>
+<li>append <code>compaction/end&#123;compactionId, sourceCommandId?, turn, error?&#125;</code>：释放锁；失败也带 error 关闭。</li>
+<li>catch：未 close 时尝试 append 带错误的 <code>compaction/end</code>；close 再失败则用 closeError 替换失败原因。</li>
+<li>持久化：关闭后若提供 <code>flush</code>，flush 失败抛 <code>ManualCompactionError(&#39;persistence&#39;, &#39;manual compaction durability checkpoint failed&#39;)</code>。</li>
+<li>手动失败分类：commit 阶段失败 → <code>ManualCompactionError(&#39;commit&#39;, &#39;manual compaction did not commit cleanly&#39;)</code>；<code>SurfaceChangedError</code> → <code>&#39;changed&#39;</code>（<code>&#39;the compacted history changed during manual compaction&#39;</code>）；其余 → <code>&#39;summary&#39;</code>（<code>&#39;manual compaction could not produce a smaller summary&#39;</code>）；另有 <code>&#39;busy&#39;</code> &#x2F; <code>&#39;cancelled&#39;</code> &#x2F; <code>&#39;persistence&#39;</code>。</li>
+</ol>
+</li>
+<li><strong>log-only 事件</strong>：<code>compaction/start</code> &#x2F; <code>compaction/summary</code> &#x2F; <code>compaction/end</code> 都不带 surfaceOp、不进表面；<code>compaction/prune</code> 是 model-free prune 的影子计价事件。<strong>影子计价协议</strong>：surface replace 事件由<strong>紧邻之前</strong>承载影子计价的计价事件计价（摘要压缩是 <code>compaction/summary</code>，prune 是 <code>compaction/prune</code>），纯消费者按邻居事件减 token，因此不必为每个节点存价格；replacement 必须紧随其后同步 append。</li>
+<li><strong>自动钩子</strong>：<ul>
+<li><code>agent/pre-step</code>：按 pressure 调 <code>compactIfNeeded</code>；任何失败只 <code>ctx.logger.warn(&#39;step compaction failed: …; continuing the turn&#39;)</code> 并 <code>return next()</code>——压缩失败永不杀轮。</li>
+<li><code>agent/request-error</code>：只对 <code>CONTEXT_WINDOW_EXCEEDED_CODE</code> 且未 abort 介入；先 <code>overflowAgents.set(session, agent)</code> 记录；以 <code>surface.replaceGeneration</code> 作 durable 进度证据（失败分支若 generation 已增加仍算有进展，按 <code>maxOverflowRetries</code> 计数后返回 <code>&#123;kind:&#39;retry&#39;&#125;</code>）；若 generation 未变或压缩失败则 <code>return next()</code>；<code>maxOverflowRetries</code> 默认 1、0 禁用恢复。</li>
+<li>重置：收到新的 <code>assistant/message</code> 成功响应或 agent 进入 <code>idle</code> 状态时清空该 agent 的 overflow 重试计数。</li>
+<li><code>agent/status</code>：idle 时清理 <code>overflowRetries</code>。</li>
+</ul>
+</li>
+<li><strong>tool-pairing 与 run 细节</strong>：<code>validateSurfaceRegion</code> 对右边界用 <code>toolPairingBalancedAfter</code> 检查，避免切在未闭合 step 内；<code>selectCompactableRange</code> 每次测量结果变化后重新选择，保证只压安全且有效的区间。</li>
+</ul>
+<h3 id="4-摘要即会话真前缀：构造、8-节结构与失败分类"><a href="#4-摘要即会话真前缀：构造、8-节结构与失败分类" class="headerlink" title="4. 摘要即会话真前缀：构造、8 节结构与失败分类"></a>4. 摘要即会话真前缀：构造、8 节结构与失败分类</h3><ul>
+<li><code>buildSummarizationInput(session, shadowedSeqs)</code> 产出 <code>&#123;tools?: header.tools, messages&#125;</code>：<code>messages[0]</code> 是从表面节点 0 派生的 system message（若有），其后是 <code>shadowedSeqs</code> 按表面顺序派生的区域消息。<code>summarizeWithLlm</code> 把这组 messages 原样重放，再把 <code>COMPACTION_INSTRUCTION</code> 作为<strong>最终 user 消息</strong>追加。</li>
+<li><code>COMPACTION_INSTRUCTION</code> 要求<strong>恰好 8 节、顺序固定、空节写 <code>(none)</code></strong>：<code>Primary Request and Intent</code>（逐字引用关键措辞）&#x2F; <code>Key Technical Concepts</code> &#x2F; <code>Files and Code</code>（精确路径与改动&#x2F;片段理由）&#x2F; <code>Errors and Fixes</code>（含用户反馈与纠正）&#x2F; <code>Pending Jobs</code> &#x2F; <code>Current Work</code> &#x2F; <code>Next Step</code>（单一下一步）&#x2F; <code>Critical Context</code>（决策与理由、约束、偏好、开放问题、继续所需数据）。</li>
+<li>写作规则：简洁工程英语、terse bullets；逐字保留精确路径、命令、错误串、标识符、数值、函数签名；忠实捕捉用户纠正与指令；<strong>不得提到该摘要请求或发生过压缩</strong>；只输出 checkpoint 文本、不调工具；若输入已有 <code>&lt;compacted-summary&gt;</code> 块，要合并仍为真的事实、丢弃过时信息，输出单一合并摘要。</li>
+<li><code>CHECKPOINT_PREAMBLE</code> 明示「把这段捕获的上下文当作既定背景，直接继续任务、不要回应或重述这个 checkpoint」；<code>frameSummary</code> 把 preamble、<code>&lt;compacted-summary&gt;</code> 标签和摘要正文合成 checkpoint user 消息。</li>
+<li><code>summarizeWithLlm</code> 目标解析顺序：配置的 <code>summarizationProvider</code> + <code>summarizationModel</code> → 最近一次请求路由的 header config → agent options；三者皆无抛错。通过 <code>ctx.llm.stream(&#123;purpose: &#39;compaction&#39;, …&#125;)</code> 发起调用；空摘要抛 <code>&#39;summarization produced no text summary content&#39;</code>；摘要含图抛 <code>&#39;compaction summary cannot contain image output&#39;</code>；以 max-tokens 结束抛 <code>&#39;summarization truncated at the token cap (incomplete checkpoint)&#39;</code>。</li>
+<li>兄弟包分工：<code>dsh-command-compact</code> 提供 <code>/compact</code> 人机命令（当前被禁用）；<code>dsh-compaction-image-offload</code> 处理 <code>IMAGE_OFFLOAD_REQUIRED</code>，append <code>image/offload</code> 决策选择最老的保留图片出现位置，经 request-error &#x2F; summary-error waterfall 重试，之后的请求用占位文本代替被 offload 的图片；<code>dsh-compaction-tool-result-pruner</code> 无模型、重放安全地修剪工具结果（达到 <code>thresholdChars</code> 才修剪，保留头尾 <code>headChars</code> &#x2F; <code>tailChars</code>），在 overflow 路径先 prune 再重测；<code>compaction/prune</code> 事件用同样的邻接影子计价协议。</li>
+</ul>
+<h3 id="5-billion-context-压缩哲学与现行触发机制"><a href="#5-billion-context-压缩哲学与现行触发机制" class="headerlink" title="5. billion-context 压缩哲学与现行触发机制"></a>5. billion-context 压缩哲学与现行触发机制</h3><ul>
+<li><strong>按需要压缩，不为百分比</strong>：所有压缩服务主任务；折叠成本 &#x3D; 一份必须把区间带下去的摘要，所以「还在干活」的区间不值得折。</li>
+<li><strong>任务中不自行压缩</strong>：正在改的文件、刚碰到的错误、正在做的决策，区间保持可见；压缩完成后回头解压省不了成本。</li>
+<li><strong>routine nudge 是建议</strong>：任务还在跑就不动或只折已消费部分、留活跃部分；emergency nudge（上下文触顶）才立即折，但仍按任务顺序——先折已消费的工具输出，绝不折当前步骤正在读的内容。</li>
+<li><strong>折就折整个已消费区间</strong>，不折一个薄片：nudge 只对已因体积挣得折叠的区间触发，折薄片付同样的重计价却留下更难挣的碎屑。</li>
+<li><strong>讨论中不折</strong>：提案、设计辩论、需求交换是活内容；必须逐字保留的（意图、约束、验收标准）排除在折叠区间外。</li>
+<li><strong>同一事实写一处</strong>：摘要必须自包含——每个用户请求、实验目的、工作任务都准确捕获，关键结论的数值&#x2F;枚举&#x2F;命令逐字保留，开放目标用 <code>Open objectives:</code> 行带消息 ref 携带，否则后续无法继续。</li>
+<li><strong>模型驱动的工具面</strong>：模型在上下文增长时自行调用 <code>compress</code>（折叠区间为详细摘要）、<code>decompress</code>（需要精确细节时恢复）、<code>search_context</code>（在摘要与可见消息中检索）、<code>acp_status</code>（用量概览与可压缩区间）、<code>acp_cache</code>（缓存归因）。压缩块可分多 tier；被压缩区间保持摘要形态直到被恢复；子会话的 <code>decompress</code> &#x2F; <code>search_context</code> 可沿父链回退（带环检测、深度上限 8），不把父会话内容复制进子会话。</li>
+<li><strong>现行触发模型</strong>（bili 配置来自其文档与全局配置文件）：<ul>
+<li>增长门控软压缩：<code>compress.nudgeGrowthTokens</code> 是固定步长、与窗口无关；默认 <code>50000</code>，当前环境全局配置 <code>~/.config/billion-context/billion-context.json</code> 覆盖为 <code>300000</code>，因此第一次软压缩更晚；分层质量阈值 T1 &#x3D; nudgeGrowthTokens、T2&#x2F;T3 &#x3D; ×1.5。</li>
+<li>压力带：<code>compress.maxContextLimit</code> 默认 <code>75%</code>，usage 越线即触发强制提醒，绕过增长门控与节拍；紧急截断阈值 <code>emergencyThresholdPercent</code> 默认 <code>95%</code>，对超大工具输出做应急截断。</li>
+<li>保留最近区：<code>preserveRecentMessages</code> 默认 3、<code>preserveRecentTokens</code> 约 5000；<code>neverPreserveRecentTools</code> 默认包含 <code>decompress</code>、<code>search_context</code>、<code>read</code>、<code>bash</code>，其中 <code>read</code> 刚读的文件可能很快被压，需要保护时用 <code>preserveRecentTools</code> 调整。</li>
+<li>推理块：<code>compress.reasoning.drop</code> 默认 true、阈值 2048 字符，已结束轮次中超阈值的 reasoning 块会被丢弃。</li>
+<li>宿主侧配合：bili bundle patch 把 <code>compaction-basic.auto</code> 设为 <code>false</code>、禁用 <code>command-compact</code>、给 <code>preset-standard</code> &#x2F; <code>ptc</code> &#x2F; <code>minimal</code> &#x2F; <code>cordis</code> 注入 <code>biliBasicCompactionPolicy</code> 门控，并给 <code>llm-deepseek</code> 系列补 <code>MALFORMED_RESPONSE</code> 重试码；<code>profile</code> 的 <code>cordis.patch.yml</code> 也把 <code>command-compact</code> 设为 <code>disabled: true</code>。</li>
+<li>调压缩行为时先分清位置：bili 的 <code>compress.*</code> 在其全局配置里；宿主 <code>compaction-basic</code> 的阈值在 profile&#x2F;preset 的 <code>compaction-basic</code> 配置里，当前 <code>auto: false</code> 时不运行自动压缩；改完都要用真实会话的 <code>acp_status</code>、<code>acp_cache</code> 与 <code>fast_report</code> 验证。</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-spill：大结果外溢"><a href="#6-spill：大结果外溢" class="headerlink" title="6. spill：大结果外溢"></a>6. spill：大结果外溢</h3><ul>
+<li>三包分工：<code>dsh-spill</code> 是服务定义（<code>SpillStore</code> 抽象只有 <code>saveText</code> 一个方法，不拥有 retention、tool-result 替换或检索）→ <code>dsh-spill-policy</code> 在 <code>tools/post-execute</code> 里 <code>bound()</code> 决定内联还是外溢 → <code>dsh-spill-local</code> 负责落盘。<code>maxInlineTokens</code> 缺省时插件直接不启用。</li>
+<li><code>bound()</code> 语义：只处理 text&#x2F;image 块（含非 text&#x2F;image 块不改写）；图按当前路由的 <code>llm.imageRequestPricing</code> 实价加上描述文字；总价 ≤ <code>maxInlineTokens</code> 原样保留；否则 <code>saveText</code> 保存完整内容（图片位置写成可读路径提示 <code>[Image: &quot;&lt;path&gt;&quot;; &lt;mime&gt;; WxH. Use read_image to view it.]</code>），再 <code>retainContent(content, max(0, maxTokens − reserved))</code> 截取出 head + 尾部 + 省略提示。<strong>任何失败都 warn <code>spill-policy: …; keeping the inline content</code> 并保留内联内容</strong>——宁可超预算也不静默丢，否则破坏 Model-visible ⟺ logged。</li>
+<li><code>retainContent</code>：head 拿 <code>ceil(budget/2)</code>、tail 拿 <code>floor(budget/2)</code>；文本按块在预算内取最大连续前缀&#x2F;后缀（二分 + 代理对边界回退）；图片不可分，放不下整块就整体省略；<code>omittedBytes</code> &#x2F; <code>omittedImages</code> 精确计数。<code>tools/post-execute</code> 对 <code>read</code> 工具直接跳过（<code>read</code> 有自己的溢出&#x2F;分页路径）；PTC 子调用的 dispatch log 也走 spill policy，纯文本 PTC 走异步 log-only 路径，含图且图被删除时会把保留内容补进附加 user 消息。</li>
+<li>落盘安全（<code>dsh-spill-local</code>）：<code>root</code> 缺省在 OS tmpdir 下用 <code>mkdtempSync(join(tmpdir(), &#39;dsh-spill-&#39;))</code> 惰性创建（私有目录）；每会话目录 <code>session-&lt;sha256(sessionId) 前 12 hex&gt;</code> 以 0700 创建；文件名 <code>&lt;6 随机 hex&gt;-&lt;encodeSegment(name)&gt;</code>，用 <code>open(path, &#39;wx&#39;, 0600)</code> 独占写入；<code>encodeSegment</code> 对全部 UTF-16 字符串做单射编码（<code>~XXXX</code> 转义，<code>.</code> &#x2F; <code>..</code> &#x2F; 分隔符都变安全），不可信输入无法构造遍历路径。</li>
+<li>清理：启动期发一次 best-effort cleanup sweep（不阻塞服务可用；fiber disposer 等待同一 promise），默认 <code>cleanupPeriodDays = 30</code>，0 表示禁用清理；只清过期文件，所有错误吞掉只 warn。<code>ctx.spillStore</code> 缺失时 <code>bound()</code> 抛错并被外层 catch 转为保留内联。</li>
+<li>与其他消费方：<code>job</code> &#x2F; 分页 &#x2F; <code>read</code> 有各自的截断路径，<code>spill-policy</code> 明确跳过 <code>read</code>；spill 保存的是完整文本，检索与取回由文件名&#x2F;路径与提示完成，不在 context 中重复注入。</li>
+</ul>
+<h3 id="7-工具面、缓存诊断与长会话运营"><a href="#7-工具面、缓存诊断与长会话运营" class="headerlink" title="7. 工具面、缓存诊断与长会话运营"></a>7. 工具面、缓存诊断与长会话运营</h3><ul>
+<li>工具面租金的实测看 <code>fast_report</code> 的上下文注入体积（AGENTS.md &#x2F; skills &#x2F; tool-schema 占比）；减少常驻 schema 只能靠不装或关闭 bundle，压缩摘要无法回收每一轮固定重复的 tool 定义。</li>
+<li>缓存与压缩观测：<code>acp_status</code> &#x2F; <code>/acp</code> 看用量与可压缩区间；<code>acp_cache [full]</code> 看总账（输入、命中、hit%、miss 拆成 new content &#x2F; compression re-pay &#x2F; upstream-ttl-or-client-rewrite）与每次折叠的净收益；<code>fast_report</code> 看缓存命中、spill hits、压缩次数与触发原因、载入耗时。持续低命中先查上游缓存 TTL、模型切换、刚发生的压缩重付，再考虑调压缩节奏；首次折叠覆盖头部的塌陷与面板判据见下一节缓存塌陷案例。</li>
+<li>会话分页不是全量重放：前端初始 <code>PAGE_MESSAGES=50</code>；历史页 <code>HISTORY_PAGE_OPTIONS</code> 用 <code>maxMessages: 500</code> 与 <code>turnWindow: &#123;minMessages: 50, minTurns: 2&#125;</code>；跳转页 <code>JUMP_PAGE_MESSAGES=200</code>、<code>minMessages: 200</code>。长会话靠分页加载 + 折叠，而不是整段重放。</li>
+<li>调参边界：<ul>
+<li>宿主 <code>compaction-basic</code> 配置：<code>thresholdRatio</code> &#x2F; <code>headroomTokens</code> &#x2F; <code>retainRatio</code> 或 <code>retainTokens</code> &#x2F; <code>maxTokens</code> &#x2F; <code>compactionRetries</code> &#x2F; <code>maxOverflowRetries</code> &#x2F; <code>summarizationProvider</code> &#x2F; <code>summarizationModel</code> &#x2F; <code>modelPolicies</code> &#x2F; <code>auto</code>；<code>contextWindow</code> 与 adapter 默认 <code>maxTokens</code> 来自模型能力，不在该配置里硬写。改这些值等于改压缩行为，需要回归压缩、溢出与 spill 路径。</li>
+<li>当前 profile 的压缩写入者是 <code>billion-context</code>：宿主侧 <code>compaction-basic.auto: false</code> 且 <code>command-compact</code> 禁用；要让宿主压缩重新生效，必须同时调整 bili 归属与 patch 开关，不能只调 <code>compaction-basic</code> 参数。</li>
+<li>记忆分层（<code>dsh-mnemon</code> 的 runtime memory &#x2F; memory spaces &#x2F; documents）控制会话间租金；工具面按需挂载控制第三本账；三者合起来才控制住「越用越慢」。</li>
+</ul>
+</li>
+</ul>
+<h3 id="8-一轮对话的流水线与操作化检查表"><a href="#8-一轮对话的流水线与操作化检查表" class="headerlink" title="8. 一轮对话的流水线与操作化检查表"></a>8. 一轮对话的流水线与操作化检查表</h3><ul>
+<li>一轮 agent loop 的骨架：<code>agent/pre-step</code> waterfall（压缩判定 + 注入 + AGENTS.md 触碰后处理）→ 调模型（durable 请求事件）→ <code>tools/post-execute</code>（工具结果 spill、pruner）→ metering 落账 → 下一轮。每一步的注入与替换都是 durable 事件，构成真前缀。</li>
+<li>请求封套 vs 内容：若超限来自请求封套（tool schema 太大）或单条消息，表面压缩救不了，照抛 <code>CONTEXT_WINDOW_EXCEEDED</code>；只有内容区间超阈值才走 compact 循环。这解释了关 bundle 比压缩更根本。</li>
+<li>失败分类速查：<code>ManualCompactionError</code> 的稳定 code 为 <code>busy</code> &#x2F; <code>cancelled</code> &#x2F; <code>changed</code> &#x2F; <code>summary</code> &#x2F; <code>commit</code> &#x2F; <code>persistence</code>；自动路径常见错误包括 <code>&#39;no safe compaction range can reduce context below threshold&#39;</code>、<code>&#39;compaction still above threshold after N compaction attempts&#39;</code>、<code>&#39;summary is not smaller than the shadowed content&#39;</code>、<code>&#39;compaction: token-meter surface does not match the current session surface&#39;</code>、<code>&#39;reserves N completion tokens … leaving no message budget&#39;</code>。</li>
+<li>溢出重试：只在 <code>CONTEXT_WINDOW_EXCEEDED_CODE</code> 进入；以 <code>surface.replaceGeneration</code> 是否增长证明已有 durable 进展（即使后续摘要阶段失败，先落盘的无模型 prune 缩减也算数）；受 <code>maxOverflowRetries</code> 限制；新 <code>assistant/message</code> 成功响应或 agent idle 时重置。</li>
+<li><strong>操作化检查表</strong>：<ul>
+<li>折叠前问：这段区间还在被当前步骤使用吗？是 → 不折；否且已因体积挣得折叠 → 折整个区间。</li>
+<li>折叠时写自包含摘要（8 节结构），关键路径&#x2F;命令&#x2F;错误串&#x2F;数值逐字保留；<code>Open objectives:</code> 行带消息 ref 携带未完目标；已有摘要块就合并去陈。</li>
+<li>折叠后确认：上游 prefix cache 从折叠点起重新支付的成本 &lt; 折叠省下的每轮租金；否则不值得主动折。</li>
+<li>长会话分期：按主题&#x2F;阶段把已消费历史折叠成自包含摘要块，保留关键结论与开放目标；每轮只让活跃区间占上下文；工具按需挂载；记忆分层——三者合用。</li>
+<li>永不凑行数、永不编造：源材料不足时宁可短，也不为篇幅造内容；关键结论的数值&#x2F;枚举&#x2F;命令逐字保留。</li>
+</ul>
+</li>
+</ul>
+<h3 id="9-缓存塌陷案例：问题-→-发现-→-实现-→-验证"><a href="#9-缓存塌陷案例：问题-→-发现-→-实现-→-验证" class="headerlink" title="9. 缓存塌陷案例：问题 → 发现 → 实现 → 验证"></a>9. 缓存塌陷案例：问题 → 发现 → 实现 → 验证</h3><ul>
+<li><strong>问题</strong>：长会话压缩后命中率长期偏低，<code>cached</code> 停在一个值不动而 <code>input</code> 持续上涨；面板只显示命中百分比时，容易被当成「模型慢 &#x2F; 缓存本来就这样」。</li>
+<li><strong>发现</strong>：<ul>
+<li>从 <code>~/.local/state/billion-context/bili.log</code> 的 <code>[acp-usage] input=… cached=… (cache hit N%)</code> 取样，或看 <code>acp_cache</code> 的 miss 归因（new content &#x2F; compression re-pay &#x2F; upstream-ttl-or-client-rewrite）与 <code>fast_report</code> 的命中率。</li>
+<li>读法：<code>cached</code> 固定在某个值、不随 <code>input</code> 上涨，是前缀被截断的签名；<code>cached</code> 掉到 0 后两三轮回升是模型 &#x2F; 路由切换；体积暴涨并反复 <code>CONTEXT_WINDOW_EXCEEDED</code> 是 ID 切换 &#x2F; rebase。冷启动（hit &lt; 20%）必须单列，否则会把健康会话的平均值拉低。</li>
+<li>根因在第一次折叠：摘要块落在对话开头时，系统层之后的可用前缀被整段重写，后续请求只能命中系统层；与折叠次数关系不大，决定因素是首次折叠是否覆盖头部。</li>
+</ul>
+</li>
+<li><strong>实现</strong>：<ul>
+<li>延迟首次软压缩：当前全局 bili 配置 <code>~/.config/billion-context/billion-context.json</code> 把 <code>compress.nudgeGrowthTokens</code> 设为 <code>300000</code>（默认 <code>50000</code>），首次折叠更晚；若需再推迟，改这一项后重启宿主，并核对全局配置没有被别的文件覆盖。</li>
+<li>治理面板的只读缓存卡：取最近 40 条 usage，剔除 <code>hit &lt; 20%</code> 的冷启动后算均值；<code>cached</code> 众数占比 ≥60% 且 <code>input</code> 跨度 ≥2 倍记为 <code>cachedPinned</code>，平均命中 &lt;80% 即 <code>collapsed</code> 并判 <code>broken</code>；平均 ≥90% 为 <code>healthy</code>，≥60% 为 <code>degraded</code>，更低的平均命中直接 <code>broken</code>。</li>
+<li>不要用 <code>rollout.features.pluginFullResendWatermark</code> 追命中率；该快速路径对宿主注入形状敏感，当前保持 <code>false</code>。</li>
+</ul>
+</li>
+<li><strong>验证</strong>：同一会话里 <code>cached</code> 与 <code>input</code> 同涨、命中率回升到约 88–100%，且没有新增折叠；若 <code>input</code> 继续涨而 <code>cached</code> 仍恒定，说明又发生了覆盖头部的折叠，先查压缩触发而不是继续加阈值。折叠节省的每轮租金要大于「折叠点之后重新支付 prefix cache」的一次性成本；否则不值得主动折。</li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>上下文治理的核心洞察是「租金视角」：token 不是一次性消耗而是每轮复付。这解释了为什么一个偶尔用的工具插件可能比一段长对话更贵，也解释了为什么摘要必须比被替换内容小（否则下一轮更贵）。</li>
+<li>事务化的压缩（durable 事件做锁与计价）比「截个断」可靠得多——它经得起 resume&#x2F;fork、经得起失败重试、可审计。这是把分布式系统的一致性思路搬进对话历史的范例。</li>
+<li>「宁可超预算也不静默丢内容」（spill 失败保内联、压缩失败保轮次）是值得复用的安全原则：在模型可见性契约面前，预算是软目标，丢内容是硬故障。</li>
+<li>适用边界：阈值默认值（0.8 &#x2F; 0.16 &#x2F; 65536，重试默认 1）来自宿主 <code>compaction-basic</code> 的当前配置 schema；当前 profile 由 <code>billion-context</code> 接管压缩并在全局配置覆盖 <code>nudgeGrowthTokens: 300000</code>，调参前先确认写入者。三条流、两铁律、租金视角跨版本成立；数值与配置写入者随 profile 而变，升级或改配置后要重跑 <code>acp_status</code> &#x2F; <code>acp_cache</code> &#x2F; <code>fast_report</code> 校准。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/12/16/dsh-context-compression/">https://mirror18.github.io/2026/12/16/dsh-context-compression/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B/">
+                                    <span class="chip bg-color">上下文工程</span>
+                                </a>
+                            
+                                <a href="/tags/DSH/">
+                                    <span class="chip bg-color">DSH</span>
+                                </a>
+                            
+                                <a href="/tags/dsh/">
+                                    <span class="chip bg-color">dsh</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%8E%8B%E7%BC%A9/">
+                                    <span class="chip bg-color">压缩</span>
+                                </a>
+                            
+                                <a href="/tags/billion-context/">
+                                    <span class="chip bg-color">billion-context</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BC%93%E5%AD%98%E7%BB%8F%E6%B5%8E%E5%AD%A6/">
+                                    <span class="chip bg-color">缓存经济学</span>
+                                </a>
+                            
+                                <a href="/tags/KV-cache/">
+                                    <span class="chip bg-color">KV cache</span>
+                                </a>
+                            
+                                <a href="/tags/spill/">
+                                    <span class="chip bg-color">spill</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/21/dsh-troubleshooting/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="dsh-故障与决策">
+                        
+                        <span class="card-title">dsh-故障与决策</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-21
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/">
+                        <span class="chip bg-color">故障排查</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8E%92%E9%9A%9C/">
+                        <span class="chip bg-color">排障</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%97%87%E7%8A%B6%E7%B4%A2%E5%BC%95/">
+                        <span class="chip bg-color">症状索引</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%86%B3%E7%AD%96%E6%A0%91/">
+                        <span class="chip bg-color">决策树</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/16/dsh-memory/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="dsh-记忆体系与落位">
+                        
+                        <span class="card-title">dsh-记忆体系与落位</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-16
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%AE%B0%E5%BF%86/">
+                        <span class="chip bg-color">记忆</span>
+                    </a>
+                    
+                    <a href="/tags/Mnemon/">
+                        <span class="chip bg-color">Mnemon</span>
+                    </a>
+                    
+                    <a href="/tags/storageScope/">
+                        <span class="chip bg-color">storageScope</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">
+                        <span class="chip bg-color">生命周期</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E4%BD%9C%E5%8C%BA%E9%9A%94%E7%A6%BB/">
+                        <span class="chip bg-color">工作区隔离</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

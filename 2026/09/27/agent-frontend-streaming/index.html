@@ -1,0 +1,1571 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Agent 前端交互与流式协议, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+Agent 前端不是逐字打印聊天文本，而是一个异步任务控制台：展示目标、进度、证据、工具、审批、失败、取消和最终结果。
+后端应输出稳定的业务事件，前端不直接耦合某个模型供应商的原始 Streaming 事件。
+文本 Delta 只">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Agent 前端交互与流式协议 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-0.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Agent 前端交互与流式协议</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                                <span class="chip bg-color">Agent 工程</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%89%8D%E7%AB%AF%E4%BA%A4%E4%BA%92/">
+                                <span class="chip bg-color">前端交互</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/AI/" class="post-category">
+                                AI
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-27
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.7k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    14 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>Agent 前端不是逐字打印聊天文本，而是一个异步任务控制台：展示目标、进度、证据、工具、审批、失败、取消和最终结果。</li>
+<li>后端应输出稳定的业务事件，前端不直接耦合某个模型供应商的原始 Streaming 事件。</li>
+<li>文本 Delta 只用于即时展示；最终答案、工具结果和任务状态必须以持久化记录及完成事件为准。</li>
+<li>用户必须知道 Agent 正在读取什么、准备执行什么、为什么需要批准，以及取消后还会不会继续运行。</li>
+<li>引用、工具输入、工具结果和模型生成内容都是不同信任等级的数据，渲染和交互不能混为一体。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-页面信息架构"><a href="#1-页面信息架构" class="headerlink" title="1. 页面信息架构"></a>1. 页面信息架构</h3><p>一个可用的 Agent 会话页至少包含：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">会话区
+  ├─ 用户消息
+  ├─ Agent 文本和结构化结果
+  ├─ 来源引用
+  └─ 错误与拒绝说明
+
+任务时间线
+  ├─ 检索开始/完成
+  ├─ 工具请求/执行/结果
+  ├─ 审批请求
+  ├─ 暂停/恢复/取消
+  └─ 最终状态
+
+操作区
+  ├─ 输入、附件和发送
+  ├─ 停止当前生成
+  ├─ 取消任务
+  ├─ 批准/拒绝具体动作
+  └─ 重新运行或从失败处继续<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>聊天内容与任务状态应分开建模。同一会话可以包含多个 Task，同一 Task 可以有多次 Run。</p>
+<h3 id="2-前端状态模型"><a href="#2-前端状态模型" class="headerlink" title="2. 前端状态模型"></a>2. 前端状态模型</h3><figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">type</span> <span class="token class-name">TaskStatus</span> <span class="token operator">=</span>
+  <span class="token operator">|</span> <span class="token string">'CREATED'</span>
+  <span class="token operator">|</span> <span class="token string">'RUNNING'</span>
+  <span class="token operator">|</span> <span class="token string">'WAITING_FOR_USER'</span>
+  <span class="token operator">|</span> <span class="token string">'WAITING_FOR_APPROVAL'</span>
+  <span class="token operator">|</span> <span class="token string">'WAITING_FOR_DEPENDENCY'</span>
+  <span class="token operator">|</span> <span class="token string">'COMPLETED'</span>
+  <span class="token operator">|</span> <span class="token string">'FAILED'</span>
+  <span class="token operator">|</span> <span class="token string">'CANCELLED'</span>
+  <span class="token operator">|</span> <span class="token string">'EXPIRED'</span>
+
+<span class="token keyword">interface</span> <span class="token class-name">AgentTaskView</span> <span class="token punctuation">&#123;</span>
+  taskId<span class="token operator">:</span> <span class="token builtin">string</span>
+  runId<span class="token operator">:</span> <span class="token builtin">string</span>
+  status<span class="token operator">:</span> TaskStatus
+  lastSequence<span class="token operator">:</span> <span class="token builtin">number</span>
+  pendingEvents<span class="token operator">:</span> Record<span class="token operator">&lt;</span><span class="token builtin">number</span><span class="token punctuation">,</span> AgentEvent<span class="token operator">></span>
+  hasSequenceGap<span class="token operator">:</span> <span class="token builtin">boolean</span>
+  messages<span class="token operator">:</span> MessageView<span class="token punctuation">[</span><span class="token punctuation">]</span>
+  timeline<span class="token operator">:</span> TimelineEvent<span class="token punctuation">[</span><span class="token punctuation">]</span>
+  pendingApproval<span class="token operator">?</span><span class="token operator">:</span> ApprovalView
+  finalResult<span class="token operator">?</span><span class="token operator">:</span> AgentResultView
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>前端 Store 以服务端 Task Snapshot 为权威，流事件只是增量更新。重连后先取 Snapshot，再从 <code>lastSequence</code> 继续消费事件。</p>
+<h3 id="3-应用事件协议"><a href="#3-应用事件协议" class="headerlink" title="3. 应用事件协议"></a>3. 应用事件协议</h3><p>推荐事件：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">事件</th>
+<th align="left">用途</th>
+<th align="center">是否持久化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>run.started</code></td>
+<td align="left">一次运行开始</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>message.delta</code></td>
+<td align="left">增量文本</td>
+<td align="center">可合并保存</td>
+</tr>
+<tr>
+<td align="left"><code>message.completed</code></td>
+<td align="left">最终消息</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>retrieval.started/completed</code></td>
+<td align="left">检索进度和结果摘要</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>tool.requested</code></td>
+<td align="left">模型请求工具</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>tool.started/completed/failed</code></td>
+<td align="left">工具实际执行状态</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>approval.required/resolved</code></td>
+<td align="left">审批进入或结束</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>run.paused/resumed</code></td>
+<td align="left">Runtime 暂停或恢复</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>run.completed/failed/cancelled</code></td>
+<td align="left">运行终态</td>
+<td align="center">是</td>
+</tr>
+<tr>
+<td align="left"><code>usage.updated</code></td>
+<td align="left">Token、时间、预算</td>
+<td align="center">视产品需要</td>
+</tr>
+</tbody></table></div>
+<p>统一 Envelope：</p>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"eventId"</span><span class="token operator">:</span> <span class="token string">"evt-000018"</span><span class="token punctuation">,</span>
+  <span class="token property">"conversationId"</span><span class="token operator">:</span> <span class="token string">"conv-1"</span><span class="token punctuation">,</span>
+  <span class="token property">"taskId"</span><span class="token operator">:</span> <span class="token string">"task-18"</span><span class="token punctuation">,</span>
+  <span class="token property">"runId"</span><span class="token operator">:</span> <span class="token string">"run-2"</span><span class="token punctuation">,</span>
+  <span class="token property">"sequence"</span><span class="token operator">:</span> <span class="token number">18</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"tool.completed"</span><span class="token punctuation">,</span>
+  <span class="token property">"occurredAt"</span><span class="token operator">:</span> <span class="token string">"2026-09-27T14:00:00+08:00"</span><span class="token punctuation">,</span>
+  <span class="token property">"payloadVersion"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+  <span class="token property">"payload"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+    <span class="token property">"toolCallId"</span><span class="token operator">:</span> <span class="token string">"call-7"</span><span class="token punctuation">,</span>
+    <span class="token property">"toolName"</span><span class="token operator">:</span> <span class="token string">"get_task_status"</span><span class="token punctuation">,</span>
+    <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"SUCCESS"</span><span class="token punctuation">,</span>
+    <span class="token property">"summary"</span><span class="token operator">:</span> <span class="token string">"已读取任务 92 最近一次执行状态"</span>
+  <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>不要让前端根据文本内容猜测“是不是正在调用工具”。</p>
+<h3 id="4-SSE、WebSocket-和轮询"><a href="#4-SSE、WebSocket-和轮询" class="headerlink" title="4. SSE、WebSocket 和轮询"></a>4. SSE、WebSocket 和轮询</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">方式</th>
+<th align="left">适用</th>
+<th align="left">特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">SSE</td>
+<td align="left">服务端持续向页面推送文本和事件</td>
+<td align="left">简单、HTTP 友好、单向</td>
+</tr>
+<tr>
+<td align="left">WebSocket</td>
+<td align="left">双向高频、实时语音或复杂协同</td>
+<td align="left">连接和重连治理更复杂</td>
+</tr>
+<tr>
+<td align="left">短轮询</td>
+<td align="left">简单后台任务、兼容性兜底</td>
+<td align="left">延迟和请求开销较高</td>
+</tr>
+</tbody></table></div>
+<p>普通文本 Agent 可以从 SSE 开始；用户输入、取消和审批仍通过普通 HTTP 命令。需要持续双向音频或低延迟协同时再使用 WebSocket。</p>
+<p>OpenAI 的 Streaming 文档以 SSE 返回模型增量事件，但业务系统应将供应商事件转换为自己的应用事件。[^openai-stream]</p>
+<h3 id="5-断线重连与事件去重"><a href="#5-断线重连与事件去重" class="headerlink" title="5. 断线重连与事件去重"></a>5. 断线重连与事件去重</h3><p>流程：</p>
+<ol>
+<li>浏览器保存每个 Run 的 <code>lastSequence</code>；</li>
+<li>连接断开后指数退避重连；</li>
+<li>重新认证，不把旧 Token 放入 URL；</li>
+<li>请求服务端 Snapshot；</li>
+<li>从 <code>lastSequence + 1</code> 补事件；</li>
+<li>用 <code>eventId</code> 去重；</li>
+<li>若事件保留期已过，直接用 Snapshot 重建页面。</li>
+</ol>
+<p>客户端刷新不能导致任务重复提交。创建任务使用幂等键，连接事件流和创建任务是两个接口。</p>
+<h3 id="6-取消、停止和暂停"><a href="#6-取消、停止和暂停" class="headerlink" title="6. 取消、停止和暂停"></a>6. 取消、停止和暂停</h3><p>用户界面要区分：</p>
+<ul>
+<li><strong>停止生成</strong>：中止当前模型流，但已完成的只读工具结果可保留；</li>
+<li><strong>取消任务</strong>：任务进入 <code>CANCELLED</code>，不再开始新步骤；</li>
+<li><strong>拒绝审批</strong>：只拒绝指定动作，Runtime 可以结束或选择安全路径；</li>
+<li><strong>暂停</strong>：保留 Checkpoint，等待用户稍后恢复。</li>
+</ul>
+<p>取消存在竞态：请求发出时某个工具可能已经完成。页面要展示“取消已受理”和最终状态，不能立即假装一切都停止。</p>
+<h3 id="7-工具进度展示"><a href="#7-工具进度展示" class="headerlink" title="7. 工具进度展示"></a>7. 工具进度展示</h3><p>默认展示适合用户理解的摘要：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">正在读取任务 92 的状态
+已读取最近一次调度结果
+正在检查数据源字段<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>可展开详情显示：工具名、开始时间、耗时、脱敏参数、结果摘要和证据 ID。不要展示内部 Chain of Thought、凭据、完整日志或敏感工具响应。</p>
+<h3 id="8-引用体验"><a href="#8-引用体验" class="headerlink" title="8. 引用体验"></a>8. 引用体验</h3><p>每个引用包含：</p>
+<ul>
+<li>标题；</li>
+<li>来源类型；</li>
+<li>文档版本或数据时间；</li>
+<li>定位信息；</li>
+<li>片段预览；</li>
+<li>当前用户可访问的查看链接。</li>
+</ul>
+<p>点击引用时再次执行权限校验。引用被撤权或删除后，页面显示“来源当前不可访问”，不能依赖历史 URL 绕过权限。</p>
+<p>回答中的事实可以与引用建立映射：</p>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"claimId"</span><span class="token operator">:</span> <span class="token string">"claim-2"</span><span class="token punctuation">,</span>
+  <span class="token property">"text"</span><span class="token operator">:</span> <span class="token string">"当前水位为 1050"</span><span class="token punctuation">,</span>
+  <span class="token property">"evidenceIds"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"tool-result-18"</span><span class="token punctuation">]</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="9-审批-UI"><a href="#9-审批-UI" class="headerlink" title="9. 审批 UI"></a>9. 审批 UI</h3><p>审批卡必须展示：</p>
+<ul>
+<li>具体动作和目标对象；</li>
+<li>精确参数或差异；</li>
+<li>为什么需要；</li>
+<li>风险等级和可能影响；</li>
+<li>前置检查结果；</li>
+<li>回滚或补偿方式；</li>
+<li>申请人、过期时间；</li>
+<li>批准和拒绝按钮。</li>
+</ul>
+<p>审批不能只显示“Agent 想执行一个操作，是否允许”。批准后若参数改变，必须生成新审批。</p>
+<h3 id="10-错误和恢复体验"><a href="#10-错误和恢复体验" class="headerlink" title="10. 错误和恢复体验"></a>10. 错误和恢复体验</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">错误</th>
+<th align="left">用户展示</th>
+<th align="left">可用操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">模型暂时不可用</td>
+<td align="left">服务暂时不可用，当前任务未完成</td>
+<td align="left">重试、稍后继续</td>
+</tr>
+<tr>
+<td align="left">无权限</td>
+<td align="left">当前账号不能访问所需资源</td>
+<td align="left">返回、申请权限</td>
+</tr>
+<tr>
+<td align="left">缺少信息</td>
+<td align="left">列出需要用户补充的字段</td>
+<td align="left">补充后继续</td>
+</tr>
+<tr>
+<td align="left">工具失败</td>
+<td align="left">哪个业务检查失败及影响</td>
+<td align="left">重试安全步骤、人工处理</td>
+</tr>
+<tr>
+<td align="left">预算耗尽</td>
+<td align="left">已达到本次任务限制</td>
+<td align="left">查看已有结果、人工继续</td>
+</tr>
+<tr>
+<td align="left">高风险拒绝</td>
+<td align="left">操作未执行及原因</td>
+<td align="left">修改方案或结束</td>
+</tr>
+</tbody></table></div>
+<p>错误页保留 <code>traceId</code>，但不展示堆栈和内部地址。</p>
+<h3 id="11-安全渲染"><a href="#11-安全渲染" class="headerlink" title="11. 安全渲染"></a>11. 安全渲染</h3><ul>
+<li>模型 Markdown 必须使用安全白名单渲染；</li>
+<li>禁止执行模型生成的 HTML、脚本和事件属性；</li>
+<li>外部链接标识来源，必要时跳转确认；</li>
+<li>代码块只复制，不自动执行；</li>
+<li>文件下载通过受控后端并校验权限；</li>
+<li>工具结果和文档片段同样视为不可信内容；</li>
+<li>不把访问 Token、完整 Prompt 或隐藏系统指令放入 DOM。</li>
+</ul>
+<h3 id="12-可访问性和用户控制"><a href="#12-可访问性和用户控制" class="headerlink" title="12. 可访问性和用户控制"></a>12. 可访问性和用户控制</h3><ul>
+<li>Streaming 更新使用节制的 <code>aria-live</code>，避免逐 Token 朗读；</li>
+<li>焦点不因新消息强制跳动；</li>
+<li>键盘可完成发送、停止、展开证据和审批；</li>
+<li>状态不只依赖颜色；</li>
+<li>长任务显示持续时间和可取消入口；</li>
+<li>用户可以复制最终答案和来源，而不是复制混杂的调试事件。</li>
+</ul>
+<h3 id="13-前端测试"><a href="#13-前端测试" class="headerlink" title="13. 前端测试"></a>13. 前端测试</h3><ul>
+<li><input disabled="" type="checkbox"> 事件乱序和重复不会破坏状态</li>
+<li><input disabled="" type="checkbox"> 断线重连后不重复文本或工具卡</li>
+<li><input disabled="" type="checkbox"> 刷新页面后从 Snapshot 恢复</li>
+<li><input disabled="" type="checkbox"> Delta 未完成时不显示为最终答案</li>
+<li><input disabled="" type="checkbox"> 取消竞态最终与服务端状态一致</li>
+<li><input disabled="" type="checkbox"> 审批参数变化后旧按钮失效</li>
+<li><input disabled="" type="checkbox"> 无权限引用不能打开</li>
+<li><input disabled="" type="checkbox"> 恶意 Markdown&#x2F;HTML 不执行</li>
+<li><input disabled="" type="checkbox"> 工具失败、模型失败和业务拒绝展示不同</li>
+<li><input disabled="" type="checkbox"> 键盘和屏幕阅读器可完成关键操作</li>
+</ul>
+<h3 id="14-后端-SSE-实现骨架"><a href="#14-后端-SSE-实现骨架" class="headerlink" title="14. 后端 SSE 实现骨架"></a>14. 后端 SSE 实现骨架</h3><p>下面代码用于说明事件边界，具体持久层与 Reactor 类型按项目调整：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token annotation punctuation">@GetMapping</span><span class="token punctuation">(</span>
+    value <span class="token operator">=</span> <span class="token string">"/api/agent/tasks/&#123;taskId&#125;/events"</span><span class="token punctuation">,</span>
+    produces <span class="token operator">=</span> <span class="token class-name">MediaType</span><span class="token punctuation">.</span><span class="token constant">TEXT_EVENT_STREAM_VALUE</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token class-name">Flux</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">ServerSentEvent</span><span class="token punctuation">&lt;</span><span class="token class-name">AgentEventDto</span><span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">events</span><span class="token punctuation">(</span>
+        <span class="token annotation punctuation">@PathVariable</span> <span class="token class-name">String</span> taskId<span class="token punctuation">,</span>
+        <span class="token annotation punctuation">@RequestParam</span><span class="token punctuation">(</span>defaultValue <span class="token operator">=</span> <span class="token string">"0"</span><span class="token punctuation">)</span> <span class="token keyword">long</span> afterSequence<span class="token punctuation">,</span>
+        <span class="token class-name">Authentication</span> authentication<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+
+    policyService<span class="token punctuation">.</span><span class="token function">requireTaskRead</span><span class="token punctuation">(</span>authentication<span class="token punctuation">,</span> taskId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token class-name">Flux</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">AgentEventDto</span><span class="token punctuation">></span></span> history <span class="token operator">=</span> eventStore
+            <span class="token punctuation">.</span><span class="token function">findAfter</span><span class="token punctuation">(</span>taskId<span class="token punctuation">,</span> afterSequence<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token class-name">Flux</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">AgentEventDto</span><span class="token punctuation">></span></span> live <span class="token operator">=</span> eventBus
+            <span class="token punctuation">.</span><span class="token function">subscribe</span><span class="token punctuation">(</span>taskId<span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">filter</span><span class="token punctuation">(</span>event <span class="token operator">-></span> event<span class="token punctuation">.</span><span class="token function">sequence</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">></span> afterSequence<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token class-name">Flux</span><span class="token punctuation">.</span><span class="token function">concat</span><span class="token punctuation">(</span>history<span class="token punctuation">,</span> live<span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">distinct</span><span class="token punctuation">(</span><span class="token class-name">AgentEventDto</span><span class="token operator">::</span><span class="token function">eventId</span><span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span>event <span class="token operator">-></span> <span class="token class-name">ServerSentEvent</span><span class="token punctuation">.</span><span class="token function">builder</span><span class="token punctuation">(</span>event<span class="token punctuation">)</span>
+                    <span class="token punctuation">.</span><span class="token function">id</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token function">eventId</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                    <span class="token punctuation">.</span><span class="token function">event</span><span class="token punctuation">(</span>event<span class="token punctuation">.</span><span class="token function">type</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                    <span class="token punctuation">.</span><span class="token function">build</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>关键点：</p>
+<ul>
+<li>建立连接前重新鉴权；</li>
+<li>历史事件和实时事件之间要处理竞态，生产实现可用数据库游标或统一事件日志；</li>
+<li>Event ID 和 Sequence 都来自服务端；</li>
+<li>发送心跳维持中间网络设备连接，但心跳不改变业务状态；</li>
+<li>慢客户端需要缓冲上限，不能无限占用内存；</li>
+<li>SSE 失败不应反向改变 Task 状态。</li>
+</ul>
+<p>原生浏览器 <code>EventSource</code> 不支持任意自定义请求头。使用 Cookie 会话时可直接建立同源连接；使用 Bearer Token 时，应评估基于 <code>fetch</code> 的流读取、支持 Header 的客户端库或短期一次性连接凭据。不要把长期访问 Token 直接放到 URL 查询参数。</p>
+<h3 id="15-Vue-状态归并示例"><a href="#15-Vue-状态归并示例" class="headerlink" title="15. Vue 状态归并示例"></a>15. Vue 状态归并示例</h3><p>前端不要让每个组件各自处理事件。使用一个纯 Reducer 把 Snapshot 和 Event 归并为状态：</p>
+<figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">function</span> <span class="token function">reduceAgentEvent</span><span class="token punctuation">(</span>
+  state<span class="token operator">:</span> AgentTaskView<span class="token punctuation">,</span>
+  event<span class="token operator">:</span> AgentEvent
+<span class="token punctuation">)</span><span class="token operator">:</span> AgentTaskView <span class="token punctuation">&#123;</span>
+  <span class="token comment">// 只有已经连续应用过的事件才算重复事件。</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>event<span class="token punctuation">.</span>sequence <span class="token operator">&lt;=</span> state<span class="token punctuation">.</span>lastSequence<span class="token punctuation">)</span> <span class="token keyword">return</span> state
+
+  <span class="token keyword">const</span> next <span class="token operator">=</span> <span class="token function">structuredClone</span><span class="token punctuation">(</span>state<span class="token punctuation">)</span>
+  next<span class="token punctuation">.</span>pendingEvents<span class="token punctuation">[</span>event<span class="token punctuation">.</span>sequence<span class="token punctuation">]</span> <span class="token operator">=</span> event
+
+  <span class="token comment">// 乱序事件先缓冲；只有 lastSequence + 1 才能推进权威状态。</span>
+  <span class="token keyword">let</span> candidate <span class="token operator">=</span> next<span class="token punctuation">.</span>pendingEvents<span class="token punctuation">[</span>next<span class="token punctuation">.</span>lastSequence <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span>
+  <span class="token keyword">while</span> <span class="token punctuation">(</span>candidate<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token function">applyContiguousEvent</span><span class="token punctuation">(</span>next<span class="token punctuation">,</span> candidate<span class="token punctuation">)</span>
+    <span class="token keyword">delete</span> next<span class="token punctuation">.</span>pendingEvents<span class="token punctuation">[</span>candidate<span class="token punctuation">.</span>sequence<span class="token punctuation">]</span>
+    next<span class="token punctuation">.</span>lastSequence <span class="token operator">=</span> candidate<span class="token punctuation">.</span>sequence
+    candidate <span class="token operator">=</span> next<span class="token punctuation">.</span>pendingEvents<span class="token punctuation">[</span>next<span class="token punctuation">.</span>lastSequence <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span>
+  <span class="token punctuation">&#125;</span>
+
+  next<span class="token punctuation">.</span>hasSequenceGap <span class="token operator">=</span> Object<span class="token punctuation">.</span><span class="token function">keys</span><span class="token punctuation">(</span>next<span class="token punctuation">.</span>pendingEvents<span class="token punctuation">)</span><span class="token punctuation">.</span>length <span class="token operator">></span> <span class="token number">0</span>
+  <span class="token keyword">return</span> next
+<span class="token punctuation">&#125;</span>
+
+<span class="token keyword">function</span> <span class="token function">applyContiguousEvent</span><span class="token punctuation">(</span>
+  next<span class="token operator">:</span> AgentTaskView<span class="token punctuation">,</span>
+  event<span class="token operator">:</span> AgentEvent
+<span class="token punctuation">)</span><span class="token operator">:</span> <span class="token keyword">void</span> <span class="token punctuation">&#123;</span>
+  <span class="token keyword">switch</span> <span class="token punctuation">(</span>event<span class="token punctuation">.</span>type<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token keyword">case</span> <span class="token string">'message.delta'</span><span class="token operator">:</span>
+      <span class="token function">appendDelta</span><span class="token punctuation">(</span>next<span class="token punctuation">,</span> event<span class="token punctuation">.</span>payload<span class="token punctuation">.</span>messageId<span class="token punctuation">,</span> event<span class="token punctuation">.</span>payload<span class="token punctuation">.</span>delta<span class="token punctuation">)</span>
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'message.completed'</span><span class="token operator">:</span>
+      <span class="token function">replaceWithFinalMessage</span><span class="token punctuation">(</span>next<span class="token punctuation">,</span> event<span class="token punctuation">.</span>payload<span class="token punctuation">.</span>message<span class="token punctuation">)</span>
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'tool.started'</span><span class="token operator">:</span>
+    <span class="token keyword">case</span> <span class="token string">'tool.completed'</span><span class="token operator">:</span>
+    <span class="token keyword">case</span> <span class="token string">'tool.failed'</span><span class="token operator">:</span>
+      <span class="token function">upsertToolTimeline</span><span class="token punctuation">(</span>next<span class="token punctuation">,</span> event<span class="token punctuation">)</span>
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'approval.required'</span><span class="token operator">:</span>
+      next<span class="token punctuation">.</span>status <span class="token operator">=</span> <span class="token string">'WAITING_FOR_APPROVAL'</span>
+      next<span class="token punctuation">.</span>pendingApproval <span class="token operator">=</span> event<span class="token punctuation">.</span>payload<span class="token punctuation">.</span>approval
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'run.completed'</span><span class="token operator">:</span>
+      next<span class="token punctuation">.</span>status <span class="token operator">=</span> <span class="token string">'COMPLETED'</span>
+      next<span class="token punctuation">.</span>finalResult <span class="token operator">=</span> event<span class="token punctuation">.</span>payload<span class="token punctuation">.</span>result
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'run.failed'</span><span class="token operator">:</span>
+      next<span class="token punctuation">.</span>status <span class="token operator">=</span> <span class="token string">'FAILED'</span>
+      <span class="token keyword">break</span>
+    <span class="token keyword">case</span> <span class="token string">'run.cancelled'</span><span class="token operator">:</span>
+      next<span class="token punctuation">.</span>status <span class="token operator">=</span> <span class="token string">'CANCELLED'</span>
+      <span class="token keyword">break</span>
+  <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>Reducer 应通过纯数据测试验证事件重复、乱序、缺失和终态。组件只读取派生状态，例如 <code>visibleMessages</code>、<code>pendingApproval</code> 和 <code>canCancel</code>。</p>
+<p>缓冲不能无限增长。如果序号缺口超过短时间或缓冲上限，客户端停止直接推进状态，重新请求 Snapshot 和 <code>lastSequence</code> 之后的历史事件，再按顺序重放。Snapshot 返回后，应清除小于等于其 <code>lastSequence</code> 的缓冲事件，再尝试连续应用剩余事件。不能把“比当前序号小”同时当作重复与乱序的唯一判断。</p>
+<h3 id="16-重连算法的完整顺序"><a href="#16-重连算法的完整顺序" class="headerlink" title="16. 重连算法的完整顺序"></a>16. 重连算法的完整顺序</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">连接断开
+→ 标记“正在重新连接”，不把 Task 标记失败
+→ 指数退避并加入随机抖动
+→ 重新获取认证状态
+→ GET Task Snapshot
+→ 用 Snapshot 覆盖本地权威字段
+→ 从 snapshot.lastSequence 建立新事件流
+→ eventId/sequence 去重
+→ 若 Task 已终态，不再建立流<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>为什么先取 Snapshot：事件可能已过保留期，也可能在断线期间发生大量变化。Snapshot 负责恢复“现在是什么”，事件负责解释“接下来发生什么”。</p>
+<p>页面刷新测试至少覆盖：</p>
+<ol>
+<li>正在生成文本；</li>
+<li>工具执行中；</li>
+<li>等待审批；</li>
+<li>已完成；</li>
+<li>已取消；</li>
+<li>本地保存的 Sequence 高于服务器可用事件范围。</li>
+</ol>
+<h3 id="17-动手实验：任务时间线页面"><a href="#17-动手实验：任务时间线页面" class="headerlink" title="17. 动手实验：任务时间线页面"></a>17. 动手实验：任务时间线页面</h3><h4 id="17-1-组件划分"><a href="#17-1-组件划分" class="headerlink" title="17.1 组件划分"></a>17.1 组件划分</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">AgentTaskPage
+  ├─ ConversationPanel
+  │   ├─ UserMessage
+  │   ├─ AssistantMessage
+  │   └─ CitationList
+  ├─ TaskTimeline
+  │   ├─ RetrievalStep
+  │   ├─ ToolStep
+  │   └─ ErrorStep
+  ├─ ApprovalCard
+  └─ TaskControls<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="17-2-使用假事件先开发"><a href="#17-2-使用假事件先开发" class="headerlink" title="17.2 使用假事件先开发"></a>17.2 使用假事件先开发</h4><p>先不要连接真实模型。准备 JSONL 事件 Fixture：</p>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"run.started"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"message.delta"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"messageId"</span><span class="token operator">:</span><span class="token string">"m1"</span><span class="token punctuation">,</span><span class="token property">"delta"</span><span class="token operator">:</span><span class="token string">"正在检查"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"tool.started"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"toolCallId"</span><span class="token operator">:</span><span class="token string">"c1"</span><span class="token punctuation">,</span><span class="token property">"summary"</span><span class="token operator">:</span><span class="token string">"读取任务状态"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"tool.completed"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"toolCallId"</span><span class="token operator">:</span><span class="token string">"c1"</span><span class="token punctuation">,</span><span class="token property">"evidenceId"</span><span class="token operator">:</span><span class="token string">"ev1"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"message.completed"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"message"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"id"</span><span class="token operator">:</span><span class="token string">"m1"</span><span class="token punctuation">,</span><span class="token property">"text"</span><span class="token operator">:</span><span class="token string">"任务最近运行成功"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#123;</span><span class="token property">"sequence"</span><span class="token operator">:</span><span class="token number">6</span><span class="token punctuation">,</span><span class="token property">"type"</span><span class="token operator">:</span><span class="token string">"run.completed"</span><span class="token punctuation">,</span><span class="token property">"payload"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"result"</span><span class="token operator">:</span><span class="token punctuation">&#123;</span><span class="token property">"status"</span><span class="token operator">:</span><span class="token string">"SUCCESS"</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>用 Fixture 验证 UI 后，再连接后端 SSE。这样能够区分前端状态 Bug 与模型&#x2F;Runtime Bug。</p>
+<h4 id="17-3-必测场景"><a href="#17-3-必测场景" class="headerlink" title="17.3 必测场景"></a>17.3 必测场景</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">场景</th>
+<th align="left">页面行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Delta 重复</td>
+<td align="left">文本不重复</td>
+</tr>
+<tr>
+<td align="left">Sequence 4 先于 Sequence 3 到达</td>
+<td align="left">先缓冲 4；收到 3 后按 3、4 顺序应用</td>
+</tr>
+<tr>
+<td align="left">序号缺口持续存在</td>
+<td align="left">重新获取 Snapshot&#x2F;历史事件，不无限缓冲</td>
+</tr>
+<tr>
+<td align="left">Tool completed 先于 started 到达</td>
+<td align="left">通过序号缓冲、历史补齐或 Snapshot 恢复，不伪造中间状态</td>
+</tr>
+<tr>
+<td align="left">页面断线</td>
+<td align="left">显示重连，不伪造失败</td>
+</tr>
+<tr>
+<td align="left">用户取消</td>
+<td align="left">显示“取消请求已受理”，等待服务端终态</td>
+</tr>
+<tr>
+<td align="left">审批过期</td>
+<td align="left">按钮禁用并刷新状态</td>
+</tr>
+<tr>
+<td align="left">引用撤权</td>
+<td align="left">打开时返回无权限，不展示缓存正文</td>
+</tr>
+<tr>
+<td align="left">恶意 Markdown</td>
+<td align="left">HTML&#x2F;脚本不执行</td>
+</tr>
+<tr>
+<td align="left">工具结果很大</td>
+<td align="left">只显示摘要，详情分页加载</td>
+</tr>
+</tbody></table></div>
+<h4 id="17-4-学会的证据"><a href="#17-4-学会的证据" class="headerlink" title="17.4 学会的证据"></a>17.4 学会的证据</h4><ul>
+<li>Reducer 单元测试；</li>
+<li>事件 Fixture；</li>
+<li>断线重连录屏或自动化测试；</li>
+<li>恶意 Markdown 测试；</li>
+<li>键盘完成取消和审批的测试；</li>
+<li>前后端事件 Schema 版本说明。</li>
+</ul>
+<h3 id="18-自测题"><a href="#18-自测题" class="headerlink" title="18. 自测题"></a>18. 自测题</h3><ol>
+<li>为什么 <code>message.delta</code> 不能直接成为数据库中的最终答案？</li>
+<li>SSE 断开是否意味着任务失败？</li>
+<li>Snapshot 与 Event Log 分别解决什么问题？</li>
+<li>原生 EventSource 使用 Bearer Token 时有什么限制？</li>
+<li>为什么审批卡必须展示精确参数？</li>
+<li>工具时间线可以展示什么，不能展示什么？</li>
+<li>用户取消后页面为什么不能立即显示所有后台工作已停止？</li>
+<li>如何测试页面在事件重复和乱序时仍然正确？</li>
+</ol>
+<h3 id="19-外部资料"><a href="#19-外部资料" class="headerlink" title="19. 外部资料"></a>19. 外部资料</h3><p>[^openai-stream]: OpenAI Docs, <a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/guides/streaming-responses">Streaming API responses</a>，访问日期：2026-09-27。用于核对模型响应可通过 SSE 增量传输。本文定义的是应用业务事件层，不复制供应商原始事件结构。</p>
+<ul>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/json">JSON Event Stream</a>，访问日期：2026-09-27。用于参考 Agent Runtime 将消息、工具和生命周期以结构化事件暴露给外部调用方的方式。具体事件名以 Pi 当前版本为准。</li>
+<li>Spring, <a target="_blank" rel="noopener" href="https://docs.spring.io/spring-ai/reference/api/chatclient.html">Chat Client API</a>，访问日期：2026-09-27。用于核对 Spring AI Streaming 与 Reactive 实现边界；前端协议仍由应用自行定义。</li>
+<li>MDN Web Docs, <a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/API/EventSource/EventSource">EventSource constructor</a>，访问日期：2026-09-27。用于核对浏览器原生 EventSource 的构造参数仅提供 URL 与凭据模式，不提供任意 Header 配置；具体认证方案仍由应用设计。</li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>Agent 前端的价值是把不确定执行变得可理解和可控制。只显示一个不断增长的文本框，会隐藏检索、工具、审批和失败，使用户无法判断系统到底做了什么。</p>
+<p>对于数据平台诊断助手，任务时间线和证据比拟人化头像更重要。用户需要知道查询了哪个任务、哪个日志、得出了什么事实，以及任何建议是否真的执行。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/27/agent-frontend-streaming/">https://mirror18.github.io/2026/09/27/agent-frontend-streaming/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                                    <span class="chip bg-color">Agent 工程</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%89%8D%E7%AB%AF%E4%BA%A4%E4%BA%92/">
+                                    <span class="chip bg-color">前端交互</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/27/agent-eval/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-7.svg" class="responsive-img" alt="Agent 评测、可观测性与成本治理">
+                        
+                        <span class="card-title">Agent 评测、可观测性与成本治理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">Agent 工程</span>
+                    </a>
+                    
+                    <a href="/tags/AI-%E8%AF%84%E6%B5%8B/">
+                        <span class="chip bg-color">AI 评测</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/27/agent-learning-map/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-3.svg" class="responsive-img" alt="Agent 应用全栈工程学习地图">
+                        
+                        <span class="card-title">Agent 应用全栈工程学习地图</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">Agent 工程</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/">
+                        <span class="chip bg-color">学习路线</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

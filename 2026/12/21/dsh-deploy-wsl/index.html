@@ -1,0 +1,1386 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="dsh-部署与WSL常驻, Mirror&#39;s blog">
+    <meta name="description" content="
+适用：在 Linux &amp;#x2F; WSL2 新机器上从零装出这套 dsh 并随登录常驻。当前基线：dsh 0.2.2-rc.5、Node v24.22.2、pnpm 12.15.0；profile 32 依赖 &amp;#x2F; 41 bun">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>dsh-部署与WSL常驻 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-5.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">dsh-部署与WSL常驻</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/WSL2/">
+                                <span class="chip bg-color">WSL2</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%83%A8%E7%BD%B2/">
+                                <span class="chip bg-color">部署</span>
+                            </a>
+                        
+                            <a href="/tags/DSH/">
+                                <span class="chip bg-color">DSH</span>
+                            </a>
+                        
+                            <a href="/tags/dsh/">
+                                <span class="chip bg-color">dsh</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%AE%89%E8%A3%85%E5%BD%A2%E6%80%81/">
+                                <span class="chip bg-color">安装形态</span>
+                            </a>
+                        
+                            <a href="/tags/profile/">
+                                <span class="chip bg-color">profile</span>
+                            </a>
+                        
+                            <a href="/tags/systemd/">
+                                <span class="chip bg-color">systemd</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                运维
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-21
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.2k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    19 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>适用：在 Linux &#x2F; WSL2 新机器上从零装出这套 dsh 并随登录常驻。当前基线：dsh <strong>0.2.2-rc.5</strong>、Node <strong>v24.22.2</strong>、pnpm <strong>12.15.0</strong>；profile <strong>32 依赖 &#x2F; 41 bundle</strong>（14 核心 + 27 插件，含 3 条 link：<code>dsh-bws@0.4.3</code>、<code>dsh-governance@0.13.0</code>、<code>dsh-preset-longctx@0.1.0</code>）；数字随插件清单变，以当前环境 <code>package.json</code> 与 <code>dsh --version</code> 实测为准。</p>
+</blockquote>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>两种运行形态，先选再装：<strong>A npm 全局 + <code>~/.dsh</code>（推荐）</strong>决定版本；<strong>B 源码 checkout 当数据目录</strong>只在读源码&#x2F;改本体时用。换 <code>$DSH_HOME</code> 不换版本；部署、WSL、兼容复核全按 A 写。</li>
+<li>当前基线：<strong>32 依赖 &#x2F; 41 bundle</strong>（14 核心 + 27 插件），含 3 条 <code>link:</code> 本地源码插件 <code>dsh-bws@0.4.3</code>、<code>dsh-governance@0.13.0</code>、<code>dsh-preset-longctx@0.1.0</code>；移除 3 条 link 后是 <strong>29 依赖 &#x2F; 38 bundle</strong>（新机默认装法）。3 个 LSP 包经 <code>insert</code> 直挂不产生 bundle；已装未启用只有 2 个官方子代理包（<code>@deepseek-ai/dsh-subagent-codex</code>、<code>@deepseek-ai/dsh-subagent-claude-code</code>）；站点补丁 3 条；<code>compatibility.json</code> 为 <code>&#123;&#125;</code>。</li>
+<li>装配输入不是 profile 导出：<code>cordis.patch.yml</code>（行为配置）、<code>pnpm-workspace.yaml</code> + <code>compatibility.json</code>、<code>patches/</code>（三条站点补丁）。补丁文件必须在安装前就位且版本号匹配，否则补丁失配。</li>
+<li>profile 不要手写：<code>dsh web --no-open --port 3080</code> 首次启动自建 <code>~/.dsh/profiles/web</code>；插件用 <code>dsh plugin --profile web add &lt;包@写死版本&gt;</code> 装，它会同步维护 <code>dependencies</code> 与 <code>dsh.profile.bundles</code>。</li>
+<li>常驻链路 &#x3D; Windows 登录自启 vbs（<code>wsl.exe -d Ubuntu --exec sleep infinity</code>）→ WSL 内核（<code>systemd=true</code> + 两层空闲超时 <code>-1</code>）→ systemd user unit <code>dsh-web.service</code> → <code>127.0.0.1:3080</code>；Windows 浏览器直开，<code>mirrored</code> 模式无需端口转发。</li>
+<li>两个反直觉点：token 每次重启都换、只在 unit 日志里；dsh 会话跑在 <code>bwrap --unshare-pid</code> 里，<code>systemctl --user</code> &#x2F; <code>ps</code> 看不到宿主是沙箱，不是服务挂了。</li>
+<li>验收看三件事：除已核实的基线差异（doctor 的 bili 端口检查预期 18787、实际监听 18788）外<strong>没有 <code>✗</code></strong>；依赖&#x2F;bundle 数与基线一致；<code>compat-audit</code> 全绿。最后用带 token 的 URL 打开界面，选工作区发一句话确认「模型 + 工具」链路通。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-两种运行形态（先选）"><a href="#1-两种运行形态（先选）" class="headerlink" title="1. 两种运行形态（先选）"></a>1. 两种运行形态（先选）</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>A. npm 全局 + <code>~/.dsh</code>（推荐）</th>
+<th>B. 源码 checkout 当数据目录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>版本来源</td>
+<td><code>npm i -g @deepseek-ai/dsh@&lt;版本&gt;</code>，CLI 自带运行时</td>
+<td>仓库 <code>pnpm install</code>，<code>$DSH_HOME</code> 指到 checkout</td>
+</tr>
+<tr>
+<td><code>$DSH_HOME</code></td>
+<td><code>~/.dsh</code>（纯数据：<code>profiles/</code>、<code>sessions/</code>、<code>logs/</code>、<code>storages/</code>、<code>.credentials.yaml</code>）</td>
+<td><code>~/src/deepseek-harness</code></td>
+</tr>
+<tr>
+<td>profile &#x2F; 会话</td>
+<td><code>$DSH_HOME/profiles/web</code>；<code>$DSH_HOME/sessions/--home-&lt;user&gt;-&lt;dir&gt;--</code></td>
+<td>同左</td>
+</tr>
+<tr>
+<td>日志</td>
+<td>systemd 追加文件 <code>~/.dsh/logs/dsh-web-systemd.log</code></td>
+<td>视守护方式，可能 <code>~/.local/state/dsh-web/*.log</code></td>
+</tr>
+<tr>
+<td>适合 &#x2F; 代价</td>
+<td>日常使用、换机、照做部署；看不到源码</td>
+<td>改本体、跑源码实验；代码与 profile 混在一棵树，易脏</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>跨形态通用判据：多实例抢 <code>3080/8326/45917/45835</code> 端口时表现为 <code>llm/listProviders failed: Failed to fetch</code>，先 <code>ss -lntp</code>；profile 若 hoist 了运行时核心包会遮蔽全局运行时（<code>Cannot find package &#39;@deepseek-ai/cordis&#39;</code>），用 <code>pnpm-workspace.yaml</code> 的 overrides 兜底。</li>
+<li>插件兼容的真实闸门是插件 <code>lib/client.js</code> 的 <code>SUPPORTED_HOST_LINES</code>，不是 <code>peerDependencies</code>；不声明 <code>dsh.bundle</code> 的包只当普通依赖，需 <code>insert</code> 才生效。服务由 systemd user unit <code>dsh-web.service</code> 守护，日志追加到 <code>~/.dsh/logs/dsh-web-systemd.log</code>；会话内查服务需从初始命名空间执行（见 §6）。</li>
+</ul>
+<h3 id="2-装配基线与计数口径"><a href="#2-装配基线与计数口径" class="headerlink" title="2. 装配基线与计数口径"></a>2. 装配基线与计数口径</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>当前值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>依赖</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bundle</td>
+<td>41 &#x3D; 14 核心 bundle + 27 插件 bundle</td>
+</tr>
+<tr>
+<td><code>link:</code> 插件</td>
+<td><code>dsh-bws@0.4.3</code>、<code>dsh-governance@0.13.0</code>、<code>dsh-preset-longctx@0.1.0</code></td>
+</tr>
+<tr>
+<td>移除 3 条 link</td>
+<td>29 依赖 &#x2F; 38 bundle</td>
+</tr>
+<tr>
+<td><code>insert</code> 直挂</td>
+<td><code>@deepseek-ai/dsh-lsp</code>、<code>@deepseek-ai/dsh-lsp-stdio</code>、<code>@deepseek-ai/dsh-tool-lsp</code>（<code>0.2.2-rc.5</code>）</td>
+</tr>
+<tr>
+<td>已装未启用</td>
+<td><code>@deepseek-ai/dsh-subagent-codex</code>、<code>@deepseek-ai/dsh-subagent-claude-code</code></td>
+</tr>
+<tr>
+<td>站点补丁</td>
+<td><code>dsh-streamfold@0.7.15</code>、<code>dsh-xdpool@3.3.1</code>、<code>dsh-taskboard@0.10.4</code></td>
+</tr>
+<tr>
+<td>版本豁免</td>
+<td><code>compatibility.json</code> &#x3D; <code>&#123;&#125;</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>计数口径：3 个 LSP 包没有 <code>dsh.bundle.patch</code>，靠 <code>cordis.patch.yml</code> 的 <code>insert</code> 挂行、不产生 bundle；已装未启用子代理包只留依赖不挂 bundle；当前未安装 <code>dsh-deja</code>、<code>liangshen</code>、<code>dsh-plugin-rea</code>。当前 14 条核心 bundle 含 <code>@deepseek-ai/dsh-personalized-recommendations</code>、<code>dsh-experimental-cot-translation-bundle</code>、<code>dsh-deepseek-chat-import</code>；新 profile 若核心 bundle 数不足 14，先确认是否缺这三条并补进 <code>dsh.profile.bundles</code>。</li>
+<li>数量以当前环境 <code>~/.dsh/profiles/web/package.json</code> 实测为准；<code>dsh --version</code> 与 <code>compat-audit</code> 输出是版本&#x2F;计数的校准点。</li>
+</ul>
+<h3 id="3-固定版本与首次安装"><a href="#3-固定版本与首次安装" class="headerlink" title="3. 固定版本与首次安装"></a>3. 固定版本与首次安装</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">curl</span> -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh <span class="token operator">|</span> <span class="token function">bash</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">NVM_DIR</span><span class="token operator">=</span><span class="token string">"<span class="token environment constant">$HOME</span>/.nvm"</span> <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">.</span> <span class="token string">"<span class="token variable">$NVM_DIR</span>/nvm.sh"</span>
+nvm <span class="token function">install</span> <span class="token number">24.22</span>.2 <span class="token operator">&amp;&amp;</span> nvm <span class="token builtin class-name">alias</span> default <span class="token number">24.22</span>.2 <span class="token operator">&amp;&amp;</span> nvm use default
+<span class="token function">npm</span> <span class="token function">install</span> <span class="token parameter variable">-g</span> pnpm@12 @deepseek-ai/dsh@0.2.2-rc.5
+<span class="token function">node</span> <span class="token parameter variable">-v</span> <span class="token operator">&amp;&amp;</span> <span class="token function">pnpm</span> <span class="token parameter variable">-v</span> <span class="token operator">&amp;&amp;</span> dsh <span class="token parameter variable">--version</span>    <span class="token comment"># v24.22.2 / 12.15.0 / 0.2.2-rc.5</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+<ul>
+<li>版本锚点：dsh <strong>0.2.2-rc.5</strong>（R 系列，CLI 与运行时同版）、Node <strong>24.22.2</strong>（<code>engines.node &gt;= 24.9.0</code>）、pnpm <strong>12</strong>（当前 12.15.0，12 这一线即可）。全部写死版本，<strong>不用 <code>@latest</code></strong>；<code>dsh: command not found</code> 先重开终端或查 <code>npm prefix -g</code> 的 <code>bin</code> 是否在 PATH。WSL 里只装在 WSL 内，Windows 侧不要再装 Node。</li>
+<li>首次启动自建 profile（不要手写）：</li>
+</ul>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">mkdir</span> <span class="token parameter variable">-p</span> ~/dsh-work <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> ~/dsh-work <span class="token operator">&amp;&amp;</span> dsh web --no-open <span class="token parameter variable">--port</span> <span class="token number">3080</span>  <span class="token comment"># 打印 dsh web: http://127.0.0.1:3080/?token=&lt;REDACTED> 后 Ctrl-C</span>
+<span class="token function">ls</span> ~/.dsh/profiles/web   <span class="token comment"># package.json cordis.yml cordis.patch.yml pnpm-workspace.yaml</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+<p>首次会自己装一遍基础包（可能几分钟）；<code>~/.dsh</code> 是纯数据目录 <code>profiles/</code>、<code>sessions/</code>、<code>logs/</code>、<code>storages/</code>、<code>.credentials.yaml</code>（600）；代码在全局 npm 包，升级升的是全局包。</p>
+<h3 id="4-装配输入与插件安装"><a href="#4-装配输入与插件安装" class="headerlink" title="4. 装配输入与插件安装"></a>4. 装配输入与插件安装</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> clone <span class="token operator">&lt;</span>部署仓库地址<span class="token operator">></span> ~/dsh-workspace
+<span class="token builtin class-name">cd</span> ~/dsh-workspace <span class="token operator">&amp;&amp;</span> <span class="token function">git</span> checkout <span class="token builtin class-name">local</span>
+<span class="token assign-left variable">PROF</span><span class="token operator">=~</span>/.dsh/profiles/web
+<span class="token function">cp</span> ~/dsh-workspace/setup/<span class="token punctuation">&#123;</span>cordis.patch.yml,pnpm-workspace.yaml,compatibility.json<span class="token punctuation">&#125;</span> <span class="token string">"<span class="token variable">$PROF</span>/"</span>
+<span class="token function">mkdir</span> <span class="token parameter variable">-p</span> <span class="token string">"<span class="token variable">$PROF</span>/patches"</span> <span class="token operator">&amp;&amp;</span> <span class="token function">cp</span> ~/dsh-workspace/setup/patches/* <span class="token string">"<span class="token variable">$PROF</span>/patches/"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+<ul>
+<li>部署仓库（当前环境参考机在 <code>~/dsh-workspace</code>，分支 <code>local</code>；已有则 <code>cd</code> 进去用，别重复 clone）只存三类输入，不存「某台机器的 profile 导出」：<code>setup/cordis.patch.yml</code>（行为配置）、<code>setup/pnpm-workspace.yaml</code> + <code>setup/compatibility.json</code>（overrides &#x2F; 补丁登记 &#x2F; 版本豁免，当前 <code>&#123;&#125;</code>）、<code>setup/patches/</code>。改过 profile 的 <code>cordis.patch.yml</code> 后记得同步回 <code>setup/</code>，否则新机装出的配置与当前 profile 不一致。</li>
+<li>三条站点补丁（<code>patchedDependencies</code> 登记、<code>compat-audit</code> 核对）：<code>dsh-streamfold@0.7.15</code>（置顶提问条对齐）、<code>dsh-xdpool@3.3.1</code>（WSL 用 Playwright Chromium 扫码登录）、<code>dsh-taskboard@0.10.4</code>（执行记录保留错误明细）。<strong>补丁必须在安装前就位，版本号与待装版本一致</strong>；升级这三个插件即失配。</li>
+<li>插件安装：<code>cd ~/.dsh/profiles/web &amp;&amp; dsh plugin --profile web add &lt;pkg@ver&gt; ...</code>，一条太长可拆多次；<code>dsh plugin add</code> 同时写 <code>dependencies</code> 与 <code>dsh.profile.bundles</code>。当前关键版本（以当前环境 <code>package.json</code> 为准）：<code>billion-context@0.1.219</code>、<code>dsh-mnemon@0.5.65</code>、<code>dsh-context@0.93.0</code>、<code>dsh-fast@0.2.33</code>、<code>dsh-claude-style@0.22.9</code>、<code>dsh-taskboard@0.10.4</code>、<code>dsh-xdpool@3.3.1</code>、<code>dsh-streamfold@0.7.15</code>、<code>dsh-agent-lines@0.16.0</code>、<code>dsh-plugin-guard@0.1.1</code>、<code>@linxin666/dsh-session-archive@0.4.21</code>、<code>@liustack/modsearch@5.10.17</code>、<code>@kenz1117/dsh-ui-usage-billing@1.8.15</code>、<code>@anionex/dsh-turn-rewind@0.3.15</code>、<code>@linxin666/dsh-client-ui-git-graph@0.4.14</code>；<code>dsh-housekeeper</code> 与 <code>dsh-squeeze</code> 走 <code>github:</code> 钉 commit&#x2F;tag（<code>dsh-squeeze</code> 钉 <code>v2.1.0</code>）；官方三件 LSP 与两个子代理包跟宿主 <code>0.2.2-rc.5</code>；三条 link 为 <code>dsh-bws</code>、<code>dsh-governance</code>、<code>dsh-preset-longctx</code>。不要把旧钉子当长期事实；升级后同步更新 profile、<code>setup/</code> 与文档。</li>
+<li>核对数量：<code>node -e &quot;const p=require(process.env.HOME+&#39;/.dsh/profiles/web/package.json&#39;);console.log(Object.keys(p.dependencies).length,&#39;依赖 /&#39;,p.dsh.profile.bundles.length,&#39;bundle&#39;)&quot;</code>；bundle 少了先开 Web 侧栏「插件」页启用「已装未启用」项，或 <code>dsh --profile web --dump-config | grep -c dsh.bundle</code> 对照。缺插件不阻塞启动，只在 <code>cordis.patch.yml</code> 打印 <code>entry &quot;…&quot; not found</code> 警告。</li>
+<li>bws 补法：<code>git clone https://github.com/Mirror18/dsh-bws.git ~/src/dsh-bws</code> → <code>dsh plugin --profile web add &quot;link:$HOME/src/dsh-bws&quot;</code>；重启 dsh，在 <strong>设置 → 内置插件 → 凭证金库</strong> 建主口令（密文 <code>~/.dsh/dsh-bws/vault.db</code> 0600，空闲 15 分钟自动锁）。<code>dsh-governance</code> 同样 <code>dsh plugin --profile web add &quot;link:$HOME/src/dsh-governance&quot;</code>，<code>dsh-preset-longctx</code> 为 <code>dsh plugin --profile web add &quot;link:$HOME/src/dsh-preset-longctx&quot;</code>（见 dsh-治理环与验证闭环）；三条 link 装完即当前 32 依赖 &#x2F; 41 bundle。</li>
+</ul>
+<h3 id="5-模型、MCP-LSP-与可选件"><a href="#5-模型、MCP-LSP-与可选件" class="headerlink" title="5. 模型、MCP&#x2F;LSP 与可选件"></a>5. 模型、MCP&#x2F;LSP 与可选件</h3><ul>
+<li>模型密钥在界面配：<strong>设置 → 模型 → DeepSeek 卡片</strong>粘 key 保存，落 <code>~/.dsh/.credentials.yaml</code>（600），页面只回显脱敏值、不回明文；换机可 <code>scp</code> 后 <code>chmod 600</code>，但<strong>同一份刷新凭据不要两台机器同时跑</strong>（会互踢），拿不准重登一次。记忆体数据在 <code>~/.mnemon/</code>，整体拷前先停旧机 dsh。</li>
+<li>MCP&#x2F;LSP 由依赖与 <code>insert</code> 行提供（<code>mcp-manager</code> 由 <code>dsh-web-app</code> 带入；3 个 LSP 包经 <code>cordis.patch.yml</code> 的 <code>insert</code> 直挂）。只需改 <code>cordis.patch.yml</code> 里两处宿主绝对路径：playwright 执行文件（先 <code>npx playwright install chromium</code>，改成实际路径或删该参数；当前指向 <code>~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome</code>）、tsserver（全局 TS 7 是 <code>tsgo</code> 没有 <code>lib/tsserver.js</code>，故 <code>mkdir -p ~/.dsh/tools/ts5 &amp;&amp; cd ~/.dsh/tools/ts5 &amp;&amp; npm i typescript@5.9.3</code> 后指向 <code>tsserver.js</code>）。语言服务器本体是系统命令：<code>typescript-language-server</code>、<code>basedpyright</code>（<code>uv tool install</code>）、<code>rust-analyzer</code>，systemd unit 的 PATH 要包含它们的 bin 目录（当前 unit 用 <code>/bin/bash -lc</code> 继承登录 shell 环境）。</li>
+<li>可选 bili 透传：<code>~/.config/billion-context/billion-context.json</code> 的 <code>credentialRef</code> 填 <code>~/.dsh/.credentials.yaml</code> 里真实存在的账号引用，<code>passthrough: true</code> 表示字节透传（不重签、不压缩）；只在启动时读，改完必须重启 dsh；文件不含密钥本身。CodeArts UA 由 <code>dsh-xdpool</code> 原生处理，<strong>不要再打手工补丁</strong>。</li>
+</ul>
+<h3 id="6-WSL2-常驻与-Windows-访问"><a href="#6-WSL2-常驻与-Windows-访问" class="headerlink" title="6. WSL2 常驻与 Windows 访问"></a>6. WSL2 常驻与 Windows 访问</h3><ul>
+<li><code>/etc/wsl.conf</code>：<code>[boot] systemd=true</code>（前提）、<code>[interop] appendWindowsPath=false</code>（防止 Windows PATH 污染 WSL）、可选 <code>[user] default=&lt;用户名&gt;</code>（写错发行版起不来，不确定先不写）。改完 <code>wsl --shutdown</code> 再进，<code>systemctl --user is-system-running</code> 应 <code>running</code>。</li>
+<li><code>.wslconfig</code>（<code>%UserProfile%\.wslconfig</code>）：<code>[wsl2]</code> 下 <code>memory=20GB</code>（按宿主机内存调整）、<code>swap=8GB</code>、<code>gpuSupport=true</code>、<code>networkingMode=mirrored</code>、<code>dnsTunneling=true</code>、<code>autoProxy=true</code>、<code>vmIdleTimeout=-1</code>；<code>[general]</code> 下 <code>instanceIdleTimeout=-1</code>；<code>[experimental]</code> 下 <code>hostAddressLoopback=true</code>、<code>autoMemoryReclaim=gradual</code>。<strong>两个超时是独立开关</strong>（VM 级默认 60000ms、发行版级默认 15000ms，只有 <code>-1</code> 禁用），只设一层仍会被关；值后不要跟行内注释、段名写错静默失效；改完只有 <code>wsl --shutdown</code> 才重读（会杀掉 WSL 内所有进程，含 dsh web，留维护窗口）。<code>firewall</code> 不写即默认开启过滤；写 <code>firewall=false</code> 只是关过滤、<strong>不开端口</strong>。</li>
+<li>unit（<code>~/.config/systemd/user/dsh-web.service</code>）：</li>
+</ul>
+<figure class="code-block" data-lang="ini"><figcaption class="code-block__bar"><span class="code-block__lang">CONF</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-ini" data-language="ini" tabindex="0"><code class="language-ini"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Unit</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">Description</span><span class="token punctuation">=</span><span class="token value attr-value">DeepSeek Harness Web UI (always-on)</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Service</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">Type</span><span class="token punctuation">=</span><span class="token value attr-value">simple</span>
+<span class="token key attr-name">Environment</span><span class="token punctuation">=</span><span class="token value attr-value">HOME=%h</span>
+<span class="token key attr-name">Environment</span><span class="token punctuation">=</span><span class="token value attr-value">USER=%u</span>
+<span class="token key attr-name">Environment</span><span class="token punctuation">=</span><span class="token value attr-value">LOGNAME=%u</span>
+<span class="token key attr-name">Environment</span><span class="token punctuation">=</span><span class="token value attr-value">"<span class="token inner-value">PATH=%h/.nvm/versions/node/v24.22.2/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin</span>"</span>
+<span class="token key attr-name">WorkingDirectory</span><span class="token punctuation">=</span><span class="token value attr-value">%h</span>
+<span class="token key attr-name">ExecStart</span><span class="token punctuation">=</span><span class="token value attr-value">/bin/bash -lc "exec %h/.nvm/versions/node/v24.22.2/bin/dsh web --no-open --port 3080"</span>
+<span class="token key attr-name">Restart</span><span class="token punctuation">=</span><span class="token value attr-value">on-failure</span>
+<span class="token key attr-name">RestartSec</span><span class="token punctuation">=</span><span class="token value attr-value">5</span>
+<span class="token key attr-name">StandardOutput</span><span class="token punctuation">=</span><span class="token value attr-value">append:%h/.dsh/logs/dsh-web-systemd.log</span>
+<span class="token key attr-name">StandardError</span><span class="token punctuation">=</span><span class="token value attr-value">append:%h/.dsh/logs/dsh-web-systemd.log</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Install</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">WantedBy</span><span class="token punctuation">=</span><span class="token value attr-value">default.target</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+<p><code>%h</code> 展开成家目录、<code>~</code> <strong>不会</strong>展开；PATH 里的 Node 版本要与 nvm 一致；<code>ExecStart</code> 用 <code>/bin/bash -lc</code> 包一层 <code>exec</code>，让服务继承登录 shell 的 PATH&#x2F;JAVA_HOME；日志追加写、不走 journald。启用：<code>loginctl enable-linger &quot;$USER&quot; &amp;&amp; systemctl --user daemon-reload &amp;&amp; systemctl --user enable --now dsh-web.service</code>；用 <code>is-active</code> &#x2F; <code>is-enabled</code> 确认。<code>wsl --shutdown</code> 后 <code>enabled</code> 的 unit 随 <code>default.target</code> 回来；起不来先看 <code>systemctl --user status</code> 退出码（常见 Node 路径、3080 被占、日志目录不存在）。</p>
+<ul>
+<li>token 与访问：<code>grep &#39;dsh web: http&#39; ~/.dsh/logs/dsh-web-systemd.log | tail -1</code> 取最新 URL（<strong>每次重启换一行</strong>；首次带 token 打开会种 30 天 cookie，之后书签 <code>http://127.0.0.1:3080/</code>）。<code>wslinfo --networking-mode</code> 判模式：<code>mirrored</code> 共用回环、<strong>不要加</strong> <code>netsh interface portproxy</code>；<code>nat</code> 默认通常由 localhost 转发兜住，只有确实不通才考虑 <code>listenport=3080 → &lt;WSL IP&gt;:3080</code>（未实测）。<code>firewall=false</code> 只是关过滤、<strong>不开端口</strong>；LAN 直连要 <code>[experimental] hostAddressLoopback=true</code> + 管理员 PowerShell 的 <code>New-NetFirewallHyperVRule</code>（Hyper-V 规则，不是 <code>New-NetFirewallRule</code>），且 dsh web 只绑 <code>127.0.0.1</code>，物理 IP <code>:3080</code> 不通是<strong>服务绑定</strong>而非防火墙。Windows 侧核对：<code>curl.exe -s -o NUL -w &#39;%&#123;http_code&#125;\n&#39; http://127.0.0.1:3080</code>，401&#x2F;302&#x2F;200 都算通。</li>
+<li>dsh 会话内查服务：沙箱 <code>bwrap --unshare-pid</code> 下 <code>ps</code> 看不到宿主、<code>systemctl --user</code> 报 <code>Failed to connect to user scope bus via local transport: No data available</code>，属隔离不是故障；要从初始命名空间查：<code>/mnt/c/Windows/System32/wsl.exe -d Ubuntu -- sh -c &#39;export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus; systemctl --user is-active dsh-web.service&#39;</code>。</li>
+<li>Windows 入口：<code>~/bin</code> 下 <code>.cmd</code> 垫片把 <code>node</code> &#x2F; <code>pnpm</code> &#x2F; <code>dsh</code> 转给 <code>wsl.exe -d Ubuntu --cd &quot;%CD%&quot; --exec /home/&lt;用户&gt;/bin/wsltool &lt;命令&gt; %*</code>（<code>wsltool</code> 先加载 nvm 再 <code>exec &quot;$@&quot;</code>；<code>.cmd</code> 不展开 <code>~</code>，这是唯一必须写绝对路径处）；把该目录置用户 PATH 最前并<strong>移走 Windows 侧 Node</strong>，<code>where node</code> 应指向垫片。登录自启用 Startup 下的 vbs：<code>sh.Run &quot;&quot;&quot;C:\Windows\System32\wsl.exe&quot;&quot; -d Ubuntu --exec sleep infinity&quot;, 0, False</code>——它只负责让 WSL 内核不死、systemd 随之启动，不直接拉 service；<strong>睡眠&#x2F;休眠唤醒不算重新登录，vbs 不会重跑</strong>，手动恢复 <code>wsl.exe -d Ubuntu --exec sleep infinity</code>；三引号嵌套易静默失败，用 <code>cscript //Nologo</code> 跑副本打印展开串核对；改 Startup 下文件遇 <code>EACCES: permission denied, rename</code> 是 drvfs 限制，必须原地覆写（不换 inode）。垫片入 git 给 <code>*.cmd</code> 加 <code>-text</code>。</li>
+<li>Docker 前置（CloudBeaver 需要）：用 Ubuntu 原生 <code>docker.io</code>（<code>sudo apt-get install -y docker.io &amp;&amp; sudo systemctl enable --now docker</code>），<strong>不要 Docker Desktop</strong>——DD 引擎固定在 <code>docker-desktop</code> 发行版，WSL Integration 只注入 CLI 与 socket；从 DD 迁入原生引擎时旧 image digest 不可用（按 tar 的 <code>RepoTags</code> 重 tag），bind 挂载改 ext4 路径；迁移时<strong>不要 <code>wsl --shutdown</code></strong>。详见 CloudBeaver 数据库网页客户端。</li>
+</ul>
+<h3 id="7-验收命令"><a href="#7-验收命令" class="headerlink" title="7. 验收命令"></a>7. 验收命令</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">bash</span> ~/dsh-workspace/scripts/doctor.sh
+<span class="token function">node</span> ~/dsh-workspace/scripts/compat-audit.mjs
+<span class="token function">curl</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-o</span> /dev/null <span class="token parameter variable">-w</span> <span class="token string">'%&#123;http_code&#125;\n'</span> http://127.0.0.1:3080   <span class="token comment"># 200/302/401 都算通</span>
+ss <span class="token parameter variable">-ltnp</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token number">3080</span>
+systemctl <span class="token parameter variable">--user</span> is-active dsh-web.service
+<span class="token function">grep</span> <span class="token string">'dsh web: http'</span> ~/.dsh/logs/dsh-web-systemd.log <span class="token operator">|</span> <span class="token function">tail</span> <span class="token parameter variable">-1</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+<ul>
+<li>验收判据：<code>compat-audit</code> 全绿（当前基线 <code>✓16 / ✗0</code>）；<code>doctor.sh</code> 除已核实的 bili 端口基线差异（脚本预期 18787，实际监听 18788）外没有 <code>✗</code>；依赖&#x2F;bundle 数与基线一致（32&#x2F;41，或去掉 3 条 link 的 29&#x2F;38）。<code>dsh --profile web --dump-config</code> 的 stderr 必须为空（出现 <code>skipping profile bundle &quot;…&quot;</code> 说明 patch 引用了不存在的 bundle）。最后用带 token 的 URL 打开界面，选工作区发一句话确认模型与工具能跑。</li>
+<li>升级 dsh 或插件后 <code>compat-audit</code> 必跑（见 dsh-运维巡检与升级复核、dsh-升级排障与回滚），并同步改三处：版本钉子、<code>setup/cordis.patch.yml</code>、<code>setup/patches/</code>，再跑 doctor + audit 后提交；回滚走 <code>git -C ~/dsh-workspace log --oneline -- setup/</code> 找上一版，按清单重新装，<strong>不要只改 lock 文件</strong>。</li>
+</ul>
+<h3 id="8-常见坑表"><a href="#8-常见坑表" class="headerlink" title="8. 常见坑表"></a>8. 常见坑表</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ERR_PNPM_LOCKFILE_CONFIG_MISMATCH</code></td>
+<td>改了 <code>package.json</code> 仍带 <code>--frozen-lockfile</code></td>
+<td>去掉该参数重跑</td>
+</tr>
+<tr>
+<td>界面空白 &#x2F; 插件页缺项</td>
+<td>少装 patch 引用的插件</td>
+<td>看日志 <code>patch: entry &quot;…&quot; not found</code>，装包或删该行</td>
+</tr>
+<tr>
+<td><code>EADDRINUSE :3080</code></td>
+<td>已有实例在跑</td>
+<td><code>ss -ltnp | grep 3080</code>，停旧实例或 <code>systemctl --user stop dsh-web</code></td>
+</tr>
+<tr>
+<td>LSP 报找不到 tsserver</td>
+<td>全局 TS 是 7（<code>tsgo</code>）</td>
+<td>备 <code>~/.dsh/tools/ts5</code> 的 TS 5.9.3 并改路径</td>
+</tr>
+<tr>
+<td>doctor 报 UA 不符</td>
+<td><code>dsh-xdpool</code> 过旧或残留手工补丁</td>
+<td>升 <code>dsh-xdpool</code>；UA 已原生注入，别再打补丁</td>
+</tr>
+<tr>
+<td><code>System has not been booted with systemd</code></td>
+<td><code>/etc/wsl.conf</code> 没 <code>systemd=true</code> 或没重启 WSL</td>
+<td>加配置后 <code>wsl --shutdown</code></td>
+</tr>
+<tr>
+<td><code>systemctl --user</code> 报 user scope bus 错 &#x2F; <code>ps</code> 看不到 dsh</td>
+<td>dsh 会话 bwrap 沙箱隔离</td>
+<td>用 §6 的初始命名空间 <code>wsl.exe</code> 命令查</td>
+</tr>
+<tr>
+<td>Windows 打不开 <code>127.0.0.1:3080</code></td>
+<td>服务没起 &#x2F; 没监听，或模式没配对</td>
+<td><code>systemctl --user status</code> + <code>ss -ltnp | grep 3080</code> + 看日志</td>
+</tr>
+<tr>
+<td>睡眠唤醒后服务不在</td>
+<td>没重新登录，vbs 不重跑</td>
+<td>手动 <code>wsl.exe -d Ubuntu --exec sleep infinity</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>这条链路的可靠性来自「每一层只做一件事」：vbs 只保 WSL 内核活着，systemd 只负责拉起进程，dsh 自己管 token 与 profile。出问题先分层定位（Windows 登录 → WSL 内核 → unit → 服务监听 → 浏览器 cookie），比在单点上反复重装有效。</li>
+<li>可复现的关键不是照抄某台机器的 profile，而是把「版本钉子 + 行为配置 + 补丁 + 安装步骤」四样输入固化，profile 与依赖数都是输出。输出会随升级变化，输入才是可迁移的资产；数量口径以当前环境 <code>package.json</code> 与 <code>dsh --version</code> 实测为准，不沿用旧数字。</li>
+<li>对个人环境：WSL2 常驻最适合「Windows 桌面 + Linux 工具链」的日常形态；但串行依赖链（WSL 自启 → linger → systemd → token）意味着任何一层断掉都表现为「打不开」。把 token 取法、日志位置、沙箱差异写进速查表，比记「上次怎么修好的」更耐用。</li>
+<li>边界：本文命令与数字对应 dsh 0.2.2-rc.5 &#x2F; Node v24.22.2 &#x2F; pnpm 12.15.0 与当前参考装配；dsh 升级、插件版本变化或换发行版后需重跑验收。绝对路径、账号引用、<code>credentialRef</code>、GPU&#x2F;内存配额按新机器调整，不要照抄。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/12/21/dsh-deploy-wsl/">https://mirror18.github.io/2026/12/21/dsh-deploy-wsl/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/WSL2/">
+                                    <span class="chip bg-color">WSL2</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%83%A8%E7%BD%B2/">
+                                    <span class="chip bg-color">部署</span>
+                                </a>
+                            
+                                <a href="/tags/DSH/">
+                                    <span class="chip bg-color">DSH</span>
+                                </a>
+                            
+                                <a href="/tags/dsh/">
+                                    <span class="chip bg-color">dsh</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%AE%89%E8%A3%85%E5%BD%A2%E6%80%81/">
+                                    <span class="chip bg-color">安装形态</span>
+                                </a>
+                            
+                                <a href="/tags/profile/">
+                                    <span class="chip bg-color">profile</span>
+                                </a>
+                            
+                                <a href="/tags/systemd/">
+                                    <span class="chip bg-color">systemd</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/21/dsh-capabilities/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="dsh-能力全景与取舍">
+                        
+                        <span class="card-title">dsh-能力全景与取舍</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-21
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%83%BD%E5%8A%9B%E5%85%A8%E6%99%AF/">
+                        <span class="chip bg-color">能力全景</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8F%92%E4%BB%B6%E5%8F%96%E8%88%8D/">
+                        <span class="chip bg-color">插件取舍</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%A3%85%E9%85%8D/">
+                        <span class="chip bg-color">装配</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%A0%B8%E5%BF%83%E4%B8%8E%E6%8F%92%E4%BB%B6/">
+                        <span class="chip bg-color">核心与插件</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%86%B2%E7%AA%81/">
+                        <span class="chip bg-color">冲突</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%85%8D%E7%BD%AE%E5%A4%87%E4%BB%BD/">
+                        <span class="chip bg-color">配置备份</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/21/dsh-governance-loop/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-3.svg" class="responsive-img" alt="dsh-治理环与验证闭环">
+                        
+                        <span class="card-title">dsh-治理环与验证闭环</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-21
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%B2%BB%E7%90%86%E7%8E%AF/">
+                        <span class="chip bg-color">治理环</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%AA%8C%E8%AF%81%E9%97%AD%E7%8E%AF/">
+                        <span class="chip bg-color">验证闭环</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%97%B8%E9%97%A8/">
+                        <span class="chip bg-color">闸门</span>
+                    </a>
+                    
+                    <a href="/tags/verdict/">
+                        <span class="chip bg-color">verdict</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%80%80%E5%BD%B9/">
+                        <span class="chip bg-color">退役</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/">
+                        <span class="chip bg-color">能力地图</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

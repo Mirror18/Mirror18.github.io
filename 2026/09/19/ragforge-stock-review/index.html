@@ -1,0 +1,1754 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="RAGForge 与 量化策略项目 早期 AI 编程项目复盘, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+两个项目最值得保留的不是代码规模，而是逐步形成了“领域不变量先于 AI”“证据先于完成声明”“失败关闭而非静默兜底”的工程意识。
+RAGForge 的核心资产是空间隔离、结构化引用、契约与离线评测、任务所有权和可审查证据；量化策略">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>RAGForge 与 量化策略项目 早期 AI 编程项目复盘 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-5.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">RAGForge 与 量化策略项目 早期 AI 编程项目复盘</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                <span class="chip bg-color">AI 编程</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">
+                                <span class="chip bg-color">项目复盘</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B7%A5%E7%A8%8B%E6%B2%BB%E7%90%86/">
+                                <span class="chip bg-color">工程治理</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-19
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    11k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    39 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>两个项目最值得保留的不是代码规模，而是逐步形成了“领域不变量先于 AI”“证据先于完成声明”“失败关闭而非静默兜底”的工程意识。</li>
+<li>RAGForge 的核心资产是空间隔离、结构化引用、契约与离线评测、任务所有权和可审查证据；量化策略项目 的核心资产是确定性量化主链、时点正确性、不可变快照、可复现实验和 AI 只读边界。</li>
+<li>两个项目也暴露了典型 AI 编程问题：先生成庞大设计再追代码、任务和状态多处复制、规则文件不断膨胀、局部测试被误读为系统完成、临时探针与本地产物没有及时收口。</li>
+<li>“规则写进 AGENTS.md”只是第一步。规则必须进一步落到类型、数据库约束、权限检查、测试、质量门和状态对账，否则仍会出现代码已完成而文档仍写未实施的漂移。</li>
+<li>下一项目不应照搬两个仓库的全部治理设施，而应提炼一个最小控制面：稳定边界、唯一任务台账、单一进行中任务、证据等级、确定性门禁、人工验收和 Git 追溯。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-复盘范围与证据口径"><a href="#1-复盘范围与证据口径" class="headerlink" title="1. 复盘范围与证据口径"></a>1. 复盘范围与证据口径</h3><p>本次只读检查：</p>
+<ul>
+<li><code>~/projects/RAGForge</code></li>
+<li><code>~/projects/量化策略项目</code></li>
+</ul>
+<p>检查时间为 2026-09-19。事实优先级为：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">当前源码/配置/测试
+  > 当前 Git 历史和工作树
+  > 当前实现基线/状态卡
+  > 目标架构、任务计划和归档设计稿<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>本文使用以下证据状态：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">状态</th>
+<th align="left">含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>CODE_VERIFIED</code></td>
+<td align="left">当前工作树能找到对应实现或确定性测试</td>
+</tr>
+<tr>
+<td align="left"><code>GIT_VERIFIED</code></td>
+<td align="left">当前本地 Git 历史能找到对应提交</td>
+</tr>
+<tr>
+<td align="left"><code>DOC_CLAIM</code></td>
+<td align="left">只有文档陈述，本次未用代码或运行结果重新证明</td>
+</tr>
+<tr>
+<td align="left"><code>DRIFT</code></td>
+<td align="left">代码、任务状态或文档之间存在冲突</td>
+</tr>
+<tr>
+<td align="left"><code>HISTORIC_PASS</code></td>
+<td align="left">历史记录称某次验证通过，不自动代表当前 HEAD 仍通过</td>
+</tr>
+<tr>
+<td align="left"><code>NOT_RUN</code></td>
+<td align="left">本次没有启动服务或运行完整质量门</td>
+</tr>
+</tbody></table></div>
+<p>本次没有执行两个仓库的全量测试、真实外部数据采集或部署验收，也没有验证远程仓库 HEAD。所有 ahead 数量只是本地 tracking ref 视角。</p>
+<h3 id="2-两个项目的当前快照"><a href="#2-两个项目的当前快照" class="headerlink" title="2. 两个项目的当前快照"></a>2. 两个项目的当前快照</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">RAGForge</th>
+<th align="left">量化策略项目</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">本地 HEAD</td>
+<td align="left"><code>fc4e905</code></td>
+<td align="left"><code>fd24f6c</code></td>
+</tr>
+<tr>
+<td align="left">本地 Git 历史</td>
+<td align="left">533 个提交，2026-08-12 至 2026-09-06</td>
+<td align="left">540 个提交，2026-07-16 至 2026-09-02</td>
+</tr>
+<tr>
+<td align="left">跟踪状态</td>
+<td align="left"><code>main</code> 比 <code>origin/main</code> ahead 21</td>
+<td align="left"><code>main</code> 比 <code>origin/main</code> ahead 28</td>
+</tr>
+<tr>
+<td align="left">当前脏状态</td>
+<td align="left">未跟踪 <code>%SystemDrive%/</code></td>
+<td align="left">多个 <code>runtime/probe_*.py</code> 与临时 fixture 未跟踪</td>
+</tr>
+<tr>
+<td align="left">代码规模观察</td>
+<td align="left">293 个 main Java、85 个 Java 测试、18 个跨层测试文件</td>
+<td align="left">约 270 个业务 Python、160 个 <code>test_*.py</code>、75 个 SQL 迁移</td>
+</tr>
+<tr>
+<td align="left">AI 工程资产</td>
+<td align="left">11 个 Worker Ticket、84 个 evidence JSON</td>
+<td align="left">17 个 MCP server 目录、AI 只读 Reader&#x2F;Workflow&#x2F;Knowledge 模块</td>
+</tr>
+<tr>
+<td align="left">本次验证</td>
+<td align="left">静态源码&#x2F;Git&#x2F;文档对账；19 项相关 Java 单元测试通过</td>
+<td align="left">静态源码&#x2F;Git&#x2F;文档对账；143 项相关 Python 单元测试通过</td>
+</tr>
+</tbody></table></div>
+<p>这些数字只能说明规模与变更密度，不能直接证明质量、完成度或生产可用性。</p>
+<h3 id="3-RAGForge-值得吸收的内容"><a href="#3-RAGForge-值得吸收的内容" class="headerlink" title="3. RAGForge 值得吸收的内容"></a>3. RAGForge 值得吸收的内容</h3><h4 id="3-1-把多租户隔离定义为系统不变量"><a href="#3-1-把多租户隔离定义为系统不变量" class="headerlink" title="3.1 把多租户隔离定义为系统不变量"></a>3.1 把多租户隔离定义为系统不变量</h4><p>RAGForge 没有把 <code>space_id</code> 只当作 Controller 参数，而是让它贯穿数据库查询、索引、运行、引用、审计和测试。当前 Java 代码中有大量文件显式携带 <code>space_id</code>，并存在跨空间拒绝测试。</p>
+<p>可复用原则：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">身份/租户边界不能只依靠入口校验。
+每个持久化键、查询、缓存键、事件和异步任务都必须携带边界身份。<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>典型证据：</p>
+<ul>
+<li><code>backend/ingestion-worker/.../GitSyncHandler.java</code></li>
+<li><code>backend/server/.../retrieval/RetrievalExecutionSnapshotRepository.java</code></li>
+<li><code>backend/server/src/test/.../Phase4ChunkIndexPersistenceIntegrationTest.java</code></li>
+</ul>
+<h4 id="3-2-引用不是模型生成的文本，而是结构化证据"><a href="#3-2-引用不是模型生成的文本，而是结构化证据" class="headerlink" title="3.2 引用不是模型生成的文本，而是结构化证据"></a>3.2 引用不是模型生成的文本，而是结构化证据</h4><p>项目把 Evidence Bundle、Citation、物料解析、答案持久化分开处理。模型只允许引用检索阶段提供的候选证据，而不是自由编造“参考来源”。</p>
+<p>典型证据：</p>
+<ul>
+<li><code>retrieval/EvidenceBundle.java</code></li>
+<li><code>retrieval/CitationValidator.java</code></li>
+<li><code>answer/EvidenceBundleSnapshot.java</code></li>
+<li><code>answer/integration/RevisionArtifactMaterialResolver.java</code></li>
+</ul>
+<p>可复用原则：</p>
+<blockquote>
+<p>让模型解释证据，不让模型创造证据身份。引用 ID、文档版本、chunk、权限和内容哈希都来自系统侧对象。</p>
+</blockquote>
+<h4 id="3-3-把一次检索的有效配置冻结成运行快照"><a href="#3-3-把一次检索的有效配置冻结成运行快照" class="headerlink" title="3.3 把一次检索的有效配置冻结成运行快照"></a>3.3 把一次检索的有效配置冻结成运行快照</h4><p><code>RetrievalExecutionSnapshot</code> 保存空间、索引、检索 Profile、有效参数和实际路由等执行身份，重试或重放时可以判断输入是否仍兼容。</p>
+<p>典型证据：</p>
+<ul>
+<li><code>backend/server/.../retrieval/RetrievalExecutionSnapshot.java</code></li>
+<li><code>RetrievalExecutionSnapshotService.java</code></li>
+<li><code>RetrievalServicePortAdapter.java</code></li>
+<li>契约：<code>contracts/retrieval/retrieval-execution-snapshot.v1.schema.json</code></li>
+<li>实现提交：<code>79625c0 feat(retrieval): 实现统一检索执行快照与应用端口</code></li>
+</ul>
+<p>这比只保存 Prompt 和最终回答更有价值，因为 RAG 输出还取决于索引版本、召回参数、路由、模型及降级路径。</p>
+<h4 id="3-4-对-RAG-变更设置离线评测门禁"><a href="#3-4-对-RAG-变更设置离线评测门禁" class="headerlink" title="3.4 对 RAG 变更设置离线评测门禁"></a>3.4 对 RAG 变更设置离线评测门禁</h4><p><code>scripts/ci/rag_evaluation_gate.py</code> 会在检索、回答、Prompt 等相关路径变化时触发冻结评测，并输出结构化 evidence JSON。这里真正值得吸收的是“按变化影响面触发验证”，而不是每次无差别跑所有测试。</p>
+<p>可复用规则：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">变更分类 → 找到受影响的质量属性 → 运行对应门禁 → 保存候选 SHA 和配置版本<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<h4 id="3-5-Worker-Ticket-将目标、所有权与验证绑定"><a href="#3-5-Worker-Ticket-将目标、所有权与验证绑定" class="headerlink" title="3.5 Worker Ticket 将目标、所有权与验证绑定"></a>3.5 Worker Ticket 将目标、所有权与验证绑定</h4><p>RAGForge 的 Ticket 不只写任务名，还包含：</p>
+<ul>
+<li>目标与非目标；</li>
+<li>可修改路径和只读依赖；</li>
+<li>基础 SHA；</li>
+<li>必须运行的测试；</li>
+<li>证据文件；</li>
+<li>统一报告结构；</li>
+<li>token 预算与停止条件。</li>
+</ul>
+<p>这类契约特别适合多个 Agent 并行，因为“不同文件”不等于“独立任务”；数据库迁移、公共契约和共享配置仍必须有唯一所有者。</p>
+<h4 id="3-6-对高风险动作保留人工裁决"><a href="#3-6-对高风险动作保留人工裁决" class="headerlink" title="3.6 对高风险动作保留人工裁决"></a>3.6 对高风险动作保留人工裁决</h4><p>云数据出境、生产迁移、许可证接受、架构决策和发布均要求人工确认。这个边界可以迁移到任何 AI 项目：模型可以准备决策材料，但不能替人接受不可逆风险。</p>
+<h3 id="4-RAGForge-暴露的问题与代价"><a href="#4-RAGForge-暴露的问题与代价" class="headerlink" title="4. RAGForge 暴露的问题与代价"></a>4. RAGForge 暴露的问题与代价</h3><h4 id="4-1-当前存在可确认的状态漂移"><a href="#4-1-当前存在可确认的状态漂移" class="headerlink" title="4.1 当前存在可确认的状态漂移"></a>4.1 当前存在可确认的状态漂移</h4><p>当前源码已经包含 <code>RetrievalExecutionSnapshot</code>、Repository、Service、Adapter 和测试，提交 <code>79625c0</code> 也是当前 HEAD 的祖先；但：</p>
+<ul>
+<li><code>docs/08-项目状态卡.md</code> 仍把 <code>ARCH-IMP-03</code> 标为 <code>IN_PROGRESS</code>；</li>
+<li><code>docs/09-项目任务总台账.md</code> 同样标为 <code>IN_PROGRESS</code>；</li>
+<li><code>docs/02-项目架构与领域模型.md</code> 仍存在“尚未实施”的描述。</li>
+</ul>
+<p>状态：<code>DRIFT</code>。</p>
+<p>吸收的教训不是“文档没有价值”，而是：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">任务完成后必须做代码、测试、任务状态、稳定文档四方对账。
+文档同步检查不能只检查链接和关键词，还要校验语义状态。<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h4 id="4-2-治理系统曾经产生显著上下文浪费"><a href="#4-2-治理系统曾经产生显著上下文浪费" class="headerlink" title="4.2 治理系统曾经产生显著上下文浪费"></a>4.2 治理系统曾经产生显著上下文浪费</h4><p><code>AGENTS.md</code> 明确记录：优化前有效&#x2F;总 token 比约 20%，约 60%–80% 浪费在重复读取。<code>docs/13-Agent工程记忆.md</code> 归纳了重复读长文档、角色混用、任务过大和完整输出进入上下文等问题。</p>
+<p>后续形成的“状态卡 + 唯一任务台账 + Ticket + evidence 文件”值得保留，但不应照搬全部规则。新项目应先验证最小治理链路，再增加预算、Agent 角色和自动门禁。</p>
+<h4 id="4-3-提交与文档密度很高"><a href="#4-3-提交与文档密度很高" class="headerlink" title="4.3 提交与文档密度很高"></a>4.3 提交与文档密度很高</h4><p>本地历史中约有 139 个 merge、121 个 docs、91 个 feat、65 个 fix。高密度小提交有利于回滚和追踪，但也可能带来：</p>
+<ul>
+<li>一个小功能对应 Ticket、实现、测试、合并、状态回写多个提交；</li>
+<li>人工审查被流程记录淹没；</li>
+<li>状态更新遗漏后反而形成漂移。</li>
+</ul>
+<p>下一项目应衡量“每个治理动作是否降低了风险”，而不是追求提交或证据文件数量。</p>
+<h4 id="4-4-本地工作区仍有收口问题"><a href="#4-4-本地工作区仍有收口问题" class="headerlink" title="4.4 本地工作区仍有收口问题"></a>4.4 本地工作区仍有收口问题</h4><p>未跟踪的 <code>%SystemDrive%/</code> 目录疑似 Windows 路径或环境变量处理遗留。本次没有判断其生成根因，但它说明临时产物清理和路径安全验证仍需要自动化。</p>
+<h3 id="5-量化策略项目-值得吸收的内容"><a href="#5-量化策略项目-值得吸收的内容" class="headerlink" title="5. 量化策略项目 值得吸收的内容"></a>5. 量化策略项目 值得吸收的内容</h3><h4 id="5-1-AI-必须位于确定性业务链之后"><a href="#5-1-AI-必须位于确定性业务链之后" class="headerlink" title="5.1 AI 必须位于确定性业务链之后"></a>5.1 AI 必须位于确定性业务链之后</h4><p>仓库把正式链路定义为：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">验证数据 → 时点股票池 → 因子研究 → 冻结策略
+→ 实验/回测/样本外验证 → 目标组合与风控
+→ 模拟盘 → 归因与复盘<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>AI 只能读取已登记对象并做解释、比较、质疑和报告，不能生成正式因子值、目标权重、风控决策、订单、成交或账本事实。</p>
+<p>这一点已经落到代码和测试，而不是只有提示词：</p>
+<ul>
+<li><code>apps/backend/services/_ai/reader.py</code>：有界只读对象读取；</li>
+<li><code>strategies/integrations/mcp/registry.py</code>：运行时默认禁用写型 MCP，并显式禁用 <code>place_order</code>、<code>reset_account</code>；</li>
+<li><code>tests/test_paper_trading_ai_off.py</code>：验证 AI 关闭后模拟盘主链仍可工作；</li>
+<li><code>tests/test_ai_applications.py</code>：验证 AI 应用绑定 ready snapshot 且保持只读。</li>
+</ul>
+<p>可复用原则：</p>
+<blockquote>
+<p>AI 应是系统的可拔插解释层，而不是业务事实的唯一生成者。关闭 AI 后，核心业务仍应成立。</p>
+</blockquote>
+<h4 id="5-2-时点正确性比算法复杂度更优先"><a href="#5-2-时点正确性比算法复杂度更优先" class="headerlink" title="5.2 时点正确性比算法复杂度更优先"></a>5.2 时点正确性比算法复杂度更优先</h4><p>项目对公告时间、指数成分、ST、停牌、上市&#x2F;退市、复权和数据可见时间建立 point-in-time 规则与测试，避免把今天知道的信息泄漏到历史回测。</p>
+<p>典型证据：</p>
+<ul>
+<li><code>strategies/research/universe.py</code></li>
+<li><code>strategies/data_pipeline/financial_pit.py</code></li>
+<li><code>tests/test_financial_pit.py</code></li>
+<li><code>tests/test_index_membership.py</code></li>
+<li><code>tests/test_dataset_gate.py</code></li>
+</ul>
+<p>这条经验也适用于普通业务系统：任何“历史重放”都要区分事件发生时间、系统获知时间和当前修订版本。</p>
+<h4 id="5-3-冻结版本、输入指纹和不可变结果"><a href="#5-3-冻结版本、输入指纹和不可变结果" class="headerlink" title="5.3 冻结版本、输入指纹和不可变结果"></a>5.3 冻结版本、输入指纹和不可变结果</h4><p><code>RunInputFingerprint</code> 把策略版本、数据快照、股票池、参数、代码版本和随机种子归一成稳定输入身份。输入语义变化时创建新运行，而不是覆盖旧结果。</p>
+<p>典型证据：</p>
+<ul>
+<li><code>strategies/research/experiment.py</code></li>
+<li><code>tests/test_experiment_m4.py</code></li>
+<li><code>strategies/storage/migrations/029_experiment_run.sql</code></li>
+</ul>
+<p>可复用原则：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">版本化配置 + 不可变输入快照 + 内容哈希 + 代码版本
+→ 可重放运行 → 结构化产物 → 可比较结果<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h4 id="5-4-风控应保存“裁剪过程”，而不是只给最终权重"><a href="#5-4-风控应保存“裁剪过程”，而不是只给最终权重" class="headerlink" title="5.4 风控应保存“裁剪过程”，而不是只给最终权重"></a>5.4 风控应保存“裁剪过程”，而不是只给最终权重</h4><p><code>StructuredRiskClipper</code> 保存每条规则前后的权重、裁剪原因、风险状态和规则版本。这样可以解释为什么某个目标被拒绝或降低，而不是只展示最后结果。</p>
+<p>这一模式可推广到权限决策、额度、审批、核保和质量门：保存决策链，而不是只保存布尔结果。</p>
+<h4 id="5-5-把外部数据失败视为正式业务状态"><a href="#5-5-把外部数据失败视为正式业务状态" class="headerlink" title="5.5 把外部数据失败视为正式业务状态"></a>5.5 把外部数据失败视为正式业务状态</h4><p>最新全量回补记录明确标为 <code>partial / warning</code>，没有把 134,287 行采集成功包装成完整成功；缺失文件、来源断开、指数冲突和个别证券失败都保留为后续阻塞条件。</p>
+<p>这是一条非常值得吸收的习惯：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">大量成功 + 一个关键来源缺失 ≠ 正式数据可用。
+技术任务完成 ≠ 业务输入具备正式资格。<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h4 id="5-6-真实故障推动了比设计稿更有价值的知识"><a href="#5-6-真实故障推动了比设计稿更有价值的知识" class="headerlink" title="5.6 真实故障推动了比设计稿更有价值的知识"></a>5.6 真实故障推动了比设计稿更有价值的知识</h4><p>仓库后期修复包括：</p>
+<ul>
+<li>官方停牌接口混入非 A 股产品；</li>
+<li>GB18030 字节导致不可变审计 JSON 序列化失败；</li>
+<li>同一 run 下双交易所批次与旧唯一约束冲突；</li>
+<li>Docker 镜像没有包含最新源码，需要源指纹门禁；</li>
+<li>交易日历不能用普通工作日猜测；</li>
+<li>真实外部数据只能得到 partial&#x2F;warning，而不是正式快照。</li>
+</ul>
+<p>这些经验比“最初选了什么框架”更适合作为面试材料，因为它们包含现象、根因、约束、修复和验证。</p>
+<h3 id="6-量化策略项目-暴露的问题与代价"><a href="#6-量化策略项目-暴露的问题与代价" class="headerlink" title="6. 量化策略项目 暴露的问题与代价"></a>6. 量化策略项目 暴露的问题与代价</h3><h4 id="6-1-初期目标容易把收益目标误当工程目标"><a href="#6-1-初期目标容易把收益目标误当工程目标" class="headerlink" title="6.1 初期目标容易把收益目标误当工程目标"></a>6.1 初期目标容易把收益目标误当工程目标</h4><p>最早提交标题包含“目标 6→12 万”。投资结果不可由软件工程承诺，也容易诱导 AI 为迎合目标选择看似收益更高的策略。后期项目已经转向数据资格、可复现、样本外验证和只读 AI，这是正确纠偏。</p>
+<p>下一项目应把目标写成：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">提高研究过程的可验证性和决策质量，
+不承诺收益，不让 AI 或回测替代投资判断。<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h4 id="6-2-先生成了过大的完整设计"><a href="#6-2-先生成了过大的完整设计" class="headerlink" title="6.2 先生成了过大的完整设计"></a>6.2 先生成了过大的完整设计</h4><p>归档的早期 Vibe Coding 文档包括：</p>
+<ul>
+<li><code>系统设计.md</code>：约 1996 个非空内容行；</li>
+<li><code>部署设计.md</code>：约 535 行；</li>
+<li><code>UserStory.md</code>：约 494 行；</li>
+<li><code>高层架构设计.md</code>：约 426 行；</li>
+<li><code>安全设计.md</code>：约 400 行。</li>
+</ul>
+<p>这些文档帮助建立边界，但大量目标态内容早于真实代码，后续不得不建立“当前实现基线”反复纠偏。可吸收的是风险、非目标和验收表达，不应吸收“一开始生成完整系统设计”的做法。</p>
+<h4 id="6-3-任务台账混入大量执行记录"><a href="#6-3-任务台账混入大量执行记录" class="headerlink" title="6.3 任务台账混入大量执行记录"></a>6.3 任务台账混入大量执行记录</h4><p><code>docs/重构计划/07-任务拆解清单.md</code> 已增长为约 571 个非空内容行，既包含任务定义，又包含 RF-501～RF-919 的大量实现记录、历史测试数量和运行结果。</p>
+<p>这会造成：</p>
+<ul>
+<li>当前任务入口变慢；</li>
+<li>同一事实同时存在于任务文档、实现基线、专题文档和 Git；</li>
+<li>历史通过数量容易被误读为当前通过；</li>
+<li>更新一处后其余位置发生漂移。</li>
+</ul>
+<p>应吸收 RAGForge 后期的分层：任务台账只保存目标、依赖和状态；实现事实进入提交和机器证据；稳定知识进入主题文档。</p>
+<h4 id="6-4-能力面扩张过快"><a href="#6-4-能力面扩张过快" class="headerlink" title="6.4 能力面扩张过快"></a>6.4 能力面扩张过快</h4><p>当前仓库包含 17 个 MCP server 目录，同时覆盖量化、AI Workflow、知识库、前端、部署、个人账本和规划工具。虽然运行时有禁用和只读边界，但能力越多，权限、依赖、测试和上下文成本越高。</p>
+<p>下一项目应采用触发式扩展：</p>
+<ol>
+<li>先用文件、Git、CLI 和普通 API；</li>
+<li>同一外部数据缺口重复出现两三次；</li>
+<li>普通工具无法稳定解决；</li>
+<li>再建立一个有明确权限和退出机制的 MCP。</li>
+</ol>
+<h4 id="6-5-临时探针没有完成归档决策"><a href="#6-5-临时探针没有完成归档决策" class="headerlink" title="6.5 临时探针没有完成归档决策"></a>6.5 临时探针没有完成归档决策</h4><p>当前工作树有多个未跟踪 <code>runtime/probe_*.py</code> 和临时 fixture。它们可能是必要的外部来源诊断，但仍需逐个决定：</p>
+<ul>
+<li>升级为可重复测试或正式诊断脚本；</li>
+<li>作为一次性证据归档；</li>
+<li>删除；</li>
+<li>保持本地但加入明确忽略规则。</li>
+</ul>
+<p>“留在 runtime 里以后再说”会逐渐失去上下文和可信度。</p>
+<h3 id="7-两项目对照后得到的判断"><a href="#7-两项目对照后得到的判断" class="headerlink" title="7. 两项目对照后得到的判断"></a>7. 两项目对照后得到的判断</h3><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">RAGForge</th>
+<th align="left">量化策略项目</th>
+<th align="left">应吸收的统一原则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">AI 的位置</td>
+<td align="left">RAG 主业务的重要组成</td>
+<td align="left">确定性量化链后的只读解释层</td>
+<td align="left">先定义 AI 能决定什么、不能决定什么</td>
+</tr>
+<tr>
+<td align="left">核心事实</td>
+<td align="left">文档、chunk、Evidence、Citation</td>
+<td align="left">数据快照、因子、策略、运行、账本</td>
+<td align="left">AI 只能引用系统事实对象</td>
+</tr>
+<tr>
+<td align="left">不变量</td>
+<td align="left"><code>space_id</code>、出境授权、引用溯源</td>
+<td align="left">PIT、不可变快照、无实盘、会计恒等</td>
+<td align="left">不变量必须进入代码、存储和测试</td>
+</tr>
+<tr>
+<td align="left">验证</td>
+<td align="left">契约、安全、RAG 离线评测、Web 旅程</td>
+<td align="left">黄金测试、look-ahead、复现、AI-off、质量门</td>
+<td align="left">非确定性与确定性验证分层</td>
+</tr>
+<tr>
+<td align="left">任务治理</td>
+<td align="left">Ticket、所有权、worktree、证据 JSON</td>
+<td align="left">大型任务表、里程碑、实现记录</td>
+<td align="left">保留边界卡，减少重复状态载体</td>
+</tr>
+<tr>
+<td align="left">主要问题</td>
+<td align="left">流程开销、状态漂移、上下文浪费</td>
+<td align="left">设计先行过重、范围膨胀、临时探针</td>
+<td align="left">治理也必须接受最小化和真实回放</td>
+</tr>
+</tbody></table></div>
+<h3 id="8-应当沉淀到下一项目的十条规则"><a href="#8-应当沉淀到下一项目的十条规则" class="headerlink" title="8. 应当沉淀到下一项目的十条规则"></a>8. 应当沉淀到下一项目的十条规则</h3><h4 id="规则-1：先写不可违反的业务不变量"><a href="#规则-1：先写不可违反的业务不变量" class="headerlink" title="规则 1：先写不可违反的业务不变量"></a>规则 1：先写不可违反的业务不变量</h4><p>最多 5～10 条，例如：租户隔离、AI 只读、不可静默出境、历史结果不可覆盖、未经确认不能发布。</p>
+<h4 id="规则-2：把-AI-输出分成建议与事实"><a href="#规则-2：把-AI-输出分成建议与事实" class="headerlink" title="规则 2：把 AI 输出分成建议与事实"></a>规则 2：把 AI 输出分成建议与事实</h4><ul>
+<li>建议：允许模型生成，但必须标明未知和风险；</li>
+<li>事实：必须来自结构化工具结果、代码、数据库或版本化证据；</li>
+<li>决策：由确定性规则或人工确认产生。</li>
+</ul>
+<h4 id="规则-3：核心业务必须支持-AI-off"><a href="#规则-3：核心业务必须支持-AI-off" class="headerlink" title="规则 3：核心业务必须支持 AI-off"></a>规则 3：核心业务必须支持 AI-off</h4><p>如果模型不可用，系统至少能完成确定性主链、查询历史、执行质量门和安全停止。</p>
+<h4 id="规则-4：一次运行必须有完整输入身份"><a href="#规则-4：一次运行必须有完整输入身份" class="headerlink" title="规则 4：一次运行必须有完整输入身份"></a>规则 4：一次运行必须有完整输入身份</h4><p>至少记录数据版本、配置版本、代码 SHA、模型&#x2F;Prompt 版本、随机种子或时间边界、权限上下文和降级结果。</p>
+<h4 id="规则-5：失败、跳过和部分成功也是结果"><a href="#规则-5：失败、跳过和部分成功也是结果" class="headerlink" title="规则 5：失败、跳过和部分成功也是结果"></a>规则 5：失败、跳过和部分成功也是结果</h4><p>统一使用：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">PASS / FAIL / PARTIAL / BLOCKED / SKIPPED / NOT_RUN / DEGRADED<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>禁止用“多数成功”覆盖关键失败。</p>
+<h4 id="规则-6：只保留一个当前任务真源"><a href="#规则-6：只保留一个当前任务真源" class="headerlink" title="规则 6：只保留一个当前任务真源"></a>规则 6：只保留一个当前任务真源</h4><p>任务台账只保存：ID、目标、依赖、状态、解除条件。修改文件、命令、测试和回滚进入提交或机器报告，不复制回多个长文档。</p>
+<h4 id="规则-7：状态变更要做四方对账"><a href="#规则-7：状态变更要做四方对账" class="headerlink" title="规则 7：状态变更要做四方对账"></a>规则 7：状态变更要做四方对账</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">任务状态 ↔ 当前代码/配置 ↔ 验证证据 ↔ 稳定文档<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>任何一方不一致，都不能把任务标成最终完成。</p>
+<h4 id="规则-8：外部系统必须显式降级"><a href="#规则-8：外部系统必须显式降级" class="headerlink" title="规则 8：外部系统必须显式降级"></a>规则 8：外部系统必须显式降级</h4><p>本地模型、数据供应商、MCP、数据库或 Docker 不可用时，要么返回 <code>DEGRADED/BLOCKED</code>，要么关闭可选能力，不能使用隐藏默认值伪造成功。</p>
+<h4 id="规则-9：临时探针在任务结束时必须分类"><a href="#规则-9：临时探针在任务结束时必须分类" class="headerlink" title="规则 9：临时探针在任务结束时必须分类"></a>规则 9：临时探针在任务结束时必须分类</h4><p>探针要么转成测试&#x2F;诊断工具，要么归档证据，要么删除；不能无限积累在工作区。</p>
+<h4 id="规则-10：治理资产也需要-ROI-验收"><a href="#规则-10：治理资产也需要-ROI-验收" class="headerlink" title="规则 10：治理资产也需要 ROI 验收"></a>规则 10：治理资产也需要 ROI 验收</h4><p>每增加一个 Agent、Skill、MCP、模板或状态文件，都要回答：</p>
+<ul>
+<li>它减少了哪类重复错误？</li>
+<li>谁读取、何时读取？</li>
+<li>能否自动验证？</li>
+<li>如果删除，会损失什么？</li>
+</ul>
+<h3 id="9-下一项目可直接使用的最小边界卡"><a href="#9-下一项目可直接使用的最小边界卡" class="headerlink" title="9. 下一项目可直接使用的最小边界卡"></a>9. 下一项目可直接使用的最小边界卡</h3><figure class="code-block" data-lang="markdown"><figcaption class="code-block__bar"><span class="code-block__lang">MARKDOWN</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markdown" data-language="markdown" tabindex="0"><code class="language-markdown">任务 ID：
+唯一业务结果：
+现状代码证据：
+不变量：
+明确非目标：
+允许修改路径：
+只读依赖：
+输入版本/快照：
+输出事实对象：
+AI 权限：只读 / 建议 / 需审批动作
+失败与降级语义：
+必须运行的验证：
+人工验收场景：
+证据文件或提交：
+临时探针处置：
+完成后的四方对账：任务 / 代码 / 证据 / 文档<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="10-推荐的最小执行循环"><a href="#10-推荐的最小执行循环" class="headerlink" title="10. 推荐的最小执行循环"></a>10. 推荐的最小执行循环</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">1. 读取 Git 状态和唯一状态卡
+2. 选择一张 READY 边界卡
+3. 先找到相似代码与当前测试
+4. 写一个失败验证或验收场景
+5. 完成最小垂直切片
+6. 运行定向门禁并审查 diff
+7. 人工 teach-back：解释入口、规则、数据、失败和回滚
+8. 提交任务文件和证据
+9. 对账任务、代码、证据、稳定文档
+10. 将探针分类后结束任务<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="11-可用于面试的表达"><a href="#11-可用于面试的表达" class="headerlink" title="11. 可用于面试的表达"></a>11. 可用于面试的表达</h3><h4 id="RAGForge"><a href="#RAGForge" class="headerlink" title="RAGForge"></a>RAGForge</h4><blockquote>
+<p>我早期做 RAG 项目时，真正学到的不是接一个模型接口，而是把空间隔离、数据出境、检索版本和引用证据做成系统约束。回答引用不是模型自由生成的字符串，而是检索阶段形成 Evidence Bundle，生成结果只能引用允许集合；检索执行还保存索引、Profile、实际参数和路由快照，便于重放和审计。后期我也遇到治理过重和文档状态漂移，因此进一步把任务、证据和稳定文档拆分，并认识到规则必须有自动对账才能长期可信。</p>
+</blockquote>
+<h4 id="量化策略项目"><a href="#量化策略项目" class="headerlink" title="量化策略项目"></a>量化策略项目</h4><blockquote>
+<p>量化项目让我认识到 AI 不应成为业务事实源。正式因子、权重、风险决策、模拟订单和账本全部由确定性链路产生，AI 只读取有界、版本化对象做解释。项目重点处理 point-in-time、未来数据泄漏、冻结策略、输入指纹、A 股撮合和账户恒等；AI 关闭时主链仍能运行。真实外部数据回补最终只有 partial&#x2F;warning，也让我学会区分大量数据写入成功与正式研究数据可用。</p>
+</blockquote>
+<h4 id="共同反思"><a href="#共同反思" class="headerlink" title="共同反思"></a>共同反思</h4><blockquote>
+<p>两个项目代码和文档增长都很快，早期有明显的设计先行和范围扩张。后来我把关注点从“AI 能生成多少”转向“每个结论由什么证据支持、失败是否诚实暴露、人工能否接管”。现在做新项目，我会先建立最小边界和验证闭环，再按真实重复问题增加 Agent、Skill 或 MCP。</p>
+</blockquote>
+<h3 id="12-暂不吸收的内容"><a href="#12-暂不吸收的内容" class="headerlink" title="12. 暂不吸收的内容"></a>12. 暂不吸收的内容</h3><ul>
+<li>不照搬两个仓库的完整 AGENTS 规则和所有门禁。</li>
+<li>不把历史测试数量当作当前质量结论。</li>
+<li>不把任务文档中的“已完成”直接写入简历。</li>
+<li>不把 17 个 MCP server 当作能力成熟度指标。</li>
+<li>不把 RAGForge 的大量 Ticket&#x2F;merge 流程用于一次性小任务。</li>
+<li>不把 量化策略项目 的收益目标、回测结果或真实采集数量包装成投资能力承诺。</li>
+<li>不复制项目源码、内部路径、运行数据或未经重新验证的量化数字到公开材料。</li>
+</ul>
+<h3 id="13-从项目代码中继续吸收的技术知识点"><a href="#13-从项目代码中继续吸收的技术知识点" class="headerlink" title="13. 从项目代码中继续吸收的技术知识点"></a>13. 从项目代码中继续吸收的技术知识点</h3><p>本节只解释当前源码中能定位到的实现，不把目标架构、任务计划或注释中的愿景当作已经落地的能力。代码位置用于复习和继续追问；其中一部分行为由本次定向单元测试重新验证，但没有据此声称完整链路已经运行通过。</p>
+<h4 id="13-1-RAGForge：加权-RRF-解决异构检索分数不可直接比较"><a href="#13-1-RAGForge：加权-RRF-解决异构检索分数不可直接比较" class="headerlink" title="13.1 RAGForge：加权 RRF 解决异构检索分数不可直接比较"></a>13.1 RAGForge：加权 RRF 解决异构检索分数不可直接比较</h4><p>代码位置：<code>backend/server/src/main/java/com/ragforge/server/retrieval/RrfMerger.java</code>。</p>
+<p>向量检索和 BM25 的原始分数含义不同：向量相似度可能是余弦值，BM25 是词频、逆文档频率和长度归一化后的相关性分数。直接把二者相加，会把不同量纲误当成同一尺度。</p>
+<p>RAGForge 使用加权 Reciprocal Rank Fusion（RRF），关注候选在各检索器中的名次，而不是直接比较原始分数：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">RRF(d) = Σ weight_i / (k + rank_i(d))<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>当前实现中的关键约束：</p>
+<ul>
+<li>Dense 与 BM25 分别贡献 <code>weight / (rrfK + rank)</code>；</li>
+<li>同一候选可以累加来自两条检索链的贡献；</li>
+<li>每个候选必须属于当前 <code>spaceId</code> 和 <code>indexVersionId</code>；</li>
+<li>同一子 Chunk 如果带着冲突的元数据出现，不能静默合并；</li>
+<li>最终按 RRF 分数降序，并使用 <code>childChunkId</code> 做确定性并列排序。</li>
+</ul>
+<p>这里值得吸收的不是 RRF 公式本身，而是三个工程点：异构分数先转为名次再融合；融合过程继续保留 Dense&#x2F;BM25 原始分数和名次；所有并列情况必须有稳定排序，否则同一输入的 Top K 可能漂移，进而影响引用、缓存和离线评测。</p>
+<p>面试追问可回答：RRF 的优势是无需先校准异构分数，代价是它主要利用排名信息，会丢失一部分绝对置信度差异；<code>k</code> 越大，头部名次差异被平滑得越明显，权重则控制不同召回器的贡献。</p>
+<h4 id="13-2-RAGForge：候选索引构建与线上发布必须分离"><a href="#13-2-RAGForge：候选索引构建与线上发布必须分离" class="headerlink" title="13.2 RAGForge：候选索引构建与线上发布必须分离"></a>13.2 RAGForge：候选索引构建与线上发布必须分离</h4><p>代码位置：<code>backend/server/src/main/java/com/ragforge/server/index/CandidateIndexService.java</code>。</p>
+<p>索引不是“写入向量库后立即可查”。当前代码把生命周期拆成候选构建、验证和激活：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">创建候选版本
+  → 写入独立 collection
+  → VALIDATING
+  → 校验点数、向量维度、孤儿数据、样例检索、空间过滤
+  → READY 或 FAILED
+  → READY 版本才允许切换 active pointer<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>每个 collection 名包含 <code>spaceId</code> 和 <code>indexVersionId</code>，写入前还会逐点检查空间、版本和向量维度。这样做的价值是：</p>
+<ul>
+<li>重建失败不会污染当前在线索引；</li>
+<li>可在发布前验证完整性和隔离性；</li>
+<li>发布动作只是切换活跃指针，回滚时可以重新指向旧版本；</li>
+<li>一次回答可以记录实际使用的索引版本，支持复现。</li>
+</ul>
+<p>这是一种通用的“候选制品—验证—发布”模式，也适用于规则、Prompt、模型、数据快照和配置版本。关键不是存在一个 <code>status</code> 字段，而是线上读取只能解析 active pointer，且 <code>FAILED</code> 版本不能被误发布。</p>
+<h4 id="13-3-RAGForge：Evidence-Bundle-把“检索到了什么”变成受约束事实对象"><a href="#13-3-RAGForge：Evidence-Bundle-把“检索到了什么”变成受约束事实对象" class="headerlink" title="13.3 RAGForge：Evidence Bundle 把“检索到了什么”变成受约束事实对象"></a>13.3 RAGForge：Evidence Bundle 把“检索到了什么”变成受约束事实对象</h4><p>代码位置：</p>
+<ul>
+<li><code>backend/server/src/main/java/com/ragforge/server/retrieval/EvidenceBundle.java</code></li>
+<li><code>backend/server/src/main/java/com/ragforge/server/retrieval/CitationValidator.java</code></li>
+</ul>
+<p><code>EvidenceBundle</code> 不只保存一段文本，还保存：</p>
+<ul>
+<li><code>spaceId</code>、<code>indexVersionId</code>；</li>
+<li><code>documentRevisionId</code>、父&#x2F;子 Chunk ID；</li>
+<li>内容引用和文本 SHA-256；</li>
+<li>标题路径、Token&#x2F;字符范围，以及页、表、行、单元格等锚点；</li>
+<li>Dense、BM25、RRF、Rerank 分数；</li>
+<li>纳入证据的理由。</li>
+</ul>
+<p>构造时会拒绝空身份、非法锚点、非有限分数、跨空间&#x2F;跨索引证据和重复证据。正常回答必须有证据；如果没有足够证据，则应进入 <code>abstained</code>，并给出拒答原因。</p>
+<p><code>CitationValidator</code> 进一步形成服务端引用白名单：模型不能自行提供文件名、URL 或引用文字，最终 Citation 只能由 Bundle 中已有 evidence ID 投影出来，同时带回文档修订、Chunk、索引版本、Profile、内容哈希和锚点。</p>
+<p>这解决了三个不同问题：</p>
+<ol>
+<li><strong>真实性</strong>：引用对象必须真实存在于本次检索结果；</li>
+<li><strong>可定位性</strong>：能够回到具体版本和位置，而不是只显示一个看似可信的文件名；</li>
+<li><strong>防越权</strong>：当前空间的回答不能引用其他空间的证据。</li>
+</ol>
+<p>需要注意：服务端白名单能防止“引用一个根本没检索到的对象”，但不能自动证明原文正确，也不能保证模型对原文的推理正确。内容质量仍需数据治理和答案评测。</p>
+<h4 id="13-4-RAGForge：Checkpoint-是成功边界，不是进度显示"><a href="#13-4-RAGForge：Checkpoint-是成功边界，不是进度显示" class="headerlink" title="13.4 RAGForge：Checkpoint 是成功边界，不是进度显示"></a>13.4 RAGForge：Checkpoint 是成功边界，不是进度显示</h4><p>测试位置：<code>backend/ingestion-worker/src/test/java/com/ragforge/ingestion/connector/CheckpointFailureBoundaryTest.java</code>。</p>
+<p>增量采集最危险的错误不是任务失败，而是任务失败后仍推进 Checkpoint。这样下一轮会从错误的新位置继续，导致一段数据永久漏采。</p>
+<p>当前测试明确覆盖：解析失败、OCR 不可用、对象存储失败等情况下，不得推进来源 Checkpoint。由此可以抽象出提交顺序：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">读取旧 checkpoint
+  → 拉取/解析/OCR
+  → 保存原始与派生制品
+  → 完成必要校验
+  → 最后提交新 checkpoint<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>Checkpoint 因此类似消费位点或数据库提交点：只有位点之前的副作用已经可靠落地，才能向前移动。界面上的“处理到 80%”可以是暂态信息，Checkpoint 则必须代表可恢复的事实。</p>
+<h4 id="13-5-RAGForge：幂等键要覆盖业务步骤，而不只是消息-ID"><a href="#13-5-RAGForge：幂等键要覆盖业务步骤，而不只是消息-ID" class="headerlink" title="13.5 RAGForge：幂等键要覆盖业务步骤，而不只是消息 ID"></a>13.5 RAGForge：幂等键要覆盖业务步骤，而不只是消息 ID</h4><p>代码位置：<code>backend/ingestion-worker/src/main/java/com/ragforge/ingestion/messaging/JdbcIngestionIdempotencyStore.java</code>。</p>
+<p>当前幂等身份由以下字段共同构成：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">(space_id, job_id, attempt_id, step_name, idempotency_key)<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>执行流程是：对组合身份取 PostgreSQL 事务级 advisory lock，查询是否已处理；未处理时执行业务副作用，再写入幂等记录；唯一冲突作为最后一道并发保护。</p>
+<p>这个设计比只用消息 ID 更精确：同一 Job 的不同 Attempt、不同 Step 可以独立重放；同时又能阻止同一步骤在同一次尝试中重复执行。它也揭示一个重要边界：幂等存储和副作用如果不在同一事务或同一原子协议里，仍可能出现“副作用成功、幂等记录失败”，所以要根据副作用类型选择数据库事务、Outbox、幂等外部 API 或补偿机制。</p>
+<h4 id="13-6-RAGForge：Transactional-Outbox-连接数据库提交与消息发布"><a href="#13-6-RAGForge：Transactional-Outbox-连接数据库提交与消息发布" class="headerlink" title="13.6 RAGForge：Transactional Outbox 连接数据库提交与消息发布"></a>13.6 RAGForge：Transactional Outbox 连接数据库提交与消息发布</h4><p>代码位置：<code>backend/server/src/main/java/com/ragforge/server/audit/OutboxRelayService.java</code>。</p>
+<p>数据库写入成功、RabbitMQ 发布失败是典型的双写问题。当前 Relay 从 Outbox 表领取待发送事件，使用：</p>
+<ul>
+<li><code>FOR UPDATE SKIP LOCKED</code> 支持多个 Relay 并发领取而不重复阻塞；</li>
+<li>RabbitMQ publisher confirm 检查 Broker ACK；</li>
+<li>returned-message 检查消息是否没有绑定队列；</li>
+<li>失败次数、下一次重试时间、指数退避和确定性 jitter；</li>
+<li>达到最大尝试次数后进入 dead letter；</li>
+<li>记录错误前对疑似敏感内容做收敛处理。</li>
+</ul>
+<p>只有收到 Broker 确认且消息没有被退回，才标记 <code>published_at</code>。这个模式保证的是“数据库事件最终尝试发布”，通常仍是至少一次投递，不等于端到端恰好一次。消费者仍必须幂等，死信也必须有观察、处置和重放流程。</p>
+<h4 id="13-7-RAGForge：数据出境控制应在-Provider-路由层失败关闭"><a href="#13-7-RAGForge：数据出境控制应在-Provider-路由层失败关闭" class="headerlink" title="13.7 RAGForge：数据出境控制应在 Provider 路由层失败关闭"></a>13.7 RAGForge：数据出境控制应在 Provider 路由层失败关闭</h4><p>代码位置：<code>backend/server/src/main/java/com/ragforge/server/provider/adapter/EgressPolicy.java</code>。</p>
+<p>当前策略会验证 Provider Connection 与请求的 <code>spaceId</code> 一致；当决策为 <code>LOCAL_ONLY</code> 时，Cloud 类型连接或候选路由会被拒绝。这个位置比在 UI 上放一个“仅本地”开关更可靠，因为真正发出请求前仍要通过策略。</p>
+<p>可以抽象为：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">业务意图
+  → 数据分类与空间策略
+  → 得到 LOCAL_ONLY / 可出境决策
+  → 过滤候选 Provider
+  → 选择路由并记录实际结果<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>策略需要同时验证“配置允许什么”和“运行时实际选了什么”。只记录用户勾选项而不记录最终 Provider，审计仍然不完整。</p>
+<h4 id="13-8-量化策略项目：PIT-的核心是“当时可见”，不是“数据属于哪个期间”"><a href="#13-8-量化策略项目：PIT-的核心是“当时可见”，不是“数据属于哪个期间”" class="headerlink" title="13.8 量化策略项目：PIT 的核心是“当时可见”，不是“数据属于哪个期间”"></a>13.8 量化策略项目：PIT 的核心是“当时可见”，不是“数据属于哪个期间”</h4><p>代码位置：</p>
+<ul>
+<li><code>strategies/data_pipeline/financial_pit.py</code></li>
+<li><code>strategies/data_pipeline/index_membership.py</code></li>
+<li><code>strategies/factors/lookahead.py</code></li>
+</ul>
+<p>财报的 <code>report_period</code> 表示数据描述的会计期间，<code>available_at</code> 表示市场何时能够看到它。2025 年年报即使属于 2025 年，也不能被 2025 年末的回测使用，如果它在 2026 年才公告。</p>
+<p>当前财务数据处理先规范化公告时间，再按 <code>available_at &lt;= as_of</code> 过滤，然后在每只证券内选择当时最新可见的报告期。代码特别区分：</p>
+<ul>
+<li>来源提供真实公告时间；</li>
+<li>来源缺少公告时间时是否允许用观察时间回退；</li>
+<li>回退来源要被显式标记，不能伪装成真实公告时间。</li>
+</ul>
+<p>指数成分同样不能拿今天的成分股列表回放历史。当前实现同时检查 <code>effective_date/end_date</code> 与 <code>publication_time/observed_at</code>：一条成员记录既要在目标日期有效，也必须在当时已经可见。</p>
+<p><code>lookahead.py</code> 又增加两类基础防线：</p>
+<ul>
+<li>因子定义不能包含明显表示未来标签的输入，如 <code>future</code>、<code>forward</code>、<code>target</code>、<code>next_</code>、<code>lead_</code>；</li>
+<li>正式输入记录不能出现带上述未来含义的字段名，且记录的 <code>date</code> 不能晚于当前 <code>as_of</code>。</li>
+</ul>
+<p>字符串规则只能发现明显错误，不能替代经济含义审查。例如经过错误回填的数据列可能没有任何 <code>future</code> 字样。因此正确做法是“字段语义、时点字段、数据切片测试、训练&#x2F;测试时间切分”共同防前视偏差。</p>
+<h4 id="13-9-量化策略项目：Dataset-Gate-将“采集成功”与“可正式研究”分开"><a href="#13-9-量化策略项目：Dataset-Gate-将“采集成功”与“可正式研究”分开" class="headerlink" title="13.9 量化策略项目：Dataset Gate 将“采集成功”与“可正式研究”分开"></a>13.9 量化策略项目：Dataset Gate 将“采集成功”与“可正式研究”分开</h4><p>代码位置：<code>strategies/data_pipeline/dataset_gate.py</code>。</p>
+<p>当前 Gate 为不同非市场数据集声明版本化策略，包括主键、PIT 字段、事件日期、最小覆盖量、最大陈旧天数和 freshness 语义。输出不是一个布尔值，而是：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">passed  → eligible_for_formal_use = true
+warned  → 数据存在，但不能进入正式快照
+blocked → 存在关键错误，不能使用<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>会阻断的情况包括采集失败&#x2F;缺失、公告日期无法解析、PIT 日期晚于观察时刻、无法追溯来源，以及高严重度行级质量问题。空数据、partial、覆盖不足和陈旧则形成 warning。判定结果还包含原因、指标和内容哈希。</p>
+<p>这里最重要的建模思想是：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">任务执行状态 ≠ 数据质量状态 ≠ 正式使用资格<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>一个任务可以正常退出，但产出仍然覆盖不足；一个数据集可以有很多行，但只要越过公告边界就不能用于正式研究。下游快照必须只信任 <code>eligible_for_formal_use</code>，而不是自己猜测什么叫“差不多可用”。</p>
+<h4 id="13-10-量化策略项目：规范输入指纹让实验去重与复现有共同身份"><a href="#13-10-量化策略项目：规范输入指纹让实验去重与复现有共同身份" class="headerlink" title="13.10 量化策略项目：规范输入指纹让实验去重与复现有共同身份"></a>13.10 量化策略项目：规范输入指纹让实验去重与复现有共同身份</h4><p>代码位置：<code>strategies/research/experiment.py</code> 的 <code>RunInputFingerprint</code>。</p>
+<p>输入指纹由策略内容哈希、数据快照哈希、股票池快照哈希、训练&#x2F;验证&#x2F;测试区间、运行参数、代码版本和随机种子组成。序列化时固定 JSON 键顺序和分隔符，忽略值为 <code>None</code> 的字段，再计算 SHA-256。</p>
+<p>这比只记录一个 Git SHA 更完整：同一代码在不同数据、股票池、参数或随机种子下会产生不同实验身份；同样输入重复运行则可以识别为相同实验条件。</p>
+<p>但指纹能证明的是“声明的输入相同”，不能自动证明运行环境完全相同。若依赖库、底层计算实现、时区、硬件或外部服务会影响结果，还需要锁定依赖、容器镜像或环境清单，并保存关键输出制品的哈希。</p>
+<h4 id="13-11-量化策略项目：风控裁剪必须留下逐步决策轨迹"><a href="#13-11-量化策略项目：风控裁剪必须留下逐步决策轨迹" class="headerlink" title="13.11 量化策略项目：风控裁剪必须留下逐步决策轨迹"></a>13.11 量化策略项目：风控裁剪必须留下逐步决策轨迹</h4><p>代码位置：<code>strategies/portfolio/risk.py</code> 的 <code>StructuredRiskClipper</code>。</p>
+<p>当前实现按稳定顺序处理：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">原始权重
+  → 单票最大权重
+  → 行业最大权重
+  → 组合总敞口
+  → approved / clipped / rejected<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>每一步都保存 before&#x2F;after、发生变化的证券、规则 ID、规则版本和原因；步骤之间必须形成连续链，最后一步必须等于最终权重。如果启用了行业约束但某只持仓缺少行业分类，则不是跳过该证券，而是拒绝整个结果。</p>
+<p>这体现了“风控不是最终数字，而是一条可解释的状态转换”。只保存最终权重，会丢失这些信息：原始模型想配多少、哪条规则改变了它、规则版本是什么、为何拒绝。对于需要复核和回放的系统，决策轨迹与最终值同等重要。</p>
+<h4 id="13-12-量化策略项目：A-股模拟撮合要遵守因果顺序和市场约束"><a href="#13-12-量化策略项目：A-股模拟撮合要遵守因果顺序和市场约束" class="headerlink" title="13.12 量化策略项目：A 股模拟撮合要遵守因果顺序和市场约束"></a>13.12 量化策略项目：A 股模拟撮合要遵守因果顺序和市场约束</h4><p>代码位置：<code>strategies/paper_trading/advance.py</code>。</p>
+<p>当前逐日推进采用固定、可重放的顺序，先卖后买，使卖出回款可以参与当日调仓。每个订单即使被阻断，也会生成 <code>PaperExecution</code>，而不是从结果中消失。</p>
+<p>撮合显式处理：</p>
+<ul>
+<li>非交易日、账户暂停&#x2F;停止、市场数据质量阻断；</li>
+<li>行情缺失、零成交量、停牌、不可买&#x2F;不可卖；</li>
+<li>涨停买不进、跌停卖不出；</li>
+<li>滑点后价格不能穿过涨跌停边界；</li>
+<li>市场容量导致部分成交；</li>
+<li>买入数量按一手股数向下取整；</li>
+<li>现金不足时按一手递减到可支付数量；</li>
+<li>佣金最低收费和卖出印花税；</li>
+<li>T+1 下当日新买股份不能立即卖出；</li>
+<li>成交和执行 ID 由 Run、Order、交易日稳定生成。</li>
+</ul>
+<p>这里的核心是按业务因果顺序更新现金和持仓。若先汇总目标再一次性覆盖账户，会掩盖现金不足、卖出受限、部分成交和费用影响。模拟交易也不等于真实交易所撮合：当前代码属于日级、规则化近似，不能据此宣称具备真实盘口、排队优先级或券商成交能力。</p>
+<h4 id="13-13-量化策略项目：任务系统要区分可重试故障和业务终态"><a href="#13-13-量化策略项目：任务系统要区分可重试故障和业务终态" class="headerlink" title="13.13 量化策略项目：任务系统要区分可重试故障和业务终态"></a>13.13 量化策略项目：任务系统要区分可重试故障和业务终态</h4><p>代码位置：<code>strategies/task_queue/worker.py</code>。</p>
+<p>Worker 领取 Redis 任务后，不是对所有异常统一重试：未知任务类型直接失败；业务异常经过 <code>classify_failure</code> 后得到类别、是否可重试、终态和退避时间；达到最大尝试次数后停止重试。单个 Handler 崩溃只应终止当前任务，不能使 Worker 进程退出。</p>
+<p>对于采集计划，PostgreSQL 保存较持久的 Run 状态，Redis 保留队列运行记录。代码还处理：</p>
+<ul>
+<li>已完成&#x2F;partial&#x2F;blocked&#x2F;cancelled 的重复 Run 直接去重；</li>
+<li>同一计划正在运行时拒绝再次启动；</li>
+<li>Handler 返回特定退出码时落为 <code>PARTIAL</code>；</li>
+<li>写入持久审计失败时，不把 Redis 中可恢复的任务事实一起抹掉；</li>
+<li>Worker 和任务执行期间发送 heartbeat。</li>
+</ul>
+<p>可迁移原则是：瞬时网络错误可以重试，未来数据泄漏、非法参数、未知任务类型等确定性业务错误重试多少次也不会成功。重试策略必须由错误语义决定，而不是由 <code>except Exception</code> 决定。</p>
+<h4 id="13-14-量化策略项目：AI-Reader-用有界投影代替数据库自由查询"><a href="#13-14-量化策略项目：AI-Reader-用有界投影代替数据库自由查询" class="headerlink" title="13.14 量化策略项目：AI Reader 用有界投影代替数据库自由查询"></a>13.14 量化策略项目：AI Reader 用有界投影代替数据库自由查询</h4><p>代码位置：<code>apps/backend/services/_ai/reader.py</code>。</p>
+<p><code>QuantResearchReader</code> 只允许读取预定义对象类型和字段集合，并限制：引用数量、字段数量、嵌套深度、单对象字节数和总字节数。读取结果带对象类型、对象 ID、<code>as_of</code>、内容哈希和有界字段投影；类本身没有持久化或修改 API。</p>
+<p>这比“给 Agent 一个只读数据库账号”更严格：即使 SQL 权限只读，Agent 仍可能读取过量数据、拼错口径或把不该进入 Prompt 的字段带出去。有界 Reader 把允许读取的业务对象定义成应用层契约。</p>
+<p><code>ModelOutputValidator</code> 又对模型结果做反向校验：</p>
+<ul>
+<li>事实引用的 object ID&#x2F;content hash 必须来自本次 Reader 证据；</li>
+<li>数值必须能在证据中找到，否则标为 unverified；</li>
+<li>超出研究范围的动作在严格模式下直接拒绝；</li>
+<li>非严格模式也会把越权动作改为 <code>NO_ACTION</code> 并标记 blocked；</li>
+<li>AI 选择结果强制标记为 research draft，不能直接晋升正式目标组合或推进模拟交易。</li>
+</ul>
+<p>这里仍有一个边界：按字符串匹配数值只能形成基础防线，不能证明数值上下文和单位一致。更强的实现应让事实声明携带字段路径、单位和证据引用，而不是只验证“这个数字曾在材料中出现”。</p>
+<h4 id="13-15-量化策略项目：运行制品也需要供应链与灾备验证"><a href="#13-15-量化策略项目：运行制品也需要供应链与灾备验证" class="headerlink" title="13.15 量化策略项目：运行制品也需要供应链与灾备验证"></a>13.15 量化策略项目：运行制品也需要供应链与灾备验证</h4><p>代码位置：</p>
+<ul>
+<li><code>scripts/app/image_source_fingerprint.py</code></li>
+<li><code>scripts/database/backup_restore_drill.py</code></li>
+</ul>
+<p>镜像来源指纹对选定构建输入做稳定 SHA-256，并写入&#x2F;读取镜像 Label。它解决“镜像标签没变，但源码已经变了”或“当前运行容器究竟对应哪组输入”的追踪问题。指纹必须覆盖真正影响构建的文件，同时排除缓存、运行目录等非输入噪声。</p>
+<p>备份脚本不是只检查 <code>pg_dump</code> 成功，而是为备份生成 SHA-256；恢复前重新校验哈希、检查 <code>pg_restore --list</code>，再恢复到明确指定的验证数据库，并检查数据库身份和迁移版本。真正的备份能力由“能否恢复并验证”证明，而不是由“有一个备份文件”证明。</p>
+<h4 id="13-16-两个项目共同形成的技术模型"><a href="#13-16-两个项目共同形成的技术模型" class="headerlink" title="13.16 两个项目共同形成的技术模型"></a>13.16 两个项目共同形成的技术模型</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">技术问题</th>
+<th align="left">RAGForge 的做法</th>
+<th align="left">量化策略项目 的做法</th>
+<th align="left">可迁移结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">版本漂移</td>
+<td align="left">Index&#x2F;Profile&#x2F;Prompt&#x2F;执行快照</td>
+<td align="left">数据&#x2F;股票池&#x2F;策略&#x2F;代码&#x2F;随机种子指纹</td>
+<td align="left">输出必须绑定实际运行版本</td>
+</tr>
+<tr>
+<td align="left">不可信输入</td>
+<td align="left">Evidence Bundle、Citation 白名单</td>
+<td align="left">Dataset Gate、PIT、Look-ahead Gate</td>
+<td align="left">先形成合格事实，再允许下游使用</td>
+</tr>
+<tr>
+<td align="left">重复执行</td>
+<td align="left">Step 级幂等、消费者幂等</td>
+<td align="left">稳定 Run&#x2F;Fill 身份、任务去重</td>
+<td align="left">幂等身份应贴近业务副作用</td>
+</tr>
+<tr>
+<td align="left">外部依赖失败</td>
+<td align="left">Outbox 重试、死信、拒答</td>
+<td align="left">partial&#x2F;warned&#x2F;blocked、失败分类</td>
+<td align="left">失败必须进入正式状态模型</td>
+</tr>
+<tr>
+<td align="left">AI 越权</td>
+<td align="left">检索证据和出境策略约束</td>
+<td align="left">Reader 白名单、输出验证、research-only</td>
+<td align="left">AI 只能操作受控对象和受控动作</td>
+</tr>
+<tr>
+<td align="left">发布安全</td>
+<td align="left">候选索引验证后切 active pointer</td>
+<td align="left">合格快照与正式研究资格</td>
+<td align="left">构建、验证、发布要分阶段</td>
+</tr>
+<tr>
+<td align="left">可审计决策</td>
+<td align="left">检索分数、证据锚点、运行快照</td>
+<td align="left">风控逐步裁剪、撮合执行事实</td>
+<td align="left">保存决策过程，不只保存最终值</td>
+</tr>
+</tbody></table></div>
+<p>把这些点用于面试时，建议按同一结构回答：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">业务风险是什么
+→ 我把它建模成什么不变量或状态
+→ 代码在哪一层强制执行
+→ 失败时返回什么
+→ 如何验证
+→ 该实现尚未覆盖什么<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>这种表达比罗列“用过 RabbitMQ、Redis、RAG、Agent”更能说明真实工程能力，也能主动约束项目边界，避免把局部实现讲成生产级完整平台。</p>
+<h4 id="13-17-本次技术点验证记录"><a href="#13-17-本次技术点验证记录" class="headerlink" title="13.17 本次技术点验证记录"></a>13.17 本次技术点验证记录</h4><p>为避免只根据类名和注释推断，本次在源码审阅后补跑了与上述内容直接相关的测试：</p>
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">仓库</th>
+<th align="left">验证范围</th>
+<th align="left">结果</th>
+<th align="left">边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">RAGForge Server</td>
+<td align="left"><code>RrfMergerTest</code>、<code>CandidateIndexServiceTest</code>、<code>RetrievalServiceTest</code>、<code>OutboxRelayServiceTest</code></td>
+<td align="left">16 项通过，0 failure&#x2F;error&#x2F;skipped</td>
+<td align="left">未运行 Qdrant、PostgreSQL、RabbitMQ、真实模型等集成链路</td>
+</tr>
+<tr>
+<td align="left">RAGForge Worker</td>
+<td align="left"><code>CheckpointFailureBoundaryTest</code></td>
+<td align="left">3 项通过，0 failure&#x2F;error&#x2F;skipped</td>
+<td align="left">未运行依赖 Testcontainers 的幂等并发集成测试</td>
+</tr>
+<tr>
+<td align="left">量化策略项目</td>
+<td align="left">Dataset Gate、财务 PIT、指数成分、风控裁剪、Paper Advance、任务队列、AI Reader、备份恢复、镜像指纹等 10 个测试模块</td>
+<td align="left">143 项通过</td>
+<td align="left">未运行全量测试、真实行情采集、数据库和外部 AI 服务</td>
+</tr>
+</tbody></table></div>
+<p>RAGForge 第一次执行 Maven 时还暴露了环境选择问题：终端的 <code>java/javac</code> 是 Java 21，但 Maven 因进程 <code>JAVA_HOME</code> 指向 JDK 8 而误用 Java 8，导致 <code>--release 21</code> 和现代 Java 语法编译失败。将本次 Maven 进程显式切换到 <code>C:\Program Files\Java\jdk-21</code> 后，上述 19 项定向测试通过。因此原始错误属于构建运行时漂移，不应记成代码测试失败；同时也说明只执行 <code>java -version</code> 不足以证明 Maven 实际使用的 JDK，必须检查 <code>mvn -version</code>。</p>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>两个项目最宝贵的部分恰好来自问题暴露后的修正：RAGForge 从多文档、多角色和高上下文消耗中形成了压缩状态卡、边界 Ticket 与证据输出；量化策略项目 从完整架构想象转向 PIT、不可变快照、数据质量和 AI 只读。真正可迁移的不是某个框架，而是把“模型容易给出完整答案”的弱点转化为系统约束。</p>
+<p>以后评估一个 AI 项目，不先问用了多少模型、Agent 或 MCP，而先问：</p>
+<ol>
+<li>没有 AI 时，核心业务是否仍正确？</li>
+<li>模型引用的事实来自哪里，能否定位版本？</li>
+<li>哪些动作必须由确定性规则或人批准？</li>
+<li>失败、降级、部分成功有没有结构化状态？</li>
+<li>当前完成声明能否由代码、测试和运行证据共同支持？</li>
+<li>项目治理是否减少了返工，还是只增加了文档和上下文？</li>
+</ol>
+<p>这份复盘适合作为新 AI 项目的开工检查，也可用于自我介绍中的“AI 编程方法论”与项目追问准备。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/19/ragforge-stock-review/">https://mirror18.github.io/2026/09/19/ragforge-stock-review/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                                    <span class="chip bg-color">AI 编程</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98/">
+                                    <span class="chip bg-color">项目复盘</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B7%A5%E7%A8%8B%E6%B2%BB%E7%90%86/">
+                                    <span class="chip bg-color">工程治理</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/27/vibe-coding/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="Vibe Coding">
+                        
+                        <span class="card-title">Vibe Coding</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/Vibe-Coding/">
+                        <span class="chip bg-color">Vibe Coding</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%BA%BA%E6%9C%BA%E5%8D%8F%E4%BD%9C/">
+                        <span class="chip bg-color">人机协作</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/19/data-lake-governance/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="数据湖接入、治理与 API 服务开放">
+                        
+                        <span class="card-title">数据湖接入、治理与 API 服务开放</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Java-%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">Java 面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%95%B0%E6%8D%AE%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">数据工程</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

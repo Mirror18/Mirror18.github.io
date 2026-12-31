@@ -1,0 +1,2258 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="PostgreSQL 17、SQL 调优与 Doris 分析架构, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+PostgreSQL 负责事务、约束和高选择性查询；Doris 负责大规模扫描、聚合和交互式分析，二者通过数据同步与对账协作。
+SQL 调优必须从真实负载和执行计划出发，形成“定位—基线—根因—方案—副作用—复测”的闭环。
+Pos">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>PostgreSQL 17、SQL 调优与 Doris 分析架构 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-1.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">PostgreSQL 17、SQL 调优与 Doris 分析架构</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%80%A7%E8%83%BD/">
+                                <span class="chip bg-color">数据库性能</span>
+                            </a>
+                        
+                            <a href="/tags/OLTP-%E4%B8%8E-OLAP/">
+                                <span class="chip bg-color">OLTP 与 OLAP</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-19
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    11.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    43 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>PostgreSQL 负责事务、约束和高选择性查询；Doris 负责大规模扫描、聚合和交互式分析，二者通过数据同步与对账协作。</li>
+<li>SQL 调优必须从真实负载和执行计划出发，形成“定位—基线—根因—方案—副作用—复测”的闭环。</li>
+<li>PostgreSQL 17 的 <code>JSON_TABLE</code>、扩展后的 <code>MERGE</code>、VACUUM&#x2F;复制&#x2F;查询改进只在匹配业务问题时才有价值。</li>
+<li>Doris 表模型是数据语义契约：Duplicate、Unique、Aggregate 分别表达明细事件、当前状态和预聚合事实。</li>
+<li>百万级数据本身不是分库分表依据；访问模式、增长率、并发、SLA 和运维边界才是。</li>
+<li>Java 事务必须同时理解数据库事务、JDBC 连接、Spring 代理和 ORM&#x2F;Mapper；<code>@Transactional</code> 只定义边界，不替代约束、幂等、重试和跨系统一致性设计。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-OLTP-与-OLAP"><a href="#1-OLTP-与-OLAP" class="headerlink" title="1. OLTP 与 OLAP"></a>1. OLTP 与 OLAP</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">PostgreSQL&#x2F;OLTP</th>
+<th align="left">Doris&#x2F;OLAP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">主要目标</td>
+<td align="left">事务正确、点查、短更新</td>
+<td align="left">大扫描、聚合、报表</td>
+</tr>
+<tr>
+<td align="left">数据组织</td>
+<td align="left">行式、约束丰富</td>
+<td align="left">列式、MPP、分区分桶</td>
+</tr>
+<tr>
+<td align="left">查询形态</td>
+<td align="left">高选择性、短事务</td>
+<td align="left">多维分析、宽表、JOIN&#x2F;聚合</td>
+</tr>
+<tr>
+<td align="left">一致性</td>
+<td align="left">强事务与约束</td>
+<td align="left">按导入、模型和刷新策略</td>
+</tr>
+<tr>
+<td align="left">数据延迟</td>
+<td align="left">实时写入</td>
+<td align="left">实时&#x2F;准实时&#x2F;批量同步</td>
+</tr>
+</tbody></table></div>
+<p>常见架构：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">业务请求 → PostgreSQL（事实来源）
+                 │ CDC / Outbox / 批量
+                 ▼
+             数据处理与校验
+                 ▼
+               Doris → 报表、分析、检索聚合<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>必须定义同步延迟、重复、乱序、删除、Schema 演进、失败重放和两端对账。</p>
+<h3 id="2-PostgreSQL-17-值得关注的能力"><a href="#2-PostgreSQL-17-值得关注的能力" class="headerlink" title="2. PostgreSQL 17 值得关注的能力"></a>2. PostgreSQL 17 值得关注的能力</h3><h4 id="2-1-SQL-JSON"><a href="#2-1-SQL-JSON" class="headerlink" title="2.1 SQL&#x2F;JSON"></a>2.1 SQL&#x2F;JSON</h4><p>PostgreSQL 17 增加 <code>JSON_TABLE</code>，可把 JSON 数据投影为关系行列，并可在 <code>SELECT</code>、<code>UPDATE</code>、<code>DELETE</code> 或 <code>MERGE</code> 的数据源中使用。</p>
+<p>适用场景：</p>
+<ul>
+<li>导入外部半结构化数据并进行关系化校验。</li>
+<li>将稳定 JSON 数组投影后 JOIN。</li>
+<li>迁移期间解析历史扩展字段。</li>
+</ul>
+<p>它不能自动解决 JSONB 建模问题。高频过滤、唯一约束、外键和统计分析字段通常仍应关系化。</p>
+<h4 id="2-2-MERGE"><a href="#2-2-MERGE" class="headerlink" title="2.2 MERGE"></a>2.2 MERGE</h4><p>PG17 的 <code>MERGE</code> 支持更完整的匹配分支和 <code>RETURNING</code>。它适合同步&#x2F;归并，但仍需关注：</p>
+<ul>
+<li>源数据是否对目标键唯一。</li>
+<li>并发修改与事务隔离。</li>
+<li>大批次的锁、WAL 和失败恢复。</li>
+<li>幂等键和业务审计。</li>
+</ul>
+<h4 id="2-3-运维与性能"><a href="#2-3-运维与性能" class="headerlink" title="2.3 运维与性能"></a>2.3 运维与性能</h4><p>PG17 包含 VACUUM 内存管理、顺序读取、高并发写、部分索引访问、逻辑复制和 COPY 等改进。升级前必须用真实负载验证扩展兼容、执行计划、复制、备份恢复和回滚，不能只看发布说明。</p>
+<h3 id="3-数据建模"><a href="#3-数据建模" class="headerlink" title="3. 数据建模"></a>3. 数据建模</h3><h4 id="3-1-主键"><a href="#3-1-主键" class="headerlink" title="3.1 主键"></a>3.1 主键</h4><p>主键需要在唯一性、写入局部性、跨节点生成和索引体积间取舍。</p>
+<ul>
+<li>数据库序列：紧凑高效，但跨系统合并需规划。</li>
+<li>UUID：全局方便，随机版本可能导致索引局部性较差。</li>
+<li>时间有序 ID：兼顾分布式生成和局部性，但需处理时钟、泄露趋势和实现复杂度。</li>
+</ul>
+<p>业务唯一性仍应有独立唯一约束，不能只依赖技术主键。</p>
+<h4 id="3-2-JSONB、EAV-与关系列"><a href="#3-2-JSONB、EAV-与关系列" class="headerlink" title="3.2 JSONB、EAV 与关系列"></a>3.2 JSONB、EAV 与关系列</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">方案</th>
+<th align="left">优势</th>
+<th align="left">风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">关系列</td>
+<td align="left">类型、约束、统计和 SQL 最强</td>
+<td align="left">变化频繁时 DDL 多</td>
+</tr>
+<tr>
+<td align="left">JSONB</td>
+<td align="left">灵活、整块读写方便</td>
+<td align="left">约束弱、索引&#x2F;更新成本需评估</td>
+</tr>
+<tr>
+<td align="left">EAV</td>
+<td align="left">字段极动态、稀疏</td>
+<td align="left">JOIN 多、类型和约束复杂</td>
+</tr>
+<tr>
+<td align="left">混合</td>
+<td align="left">固定字段关系化，扩展字段独立</td>
+<td align="left">需要 Schema 版本和查询翻译</td>
+</tr>
+</tbody></table></div>
+<p>决策依据是字段变化频率、过滤&#x2F;聚合模式、稀疏度、约束、审计粒度与导出需求。</p>
+<h4 id="3-3-分区"><a href="#3-3-分区" class="headerlink" title="3.3 分区"></a>3.3 分区</h4><p>分区用于管理与裁剪，不是“表大就分”。适合：</p>
+<ul>
+<li>查询经常带分区键。</li>
+<li>数据有自然生命周期和归档&#x2F;删除边界。</li>
+<li>单分区大小和数量可控。</li>
+</ul>
+<p>风险包括分区过多、跨分区唯一性、错误参数无法裁剪、迁移复杂和计划时间增加。</p>
+<h3 id="4-索引"><a href="#4-索引" class="headerlink" title="4. 索引"></a>4. 索引</h3><h4 id="4-1-B-tree"><a href="#4-1-B-tree" class="headerlink" title="4.1 B-tree"></a>4.1 B-tree</h4><p>适合等值、范围、排序和前缀。联合索引列顺序由常用等值条件、范围、排序和选择性共同决定，不能机械地说“高选择性放第一”。</p>
+<h4 id="4-2-GIN"><a href="#4-2-GIN" class="headerlink" title="4.2 GIN"></a>4.2 GIN</h4><p>适合数组、全文和 JSONB 包含类查询。读取能力强，但写入、存储和维护成本较高。</p>
+<h4 id="4-3-BRIN"><a href="#4-3-BRIN" class="headerlink" title="4.3 BRIN"></a>4.3 BRIN</h4><p>适合超大、物理顺序与值相关的数据，例如按时间追加。索引很小，但只定位块范围，不能替代高选择性 B-tree。</p>
+<h4 id="4-4-部分索引与表达式索引"><a href="#4-4-部分索引与表达式索引" class="headerlink" title="4.4 部分索引与表达式索引"></a>4.4 部分索引与表达式索引</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> <span class="token keyword">INDEX</span> idx_claim_open_updated
+<span class="token keyword">ON</span> claim <span class="token punctuation">(</span>tenant_id<span class="token punctuation">,</span> updated_at <span class="token keyword">DESC</span><span class="token punctuation">,</span> id <span class="token keyword">DESC</span><span class="token punctuation">)</span>
+<span class="token keyword">WHERE</span> <span class="token keyword">status</span> <span class="token operator">IN</span> <span class="token punctuation">(</span><span class="token string">'OPEN'</span><span class="token punctuation">,</span> <span class="token string">'REVIEWING'</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>只有查询条件能证明满足谓词时，优化器才可能使用部分索引。表达式索引要求查询表达式与索引定义匹配。</p>
+<h3 id="5-EXPLAIN-调优闭环"><a href="#5-EXPLAIN-调优闭环" class="headerlink" title="5. EXPLAIN 调优闭环"></a>5. EXPLAIN 调优闭环</h3><p>推荐：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">EXPLAIN</span> <span class="token punctuation">(</span><span class="token keyword">ANALYZE</span><span class="token punctuation">,</span> BUFFERS<span class="token punctuation">,</span> WAL<span class="token punctuation">,</span> SETTINGS<span class="token punctuation">)</span>
+<span class="token keyword">SELECT</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>对会修改数据的语句，<code>ANALYZE</code> 会真实执行，应在安全事务&#x2F;测试数据上使用并妥善回滚。</p>
+<p>阅读顺序：</p>
+<ol>
+<li>实际总耗时、返回行数和循环次数。</li>
+<li>估算行数与实际行数偏差。</li>
+<li>Seq Scan、Index Scan、Bitmap Scan 的访问量。</li>
+<li>Nested Loop、Hash Join、Merge Join 的输入规模。</li>
+<li>Sort 是否落盘、聚合是否溢出。</li>
+<li>shared hit&#x2F;read&#x2F;dirtied、WAL、临时块。</li>
+<li>过滤掉多少行、是否回表过多。</li>
+</ol>
+<p>不要只盯 cost；cost 是规划器内部估算，不是毫秒。</p>
+<h3 id="6-常见慢-SQL-根因"><a href="#6-常见慢-SQL-根因" class="headerlink" title="6. 常见慢 SQL 根因"></a>6. 常见慢 SQL 根因</h3><ul>
+<li>查询返回太多行或字段。</li>
+<li>统计信息过期或列相关性未表达。</li>
+<li>隐式转换、函数包裹导致索引路径不可用。</li>
+<li>联合索引列顺序不匹配过滤与排序。</li>
+<li>N+1 或循环逐条查询。</li>
+<li>大 offset 深分页。</li>
+<li>大事务、锁等待或连接池排队。</li>
+<li>数据倾斜导致并行和 JOIN 估算错误。</li>
+<li>ORM 生成了意外 JOIN、重复行或过度抓取。</li>
+</ul>
+<h3 id="7-深分页"><a href="#7-深分页" class="headerlink" title="7. 深分页"></a>7. 深分页</h3><p>稳定游标示例：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> id<span class="token punctuation">,</span> policy_no<span class="token punctuation">,</span> <span class="token keyword">status</span><span class="token punctuation">,</span> effective_at
+<span class="token keyword">FROM</span> policy
+<span class="token keyword">WHERE</span> tenant_id <span class="token operator">=</span> :tenantId
+  <span class="token operator">AND</span> <span class="token punctuation">(</span>effective_at<span class="token punctuation">,</span> id<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token punctuation">(</span>:lastTime<span class="token punctuation">,</span> :lastId<span class="token punctuation">)</span>
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> effective_at <span class="token keyword">DESC</span><span class="token punctuation">,</span> id <span class="token keyword">DESC</span>
+<span class="token keyword">LIMIT</span> :size<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>对应索引通常以 tenant、排序字段和稳定 ID 组合。游标要编码查询条件版本，避免条件变化后错页。</p>
+<h3 id="8-并发更新"><a href="#8-并发更新" class="headerlink" title="8. 并发更新"></a>8. 并发更新</h3><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">UPDATE</span> stock
+<span class="token keyword">SET</span> available <span class="token operator">=</span> available <span class="token operator">-</span> :quantity<span class="token punctuation">,</span>
+    version <span class="token operator">=</span> version <span class="token operator">+</span> <span class="token number">1</span>
+<span class="token keyword">WHERE</span> sku_id <span class="token operator">=</span> :skuId
+  <span class="token operator">AND</span> available <span class="token operator">>=</span> :quantity
+  <span class="token operator">AND</span> version <span class="token operator">=</span> :version<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>用受影响行数判定成功。业务请求还需唯一幂等键和流水记录；不要把 Redis 锁作为数据库约束替代品。</p>
+<h3 id="9-MVCC、VACUUM-与长事务"><a href="#9-MVCC、VACUUM-与长事务" class="headerlink" title="9. MVCC、VACUUM 与长事务"></a>9. MVCC、VACUUM 与长事务</h3><p>PostgreSQL 更新会产生新行版本，旧版本在不再被快照需要后由 VACUUM 回收。长事务会阻止清理，造成表&#x2F;索引膨胀、事务 ID 压力和复制延迟。</p>
+<p>监控：</p>
+<ul>
+<li>长时间活动或 idle in transaction 会话。</li>
+<li>dead&#x2F;live tuples 与表膨胀。</li>
+<li>autovacuum 进度和延迟。</li>
+<li>锁等待、复制槽保留和 WAL 增长。</li>
+</ul>
+<h3 id="10-Doris-架构概念"><a href="#10-Doris-架构概念" class="headerlink" title="10. Doris 架构概念"></a>10. Doris 架构概念</h3><p>Doris 通过 Frontend 负责元数据、规划和协调，Backend 承担存储与并行执行。关键设计不是“把数据导进去”，而是：</p>
+<ul>
+<li>表模型表达什么语义。</li>
+<li>分区如何做生命周期和裁剪。</li>
+<li>分桶如何分布数据与并行。</li>
+<li>排序键如何服务过滤和压缩。</li>
+<li>导入如何保证幂等、质量与可回放。</li>
+</ul>
+<h3 id="11-Doris-表模型"><a href="#11-Doris-表模型" class="headerlink" title="11. Doris 表模型"></a>11. Doris 表模型</h3><h4 id="Duplicate-Key"><a href="#Duplicate-Key" class="headerlink" title="Duplicate Key"></a>Duplicate Key</h4><p>保留每条明细，适合日志、行为和不可变事件。相同 key 不会自动合并。</p>
+<h4 id="Unique-Key"><a href="#Unique-Key" class="headerlink" title="Unique Key"></a>Unique Key</h4><p>每个 key 表达最新状态，适合 CDC 当前快照和可更新维度。需要理解 Merge-on-Write 及写入成本。</p>
+<h4 id="Aggregate-Key"><a href="#Aggregate-Key" class="headerlink" title="Aggregate Key"></a>Aggregate Key</h4><p>相同 key 按 SUM、MAX、MIN、REPLACE 等规则聚合，适合预聚合指标。它改变数据语义，不适合需要完整原始明细的场景。</p>
+<p>模型确定后不能简单原地切换；应新建表并重载验证。</p>
+<h3 id="12-分区与分桶"><a href="#12-分区与分桶" class="headerlink" title="12. 分区与分桶"></a>12. 分区与分桶</h3><ul>
+<li>分区通常按日期或业务生命周期，服务裁剪和数据管理。</li>
+<li>分桶决定分布和并行，选择高基数、分布较均匀的键。</li>
+<li>桶太少限制并行，太多增加元数据和小文件成本。</li>
+<li>热点租户&#x2F;键可能导致数据和计算倾斜。</li>
+</ul>
+<h3 id="13-物化视图"><a href="#13-物化视图" class="headerlink" title="13. 物化视图"></a>13. 物化视图</h3><p>物化视图保存预计算结果，可通过透明改写加速聚合与 JOIN。</p>
+<ul>
+<li>同步物化视图适合与基础表强同步的实时聚合&#x2F;排序。</li>
+<li>异步物化视图适合多表、分区增量刷新和准实时分析。</li>
+<li>收益需用命中率、刷新时延、存储、导入成本和失效场景评估。</li>
+</ul>
+<p>不要为每张报表建立物化视图；先找稳定、重复、高成本的查询形态。</p>
+<h3 id="14-PostgreSQL-到-Doris-的同步"><a href="#14-PostgreSQL-到-Doris-的同步" class="headerlink" title="14. PostgreSQL 到 Doris 的同步"></a>14. PostgreSQL 到 Doris 的同步</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">PostgreSQL WAL/业务事件
+  → CDC 或 Outbox
+  → 消息/流处理
+  → 去重、Schema 映射、脱敏
+  → Doris 导入
+  → 水位、质量检查和对账<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>必须处理：</p>
+<ul>
+<li>全量快照与增量切换水位。</li>
+<li>更新&#x2F;删除语义。</li>
+<li>同一主键乱序事件。</li>
+<li>重复消费和导入幂等。</li>
+<li>DDL 与字段默认值。</li>
+<li>失败重试、死信、回放。</li>
+<li>源端与目标端行数、金额、哈希或抽样对账。</li>
+</ul>
+<h3 id="15-百万级数据面试答法"><a href="#15-百万级数据面试答法" class="headerlink" title="15. 百万级数据面试答法"></a>15. 百万级数据面试答法</h3><p>先澄清：</p>
+<ul>
+<li>百万是总量、日增量还是单分区？</li>
+<li>行宽和大字段多大？</li>
+<li>TPS&#x2F;QPS、读写比和峰值？</li>
+<li>关键查询和 P95&#x2F;P99 SLA？</li>
+<li>数据保留、归档和一致性？</li>
+</ul>
+<p>然后再讨论索引、分区、缓存、读写分离、批处理、OLAP 同步或分片。</p>
+<h3 id="16-PostgreSQL-与其他关系数据库的区别"><a href="#16-PostgreSQL-与其他关系数据库的区别" class="headerlink" title="16. PostgreSQL 与其他关系数据库的区别"></a>16. PostgreSQL 与其他关系数据库的区别</h3><h4 id="16-1-先看共同点"><a href="#16-1-先看共同点" class="headerlink" title="16.1 先看共同点"></a>16.1 先看共同点</h4><p>PostgreSQL、MySQL、Oracle、SQL Server 都能提供事务、索引、约束、JOIN、视图、备份恢复和复制。选型不能只看某个功能“有没有”，还要看以下维度：</p>
+<ul>
+<li>业务现有技术栈、团队经验和运维工具。</li>
+<li>SQL 与事务复杂度、读写比、峰值并发和延迟目标。</li>
+<li>数据类型、检索方式、扩展需求和生态兼容性。</li>
+<li>高可用、备份恢复、跨地域容灾和许可证成本。</li>
+<li>云厂商托管能力、升级路径和供应商锁定程度。</li>
+</ul>
+<h4 id="16-2-核心差异"><a href="#16-2-核心差异" class="headerlink" title="16.2 核心差异"></a>16.2 核心差异</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">维度</th>
+<th align="left">PostgreSQL</th>
+<th align="left">MySQL&#x2F;InnoDB</th>
+<th align="left">Oracle</th>
+<th align="left">SQL Server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">定位</td>
+<td align="left">开源、标准能力强、可扩展的对象关系数据库</td>
+<td align="left">开源生态广，Web OLTP 和读多写少场景普遍</td>
+<td align="left">企业级能力完整，工具与商业支持成熟</td>
+<td align="left">与 Windows、.NET、Microsoft 数据平台结合紧密</td>
+</tr>
+<tr>
+<td align="left">并发模型</td>
+<td align="left">MVCC；更新产生新行版本，VACUUM 回收旧版本</td>
+<td align="left">InnoDB MVCC；undo log 保存旧版本</td>
+<td align="left">多版本读一致性，undo&#x2F;redo 与企业级诊断体系</td>
+<td align="left">锁为基础，可启用行版本隔离；工具链完整</td>
+</tr>
+<tr>
+<td align="left">SQL&#x2F;数据能力</td>
+<td align="left">复杂 SQL、窗口函数、CTE、JSONB、数组、范围、全文、地理与自定义类型突出</td>
+<td align="left">常规 OLTP 简洁，生态和人才覆盖广；复杂能力需按版本验证</td>
+<td align="left">分区、优化器、RAC、Data Guard、诊断与治理成熟</td>
+<td align="left">T-SQL、Always On、列存、BI&#x2F;ETL 生态成熟</td>
+</tr>
+<tr>
+<td align="left">扩展方式</td>
+<td align="left"><code>CREATE EXTENSION</code>，可增加类型、函数、索引、规划&#x2F;执行能力</td>
+<td align="left">插件和存储引擎体系，但数据库内扩展面不同于 PG</td>
+<td align="left">以原生企业套件和选件为主</td>
+<td align="left">以原生组件、CLR 和 Microsoft 生态为主</td>
+</tr>
+<tr>
+<td align="left">高可用</td>
+<td align="left">流复制、逻辑复制；自动故障转移通常结合 Patroni&#x2F;托管服务</td>
+<td align="left">主从、组复制、InnoDB Cluster 或托管服务</td>
+<td align="left">Data Guard、RAC 等商业方案</td>
+<td align="left">Always On 可用性组等</td>
+</tr>
+<tr>
+<td align="left">成本</td>
+<td align="left">PostgreSQL 许可证宽松；成本主要在工程和运维</td>
+<td align="left">社区版低门槛，企业支持另计</td>
+<td align="left">商业许可和选件成本通常较高</td>
+<td align="left">商业许可与云服务成本需核算</td>
+</tr>
+</tbody></table></div>
+<p>选择建议：</p>
+<ul>
+<li>复杂查询、强约束、JSONB&#x2F;地理&#x2F;向量&#x2F;自定义类型、希望避免商业锁定：优先评估 PostgreSQL。</li>
+<li>团队已有成熟 MySQL 体系、业务以简单 OLTP 为主：不要为了“功能更多”盲目迁移。</li>
+<li>需要 Oracle&#x2F;SQL Server 的既有企业生态、商业支持或专属能力：迁移成本可能高于许可证节省。</li>
+<li>PostgreSQL 的扩展能力是优势，也是升级和供应链风险；扩展版本必须与 PG 主版本、操作系统和备份恢复链路一起验证。</li>
+</ul>
+<h3 id="17-慢查询处理手册"><a href="#17-慢查询处理手册" class="headerlink" title="17. 慢查询处理手册"></a>17. 慢查询处理手册</h3><h4 id="17-1-定义慢，而不是凭感觉"><a href="#17-1-定义慢，而不是凭感觉" class="headerlink" title="17.1 定义慢，而不是凭感觉"></a>17.1 定义慢，而不是凭感觉</h4><p>至少同时定义：接口 P95&#x2F;P99、单条 SQL 时延、调用次数、总耗时、峰值时段和资源占用。一条执行 3 秒但每天一次的报表，优先级可能低于平均 80 毫秒但每秒执行数千次的 SQL。</p>
+<h4 id="17-2-建立低成本观测基线"><a href="#17-2-建立低成本观测基线" class="headerlink" title="17.2 建立低成本观测基线"></a>17.2 建立低成本观测基线</h4><p><code>postgresql.conf</code> 示例，数值只是起点，必须按压测和开销调整：</p>
+<figure class="code-block" data-lang="conf"><figcaption class="code-block__bar"><span class="code-block__lang">CONF</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-conf" data-language="conf" tabindex="0"><code class="language-conf">shared_preload_libraries &#x3D; &#39;pg_stat_statements&#39;
+compute_query_id &#x3D; auto
+
+log_min_duration_statement &#x3D; &#39;500ms&#39;
+log_lock_waits &#x3D; on
+deadlock_timeout &#x3D; &#39;1s&#39;
+
+track_io_timing &#x3D; on<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>重启实例后，在每个需要观测的数据库执行：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> EXTENSION <span class="token keyword">IF</span> <span class="token operator">NOT</span> <span class="token keyword">EXISTS</span> pg_stat_statements<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>按累计资源消耗定位，而不是只看单次最慢：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> queryid<span class="token punctuation">,</span>
+       calls<span class="token punctuation">,</span>
+       <span class="token function">round</span><span class="token punctuation">(</span>total_exec_time::<span class="token keyword">numeric</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token keyword">AS</span> total_ms<span class="token punctuation">,</span>
+       <span class="token function">round</span><span class="token punctuation">(</span>mean_exec_time::<span class="token keyword">numeric</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token keyword">AS</span> mean_ms<span class="token punctuation">,</span>
+       <span class="token keyword">rows</span><span class="token punctuation">,</span>
+       shared_blks_hit<span class="token punctuation">,</span>
+       shared_blks_read<span class="token punctuation">,</span>
+       temp_blks_written<span class="token punctuation">,</span>
+       <span class="token keyword">left</span><span class="token punctuation">(</span>query<span class="token punctuation">,</span> <span class="token number">500</span><span class="token punctuation">)</span> <span class="token keyword">AS</span> sample_sql
+<span class="token keyword">FROM</span> pg_stat_statements
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> total_exec_time <span class="token keyword">DESC</span>
+<span class="token keyword">LIMIT</span> <span class="token number">20</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>pg_stat_statements</code> 会把常量归一化，适合找 SQL 模板；重启、重置统计或配置容量不足会影响时间窗口，因此报告必须注明采集区间。</p>
+<h4 id="17-3-先区分“执行慢”还是“等待慢”"><a href="#17-3-先区分“执行慢”还是“等待慢”" class="headerlink" title="17.3 先区分“执行慢”还是“等待慢”"></a>17.3 先区分“执行慢”还是“等待慢”</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> pid<span class="token punctuation">,</span>
+       <span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span> query_start <span class="token keyword">AS</span> elapsed<span class="token punctuation">,</span>
+       state<span class="token punctuation">,</span>
+       wait_event_type<span class="token punctuation">,</span>
+       wait_event<span class="token punctuation">,</span>
+       pg_blocking_pids<span class="token punctuation">(</span>pid<span class="token punctuation">)</span> <span class="token keyword">AS</span> blockers<span class="token punctuation">,</span>
+       <span class="token keyword">left</span><span class="token punctuation">(</span>query<span class="token punctuation">,</span> <span class="token number">500</span><span class="token punctuation">)</span> <span class="token keyword">AS</span> query
+<span class="token keyword">FROM</span> pg_stat_activity
+<span class="token keyword">WHERE</span> datname <span class="token operator">=</span> current_database<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token operator">AND</span> pid <span class="token operator">&lt;></span> pg_backend_pid<span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token operator">AND</span> state <span class="token operator">&lt;></span> <span class="token string">'idle'</span>
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> elapsed <span class="token keyword">DESC</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<ul>
+<li><code>Lock</code>：先查阻塞链和阻塞者事务，不要立刻加索引。</li>
+<li><code>IO</code>：结合 <code>BUFFERS</code>、<code>pg_stat_io</code>、缓存命中和磁盘指标判断。</li>
+<li>没有等待但 CPU 高：检查大扫描、表达式、JOIN、排序&#x2F;聚合和并行计划。</li>
+<li><code>idle in transaction</code>：应用开了事务却未提交，会持有快照或锁；优先修复事务边界。</li>
+<li>连接池排队：数据库内 SQL 可能很快，瓶颈在连接数、池大小或长事务占用。</li>
+</ul>
+<p>不要用“清理所有 idle 连接”作为常规方案。普通 <code>idle</code> 会话通常只是连接池连接；应先识别 <code>idle in transaction</code>、异常应用、会话年龄和业务影响，再决定取消语句还是终止会话。</p>
+<h4 id="17-4-用执行计划确认根因"><a href="#17-4-用执行计划确认根因" class="headerlink" title="17.4 用执行计划确认根因"></a>17.4 用执行计划确认根因</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">EXPLAIN</span> <span class="token punctuation">(</span><span class="token keyword">ANALYZE</span><span class="token punctuation">,</span> BUFFERS<span class="token punctuation">,</span> WAL<span class="token punctuation">,</span> SETTINGS<span class="token punctuation">,</span> VERBOSE<span class="token punctuation">)</span>
+<span class="token keyword">SELECT</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>处理步骤：</p>
+<ol>
+<li>在脱敏后的生产等价数据或安全事务中复现；写语句的 <code>ANALYZE</code> 会真实执行。</li>
+<li>对比估算行数和实际行数，偏差大时先看统计信息、数据倾斜和列相关性。</li>
+<li>找“行数 × loops”放大的节点，而不是只盯最外层总耗时。</li>
+<li>查看 <code>Rows Removed by Filter</code>、Heap Fetches、排序&#x2F;哈希是否写临时文件。</li>
+<li>查看 shared read&#x2F;hit、I&#x2F;O 时间和 WAL，区分 CPU、缓存、磁盘和写放大。</li>
+<li>修复后用相同参数、相同数据量和冷热缓存条件复测，并观察写入副作用。</li>
+</ol>
+<p>常见修复顺序：减少数据量&#x2F;调用次数 → 修正 SQL 和事务边界 → 更新统计信息 → 设计匹配访问模式的索引 → 调整模型&#x2F;分区 → 最后才考虑扩大资源或拆分系统。</p>
+<h4 id="17-5-典型根因与处理"><a href="#17-5-典型根因与处理" class="headerlink" title="17.5 典型根因与处理"></a>17.5 典型根因与处理</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">根因</th>
+<th align="left">证据</th>
+<th align="left">处理</th>
+<th align="left">副作用&#x2F;验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">缺索引或索引列顺序不匹配</td>
+<td align="left">大量 Seq Scan、过滤掉多数行</td>
+<td align="left">按等值、范围、排序和返回列设计联合&#x2F;部分索引</td>
+<td align="left">索引增加写放大、WAL 和空间</td>
+</tr>
+<tr>
+<td align="left">估算严重失真</td>
+<td align="left">estimated rows 与 actual rows 相差数量级</td>
+<td align="left"><code>ANALYZE</code>；提高目标列统计量；必要时建扩展统计</td>
+<td align="left">统计采样和规划时间增加</td>
+</tr>
+<tr>
+<td align="left">隐式转换&#x2F;函数包裹</td>
+<td align="left">条件未进入 Index Cond</td>
+<td align="left">统一参数类型；改写谓词；必要时表达式索引</td>
+<td align="left">必须保证表达式完全匹配</td>
+</tr>
+<tr>
+<td align="left">N+1 查询</td>
+<td align="left">同模板高 calls、单次很快但总耗时高</td>
+<td align="left">批量查询、JOIN、DTO 投影或 DataLoader</td>
+<td align="left">防止一次抓取过多行</td>
+</tr>
+<tr>
+<td align="left">深分页</td>
+<td align="left">offset 越大越慢</td>
+<td align="left">使用稳定复合游标和对应索引</td>
+<td align="left">不能直接随机跳页</td>
+</tr>
+<tr>
+<td align="left">排序&#x2F;哈希落盘</td>
+<td align="left"><code>temp_blks_written</code>、Disk sort</td>
+<td align="left">减少输入；改索引；只对目标会话谨慎提高 <code>work_mem</code></td>
+<td align="left"><code>work_mem</code> 按节点&#x2F;并发消耗，不能按总内存粗暴设置</td>
+</tr>
+<tr>
+<td align="left">锁等待</td>
+<td align="left"><code>pg_blocking_pids</code> 非空</td>
+<td align="left">缩短事务、统一更新顺序、拆分 DDL&#x2F;批次</td>
+<td align="left">终止阻塞者可能触发回滚和业务失败</td>
+</tr>
+<tr>
+<td align="left">表&#x2F;索引膨胀</td>
+<td align="left">dead tuples、高磁盘占用、扫描变慢</td>
+<td align="left">修复长事务和 autovacuum；再评估 <code>REINDEX CONCURRENTLY</code>&#x2F;重写</td>
+<td align="left"><code>VACUUM FULL</code> 强锁表，不能作为日常清理</td>
+</tr>
+</tbody></table></div>
+<h4 id="17-6-仅对难复现慢-SQL-使用-auto-explain"><a href="#17-6-仅对难复现慢-SQL-使用-auto-explain" class="headerlink" title="17.6 仅对难复现慢 SQL 使用 auto_explain"></a>17.6 仅对难复现慢 SQL 使用 auto_explain</h4><figure class="code-block" data-lang="conf"><figcaption class="code-block__bar"><span class="code-block__lang">CONF</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-conf" data-language="conf" tabindex="0"><code class="language-conf">session_preload_libraries &#x3D; &#39;auto_explain&#39;
+auto_explain.log_min_duration &#x3D; &#39;1000ms&#39;
+auto_explain.log_analyze &#x3D; on
+auto_explain.log_buffers &#x3D; on
+auto_explain.log_wal &#x3D; on
+auto_explain.log_timing &#x3D; off
+auto_explain.log_parameter_max_length &#x3D; 0<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>log_analyze</code> 会增加所有被检测语句的开销；关闭逐节点 timing 可降低部分成本。参数值可能包含敏感信息，因此示例关闭参数记录。生产启用前应先限定范围和时间窗口。</p>
+<h3 id="18-常见数据库问题处置"><a href="#18-常见数据库问题处置" class="headerlink" title="18. 常见数据库问题处置"></a>18. 常见数据库问题处置</h3><h4 id="18-1-统一处置顺序"><a href="#18-1-统一处置顺序" class="headerlink" title="18.1 统一处置顺序"></a>18.1 统一处置顺序</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">确认影响面和时间线
+→ 保留日志、指标、SQL、执行计划和配置快照
+→ 判断连接 / 锁 / CPU / I/O / 空间 / 复制 / 应用变更
+→ 先止损，再修根因
+→ 验证业务、数据一致性和恢复能力
+→ 补监控、阈值、演练和变更记录<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">问题</th>
+<th align="left">首要证据</th>
+<th align="left">短期止损</th>
+<th align="left">根因治理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">连接耗尽</td>
+<td align="left"><code>pg_stat_activity</code> 按用户&#x2F;应用&#x2F;state 聚合，连接池指标</td>
+<td align="left">限流非关键流量；只取消确认安全的异常语句&#x2F;会话</td>
+<td align="left">连接池、连接泄漏、事务超时、容量预算；不要盲目上调 <code>max_connections</code></td>
+</tr>
+<tr>
+<td align="left">锁等待&#x2F;死锁</td>
+<td align="left">阻塞链、deadlock 日志、事务 SQL 顺序</td>
+<td align="left">选择业务代价较小的一方取消或回滚</td>
+<td align="left">固定加锁顺序、缩短事务、索引外键、避免交互式长事务</td>
+</tr>
+<tr>
+<td align="left">CPU 高</td>
+<td align="left">高 <code>total_exec_time</code>&#x2F;calls SQL、系统 CPU、计划</td>
+<td align="left">限流&#x2F;降级高成本查询</td>
+<td align="left">SQL&#x2F;索引优化、批处理、缓存或 OLAP 分流</td>
+</tr>
+<tr>
+<td align="left">I&#x2F;O 高</td>
+<td align="left"><code>pg_stat_io</code>、<code>BUFFERS</code>、磁盘延迟、checkpoint</td>
+<td align="left">降低批任务并发，错峰</td>
+<td align="left">减少扫描&#x2F;写放大，调 checkpoint&#x2F;WAL，改善存储和内存</td>
+</tr>
+<tr>
+<td align="left">磁盘&#x2F;WAL 暴涨</td>
+<td align="left">表&#x2F;索引尺寸、WAL 目录、复制槽、归档失败</td>
+<td align="left">保护剩余空间，停止非必要写入；不要手删 WAL</td>
+<td align="left">修复失效复制槽&#x2F;归档、长事务和批量写入策略，设置容量告警</td>
+</tr>
+<tr>
+<td align="left">表膨胀</td>
+<td align="left">dead tuples、长事务、autovacuum 日志</td>
+<td align="left">对热点表做普通 <code>VACUUM (ANALYZE)</code></td>
+<td align="left">调低热点表 scale factor、提升 autovacuum 能力、控制长事务</td>
+</tr>
+<tr>
+<td align="left">复制延迟</td>
+<td align="left">sender&#x2F;receiver&#x2F;replay LSN、slot retained WAL、网络&#x2F;磁盘</td>
+<td align="left">降低源端大事务和目标端冲突</td>
+<td align="left">拆小事务、提升从库资源、治理失效槽和查询冲突</td>
+</tr>
+<tr>
+<td align="left">主从切换后数据风险</td>
+<td align="left">时间线、LSN、复制状态、应用写入点</td>
+<td align="left">先阻断双写并确认新主</td>
+<td align="left">自动化 fencing、RPO&#x2F;RTO 演练、客户端重连与回切方案</td>
+</tr>
+<tr>
+<td align="left">误删&#x2F;误更新</td>
+<td align="left">审计、WAL、备份、业务键与时间范围</td>
+<td align="left">停止覆盖受影响数据并保留现场</td>
+<td align="left">PITR、最小权限、审批、先 SELECT 后变更、分批和可回滚脚本</td>
+</tr>
+<tr>
+<td align="left">DDL 卡住</td>
+<td align="left">等待锁、阻塞会话、表规模</td>
+<td align="left">取消未获取锁的 DDL，避免扩大阻塞队列</td>
+<td align="left"><code>lock_timeout</code>、在线索引、expand → migrate → contract</td>
+</tr>
+</tbody></table></div>
+<p>常用保护性超时应按事务类型分角色配置，不能全库一刀切：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">ALTER</span> ROLE app_user <span class="token keyword">SET</span> statement_timeout <span class="token operator">=</span> <span class="token string">'30s'</span><span class="token punctuation">;</span>
+<span class="token keyword">ALTER</span> ROLE app_user <span class="token keyword">SET</span> lock_timeout <span class="token operator">=</span> <span class="token string">'3s'</span><span class="token punctuation">;</span>
+<span class="token keyword">ALTER</span> ROLE app_user <span class="token keyword">SET</span> idle_in_transaction_session_timeout <span class="token operator">=</span> <span class="token string">'60s'</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>批处理、迁移和 DBA 角色通常需要不同阈值。超时是隔离故障的保险丝，不能替代 SQL 优化和正确事务边界。</p>
+<h4 id="18-2-备份不是“文件存在”"><a href="#18-2-备份不是“文件存在”" class="headerlink" title="18.2 备份不是“文件存在”"></a>18.2 备份不是“文件存在”</h4><p>至少同时具备：全量基础备份、连续 WAL&#x2F;时间点恢复能力、异地副本、加密与访问控制、保留策略、恢复演练。验收要从备份恢复到隔离环境，验证目标时间点、关键表行数&#x2F;哈希、应用可启动和实际 RTO&#x2F;RPO。</p>
+<h3 id="19-大数据场景的处理路线"><a href="#19-大数据场景的处理路线" class="headerlink" title="19. 大数据场景的处理路线"></a>19. 大数据场景的处理路线</h3><h4 id="19-1-先定义“大”在哪里"><a href="#19-1-先定义“大”在哪里" class="headerlink" title="19.1 先定义“大”在哪里"></a>19.1 先定义“大”在哪里</h4><p>不要仅按行数判断。应记录：总量、日增量、行宽、索引体积、热数据窗口、TPS&#x2F;QPS、查询扫描量、单租户占比、保留周期、P95&#x2F;P99 和恢复时间目标。</p>
+<p>推荐按以下顺序演进：</p>
+<ol>
+<li>单机 PG：正确模型、批量写、索引、游标分页、连接池、VACUUM&#x2F;ANALYZE。</li>
+<li>原生分区：有稳定分区键和生命周期时，按时间&#x2F;租户拆分；控制分区数量。</li>
+<li>读副本与缓存：只用于允许延迟或可缓存的读；明确一致性和失效策略。</li>
+<li>专用扩展：时序用 TimescaleDB；需要 PG 语义的分布式多租户再评估 Citus。</li>
+<li>OLAP 分流：大范围扫描、聚合和报表同步到 Doris&#x2F;ClickHouse 等列式引擎。</li>
+<li>只有单库写入、索引或运维边界确实不可承受时，才做业务分片；分片会引入跨片事务、JOIN、唯一性、扩容和路由复杂度。</li>
+</ol>
+<h4 id="19-2-“插件”与外部组件选型"><a href="#19-2-“插件”与外部组件选型" class="headerlink" title="19.2 “插件”与外部组件选型"></a>19.2 “插件”与外部组件选型</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">能力</th>
+<th align="left">组件</th>
+<th align="left">类型</th>
+<th align="left">适用场景</th>
+<th align="left">不适合替代</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">SQL 画像</td>
+<td align="left"><code>pg_stat_statements</code></td>
+<td align="left">PG 自带扩展</td>
+<td align="left">慢 SQL 排名、调用量、I&#x2F;O 与累计耗时</td>
+<td align="left">APM 链路和具体参数级审计</td>
+</tr>
+<tr>
+<td align="left">自动计划</td>
+<td align="left"><code>auto_explain</code></td>
+<td align="left">PG 自带模块</td>
+<td align="left">难复现的线上慢计划</td>
+<td align="left">长期开启全量、无成本的监控</td>
+</tr>
+<tr>
+<td align="left">模糊文本</td>
+<td align="left"><code>pg_trgm</code></td>
+<td align="left">PG 自带扩展</td>
+<td align="left"><code>%keyword%</code>、相似度搜索</td>
+<td align="left">专业全文检索和复杂相关性排序</td>
+</tr>
+<tr>
+<td align="left">跨 PG 查询</td>
+<td align="left"><code>postgres_fdw</code></td>
+<td align="left">PG 自带扩展</td>
+<td align="left">低到中等规模联邦访问、迁移过渡</td>
+<td align="left">高吞吐 CDC、离线 ETL、强一致分布式事务</td>
+</tr>
+<tr>
+<td align="left">时序数据</td>
+<td align="left">TimescaleDB</td>
+<td align="left">第三方 PG 扩展</td>
+<td align="left">按时间写入、保留、降采样、时序聚合</td>
+<td align="left">通用分布式 OLTP</td>
+</tr>
+<tr>
+<td align="left">分布式 PG</td>
+<td align="left">Citus</td>
+<td align="left">第三方 PG 扩展</td>
+<td align="left">多租户&#x2F;分片键明确、查询可路由或并行</td>
+<td align="left">任意跨分片事务与 JOIN 自动变快</td>
+</tr>
+<tr>
+<td align="left">连接复用</td>
+<td align="left">PgBouncer</td>
+<td align="left">外部代理</td>
+<td align="left">大量短连接、限制后端连接数</td>
+<td align="left">修复连接泄漏和长事务</td>
+</tr>
+<tr>
+<td align="left">CDC</td>
+<td align="left">Debezium + Kafka</td>
+<td align="left">外部链路</td>
+<td align="left">PG WAL 增量同步到 Doris&#x2F;下游</td>
+<td align="left">数据质量、幂等和对账</td>
+</tr>
+<tr>
+<td align="left">OLAP</td>
+<td align="left">Doris&#x2F;ClickHouse</td>
+<td align="left">外部数据库</td>
+<td align="left">大扫描、多维聚合、报表</td>
+<td align="left">事务事实源和复杂 OLTP 约束</td>
+</tr>
+</tbody></table></div>
+<h4 id="19-3-扩展安装的共同规则"><a href="#19-3-扩展安装的共同规则" class="headerlink" title="19.3 扩展安装的共同规则"></a>19.3 扩展安装的共同规则</h4><p><code>CREATE EXTENSION</code> 只注册已安装在服务器上的扩展文件，并且通常只作用于当前数据库。先检查可用性与版本：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> name<span class="token punctuation">,</span> default_version<span class="token punctuation">,</span> installed_version
+<span class="token keyword">FROM</span> pg_available_extensions
+<span class="token keyword">WHERE</span> name <span class="token operator">IN</span> <span class="token punctuation">(</span><span class="token string">'pg_stat_statements'</span><span class="token punctuation">,</span> <span class="token string">'pg_trgm'</span><span class="token punctuation">,</span> <span class="token string">'postgres_fdw'</span><span class="token punctuation">,</span> <span class="token string">'timescaledb'</span><span class="token punctuation">,</span> <span class="token string">'citus'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">SELECT</span> extname<span class="token punctuation">,</span> extversion
+<span class="token keyword">FROM</span> pg_extension
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> extname<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>生产安装要记录：来源和校验、许可证、PG&#x2F;OS 兼容矩阵、是否要求 <code>shared_preload_libraries</code>、是否重启、每个数据库是否创建、备份恢复节点是否已安装相同二进制、主从和升级&#x2F;回滚演练。不要直接在生产下载并以超级用户执行未知扩展。</p>
+<p><code>auto_explain</code> 是可加载模块，不通过 <code>CREATE EXTENSION</code> 注册，因此不会出现在 <code>pg_available_extensions</code>；应通过 <code>session_preload_libraries</code> 或 <code>shared_preload_libraries</code> 加载。</p>
+<h4 id="19-4-原生分区配置示例"><a href="#19-4-原生分区配置示例" class="headerlink" title="19.4 原生分区配置示例"></a>19.4 原生分区配置示例</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> event_log <span class="token punctuation">(</span>
+    occurred_at timestamptz <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    tenant_id <span class="token keyword">bigint</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    event_id <span class="token keyword">bigint</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    payload jsonb <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span> <span class="token punctuation">(</span>tenant_id<span class="token punctuation">,</span> occurred_at<span class="token punctuation">,</span> event_id<span class="token punctuation">)</span>
+<span class="token punctuation">)</span> <span class="token keyword">PARTITION</span> <span class="token keyword">BY</span> RANGE <span class="token punctuation">(</span>occurred_at<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> event_log_2026_09
+<span class="token keyword">PARTITION</span> <span class="token keyword">OF</span> event_log
+<span class="token keyword">FOR</span> <span class="token keyword">VALUES</span> <span class="token keyword">FROM</span> <span class="token punctuation">(</span><span class="token string">'2026-09-01'</span><span class="token punctuation">)</span> <span class="token keyword">TO</span> <span class="token punctuation">(</span><span class="token string">'2026-10-01'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> <span class="token keyword">INDEX</span> event_log_2026_09_tenant_time
+<span class="token keyword">ON</span> event_log_2026_09 <span class="token punctuation">(</span>tenant_id<span class="token punctuation">,</span> occurred_at <span class="token keyword">DESC</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>需要提前创建未来分区并监控默认分区；删除历史数据优先 detach&#x2F;drop 整个分区。分区键应进入高频查询，否则不能有效裁剪。分区父表的数据分布显著变化时需要额外关注手工 <code>ANALYZE</code>。</p>
+<h4 id="19-5-TimescaleDB-示例"><a href="#19-5-TimescaleDB-示例" class="headerlink" title="19.5 TimescaleDB 示例"></a>19.5 TimescaleDB 示例</h4><p>适合设备指标、交易行情、监控事件等时间序列。软件包安装和 <code>shared_preload_libraries</code> 按所用发行版的 TimescaleDB 文档执行，然后在目标库创建扩展：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> EXTENSION <span class="token keyword">IF</span> <span class="token operator">NOT</span> <span class="token keyword">EXISTS</span> timescaledb<span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> metric <span class="token punctuation">(</span>
+    ts timestamptz <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    device_id <span class="token keyword">bigint</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    <span class="token keyword">value</span> <span class="token keyword">double</span> <span class="token keyword">precision</span><span class="token punctuation">,</span>
+    <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span> <span class="token punctuation">(</span>device_id<span class="token punctuation">,</span> ts<span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">SELECT</span> create_hypertable<span class="token punctuation">(</span><span class="token string">'metric'</span><span class="token punctuation">,</span> by_range<span class="token punctuation">(</span><span class="token string">'ts'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>唯一索引必须包含全部分区列。chunk 时间范围要由写入速率、活跃索引大小、内存和查询窗口实测决定；不要机械照抄固定天数。较新版本也提供扩展后的 <code>CREATE TABLE ... WITH (tsdb.hypertable, ...)</code> 语法，部署前应按实际 TimescaleDB 版本选择接口。</p>
+<h4 id="19-6-Citus-示例"><a href="#19-6-Citus-示例" class="headerlink" title="19.6 Citus 示例"></a>19.6 Citus 示例</h4><p>Citus 会接管部分规划与执行路径，需要先安装与 PG 主版本匹配的软件包，并加入预加载库：</p>
+<figure class="code-block" data-lang="conf"><figcaption class="code-block__bar"><span class="code-block__lang">CONF</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-conf" data-language="conf" tabindex="0"><code class="language-conf">shared_preload_libraries &#x3D; &#39;pg_stat_statements,citus&#39;<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>重启后：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> EXTENSION <span class="token keyword">IF</span> <span class="token operator">NOT</span> <span class="token keyword">EXISTS</span> citus<span class="token punctuation">;</span>
+
+<span class="token comment">-- tenant_id 是分布键；主键/唯一约束通常要包含分布键</span>
+<span class="token keyword">SELECT</span> create_distributed_table<span class="token punctuation">(</span><span class="token string">'orders'</span><span class="token punctuation">,</span> <span class="token string">'tenant_id'</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>生产还需配置 worker 节点、节点认证&#x2F;TLS、故障恢复、rebalance 和监控。选择分布键前用真实 SQL 统计跨租户查询比例；若大多数事务跨分片，Citus 不会消除分布式协调成本。</p>
+<h4 id="19-7-postgres-fdw-示例"><a href="#19-7-postgres-fdw-示例" class="headerlink" title="19.7 postgres_fdw 示例"></a>19.7 postgres_fdw 示例</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> EXTENSION <span class="token keyword">IF</span> <span class="token operator">NOT</span> <span class="token keyword">EXISTS</span> postgres_fdw<span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> SERVER reporting_pg
+<span class="token keyword">FOREIGN</span> <span class="token keyword">DATA</span> WRAPPER postgres_fdw
+OPTIONS <span class="token punctuation">(</span>host <span class="token string">'reporting-db.internal'</span><span class="token punctuation">,</span> port <span class="token string">'5432'</span><span class="token punctuation">,</span> dbname <span class="token string">'reporting'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> <span class="token keyword">USER</span> MAPPING <span class="token keyword">FOR</span> app_user
+SERVER reporting_pg
+OPTIONS <span class="token punctuation">(</span><span class="token keyword">user</span> <span class="token string">'fdw_reader'</span><span class="token punctuation">,</span> password <span class="token string">'use-a-managed-secret'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">IMPORT</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">SCHEMA</span> <span class="token keyword">public</span>
+<span class="token keyword">LIMIT</span> <span class="token keyword">TO</span> <span class="token punctuation">(</span>daily_summary<span class="token punctuation">)</span>
+<span class="token keyword">FROM</span> SERVER reporting_pg <span class="token keyword">INTO</span> external_reporting<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>示例中的密码必须由密钥系统和最小权限账号管理，不能提交真实凭据。用 <code>EXPLAIN VERBOSE</code> 检查过滤&#x2F;聚合是否下推；跨库网络、远端锁和失败会成为本地查询的一部分，因此 FDW 不等于把多库变成一个无成本单库。</p>
+<h4 id="19-8-PostgreSQL-→-Doris-配置边界"><a href="#19-8-PostgreSQL-→-Doris-配置边界" class="headerlink" title="19.8 PostgreSQL → Doris 配置边界"></a>19.8 PostgreSQL → Doris 配置边界</h4><p>推荐把 PostgreSQL 保持为事实源，通过 Debezium 读取逻辑复制槽并写入 Kafka，再由 Doris Routine Load&#x2F;Flink 等消费；或者在规模较小时使用可重放批量同步。至少配置和监控：</p>
+<ul>
+<li>PG：<code>wal_level=logical</code>、专用复制账号、publication、复制槽、WAL 保留和槽滞留告警。</li>
+<li>CDC：唯一 server&#x2F;topic 身份、快照模式、Schema 历史、心跳、错误处理和敏感字段策略。</li>
+<li>Doris：表模型、分区分桶、导入 label&#x2F;幂等、删除语义、乱序处理和失败重试。</li>
+<li>对账：源&#x2F;目标水位、行数、关键金额、主键去重、哈希&#x2F;抽样与延迟 SLO。</li>
+</ul>
+<p>配置逻辑复制前必须确认下游能持续消费；失效或停滞的复制槽会保留 WAL，最终占满磁盘。删除槽会丢失该消费者的增量起点，必须先确认重建&#x2F;重做快照方案。</p>
+<h3 id="20-配置变更与验收清单"><a href="#20-配置变更与验收清单" class="headerlink" title="20. 配置变更与验收清单"></a>20. 配置变更与验收清单</h3><ul>
+<li>记录当前参数：<code>SHOW</code>、<code>pg_settings.pending_restart</code>、配置来源和生效层级。</li>
+<li>把 SQL 迁移、扩展版本和配置纳入 Git&#x2F;变更单，但不提交密码、证书和 Token。</li>
+<li>在生产等价数据量上比较 P50&#x2F;P95&#x2F;P99、吞吐、CPU、I&#x2F;O、WAL、锁和空间。</li>
+<li>检查主库、备库、备份恢复环境的扩展二进制和版本一致。</li>
+<li>为新索引评估创建锁、构建时间、额外磁盘、WAL 和写入回归。</li>
+<li>为每次调优保留 before&#x2F;after 执行计划和回滚条件。</li>
+<li>用真实恢复演练验证备份，不以“任务成功”日志代替恢复证据。</li>
+</ul>
+<h3 id="21-Java-使用数据库时的事务设计"><a href="#21-Java-使用数据库时的事务设计" class="headerlink" title="21. Java 使用数据库时的事务设计"></a>21. Java 使用数据库时的事务设计</h3><h4 id="21-1-四层模型"><a href="#21-1-四层模型" class="headerlink" title="21.1 四层模型"></a>21.1 四层模型</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">业务用例：一次操作必须满足哪些不变量
+    ↓
+Spring：传播、隔离、超时、回滚规则、事务管理器
+    ↓
+JPA / MyBatis / JdbcTemplate：复用当前线程绑定的资源
+    ↓
+JDBC Connection：autoCommit、commit、rollback、savepoint
+    ↓
+PostgreSQL：MVCC、快照、行锁、约束、WAL 和最终提交<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>事务是否真正生效，取决于这几层是否指向同一个数据源、同一个物理连接和正确的代理调用链。业务方法返回成功之前，还必须确认数据库已经成功提交；SQL 执行成功不等于事务提交一定成功。</p>
+<h4 id="21-2-ACID-在-Java-代码中的含义"><a href="#21-2-ACID-在-Java-代码中的含义" class="headerlink" title="21.2 ACID 在 Java 代码中的含义"></a>21.2 ACID 在 Java 代码中的含义</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">数据库保证</th>
+<th align="left">Java 侧责任</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">原子性</td>
+<td align="left">同一数据库事务内全部提交或回滚</td>
+<td align="left">正确划分事务边界；不要把远程调用误认为本地事务的一部分</td>
+</tr>
+<tr>
+<td align="left">一致性</td>
+<td align="left">约束、触发器和隔离规则</td>
+<td align="left">把余额非负、业务唯一性等不变量落实为数据库约束和原子 SQL</td>
+</tr>
+<tr>
+<td align="left">隔离性</td>
+<td align="left">MVCC、锁和隔离级别</td>
+<td align="left">选择正确并发策略，并处理等待、死锁和序列化失败</td>
+</tr>
+<tr>
+<td align="left">持久性</td>
+<td align="left">WAL、fsync、复制&#x2F;备份策略</td>
+<td align="left">不在提交前返回成功；明确同步复制、RPO 和故障语义</td>
+</tr>
+</tbody></table></div>
+<p>事务不是“把多条 Java 语句包起来”这么简单。网络调用、文件、Redis 和普通 MQ 默认不参加 PostgreSQL 本地事务。</p>
+<h4 id="21-3-原生-JDBC-事务"><a href="#21-3-原生-JDBC-事务" class="headerlink" title="21.3 原生 JDBC 事务"></a>21.3 原生 JDBC 事务</h4><p>JDBC 连接默认通常为自动提交：每条语句单独形成事务。需要多语句原子性时，应关闭自动提交并在同一个 <code>Connection</code> 上完成全部 SQL：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token keyword">public</span> <span class="token keyword">void</span> <span class="token function">transfer</span><span class="token punctuation">(</span><span class="token class-name">DataSource</span> dataSource<span class="token punctuation">,</span> <span class="token keyword">long</span> from<span class="token punctuation">,</span> <span class="token keyword">long</span> <span class="token keyword">to</span><span class="token punctuation">,</span> <span class="token class-name">BigDecimal</span> amount<span class="token punctuation">)</span>
+        <span class="token keyword">throws</span> <span class="token class-name">SQLException</span> <span class="token punctuation">&#123;</span>
+    <span class="token keyword">try</span> <span class="token punctuation">(</span><span class="token class-name">Connection</span> connection <span class="token operator">=</span> dataSource<span class="token punctuation">.</span><span class="token function">getConnection</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">boolean</span> originalAutoCommit <span class="token operator">=</span> connection<span class="token punctuation">.</span><span class="token function">getAutoCommit</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">try</span> <span class="token punctuation">&#123;</span>
+            connection<span class="token punctuation">.</span><span class="token function">setAutoCommit</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            connection<span class="token punctuation">.</span><span class="token function">setTransactionIsolation</span><span class="token punctuation">(</span><span class="token class-name">Connection</span><span class="token punctuation">.</span><span class="token constant">TRANSACTION_READ_COMMITTED</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token keyword">try</span> <span class="token punctuation">(</span><span class="token class-name">PreparedStatement</span> debit <span class="token operator">=</span> connection<span class="token punctuation">.</span><span class="token function">prepareStatement</span><span class="token punctuation">(</span><span class="token triple-quoted-string string">"""
+                    UPDATE account
+                    SET balance = balance - ?
+                    WHERE id = ? AND balance >= ?
+                    """</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                debit<span class="token punctuation">.</span><span class="token function">setBigDecimal</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> amount<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                debit<span class="token punctuation">.</span><span class="token function">setLong</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> from<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                debit<span class="token punctuation">.</span><span class="token function">setBigDecimal</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> amount<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>debit<span class="token punctuation">.</span><span class="token function">executeUpdate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                    <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">IllegalStateException</span><span class="token punctuation">(</span><span class="token string">"余额不足或账户不存在"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">&#125;</span>
+            <span class="token punctuation">&#125;</span>
+
+            <span class="token keyword">try</span> <span class="token punctuation">(</span><span class="token class-name">PreparedStatement</span> credit <span class="token operator">=</span> connection<span class="token punctuation">.</span><span class="token function">prepareStatement</span><span class="token punctuation">(</span><span class="token triple-quoted-string string">"""
+                    UPDATE account SET balance = balance + ? WHERE id = ?
+                    """</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                credit<span class="token punctuation">.</span><span class="token function">setBigDecimal</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> amount<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                credit<span class="token punctuation">.</span><span class="token function">setLong</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token keyword">to</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>credit<span class="token punctuation">.</span><span class="token function">executeUpdate</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                    <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">IllegalStateException</span><span class="token punctuation">(</span><span class="token string">"收款账户不存在"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">&#125;</span>
+            <span class="token punctuation">&#125;</span>
+
+            connection<span class="token punctuation">.</span><span class="token function">commit</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">SQLException</span> <span class="token operator">|</span> <span class="token class-name">RuntimeException</span> ex<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+            <span class="token keyword">try</span> <span class="token punctuation">&#123;</span>
+                connection<span class="token punctuation">.</span><span class="token function">rollback</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">&#125;</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">SQLException</span> rollbackEx<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+                ex<span class="token punctuation">.</span><span class="token function">addSuppressed</span><span class="token punctuation">(</span>rollbackEx<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">&#125;</span>
+            <span class="token keyword">throw</span> ex<span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span> <span class="token keyword">finally</span> <span class="token punctuation">&#123;</span>
+            connection<span class="token punctuation">.</span><span class="token function">setAutoCommit</span><span class="token punctuation">(</span>originalAutoCommit<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>注意事项：</p>
+<ul>
+<li>所有语句必须使用同一个连接；从数据源再次获取连接可能进入另一个事务。</li>
+<li>使用参数化 SQL，不能拼接用户输入。</li>
+<li><code>commit()</code> 本身也可能失败；失败时不能向上层声明成功。</li>
+<li><code>try-with-resources</code> 负责关闭语句和归还连接，但不能替代显式回滚。</li>
+<li>Savepoint 只能回滚同一物理事务的一部分，不能让已提交的数据撤销。</li>
+<li>在连接池环境中必须让框架&#x2F;连接池恢复 auto-commit、只读和隔离状态，防止状态泄漏给下一个请求。</li>
+</ul>
+<h4 id="21-4-Spring-事务如何工作"><a href="#21-4-Spring-事务如何工作" class="headerlink" title="21.4 Spring 事务如何工作"></a>21.4 Spring 事务如何工作</h4><p>Spring 声明式事务通常由 AOP 代理实现：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">调用方 → Service 代理 → TransactionInterceptor
+                    → PlatformTransactionManager 开启/加入事务
+                    → 绑定 Connection/EntityManager 到当前线程
+                    → 执行业务方法与 Repository/Mapper
+                    → 正常返回则提交；匹配回滚规则则回滚
+                    → 解绑并归还资源<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>事务边界通常放在表达完整业务用例的 Service 方法，而不是 Controller 或每个 DAO 方法。这样一个用例内的多个 Repository&#x2F;Mapper 可以共享事务，HTTP 参数解析和响应序列化又不会占用数据库事务。</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token annotation punctuation">@Service</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">OrderApplicationService</span> <span class="token punctuation">&#123;</span>
+    <span class="token keyword">private</span> <span class="token keyword">final</span> <span class="token class-name">OrderRepository</span> orderRepository<span class="token punctuation">;</span>
+    <span class="token keyword">private</span> <span class="token keyword">final</span> <span class="token class-name">InventoryRepository</span> inventoryRepository<span class="token punctuation">;</span>
+    <span class="token keyword">private</span> <span class="token keyword">final</span> <span class="token class-name">OutboxRepository</span> outboxRepository<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token class-name">OrderApplicationService</span><span class="token punctuation">(</span>
+            <span class="token class-name">OrderRepository</span> orderRepository<span class="token punctuation">,</span>
+            <span class="token class-name">InventoryRepository</span> inventoryRepository<span class="token punctuation">,</span>
+            <span class="token class-name">OutboxRepository</span> outboxRepository<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>orderRepository <span class="token operator">=</span> orderRepository<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>inventoryRepository <span class="token operator">=</span> inventoryRepository<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>outboxRepository <span class="token operator">=</span> outboxRepository<span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+
+    <span class="token annotation punctuation">@Transactional</span><span class="token punctuation">(</span>timeout <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">,</span> rollbackFor <span class="token operator">=</span> <span class="token class-name">Exception</span><span class="token punctuation">.</span><span class="token keyword">class</span><span class="token punctuation">)</span>
+    <span class="token keyword">public</span> <span class="token keyword">long</span> <span class="token function">createOrder</span><span class="token punctuation">(</span><span class="token class-name">CreateOrderCommand</span> command<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">int</span> changed <span class="token operator">=</span> inventoryRepository<span class="token punctuation">.</span><span class="token function">deductIfEnough</span><span class="token punctuation">(</span>
+                command<span class="token punctuation">.</span><span class="token function">productId</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> command<span class="token punctuation">.</span><span class="token function">quantity</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>changed <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+            <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">InsufficientStockException</span><span class="token punctuation">(</span>command<span class="token punctuation">.</span><span class="token function">productId</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">&#125;</span>
+
+        <span class="token class-name">Order</span> order <span class="token operator">=</span> orderRepository<span class="token punctuation">.</span><span class="token function">save</span><span class="token punctuation">(</span><span class="token class-name">Order</span><span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span>command<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        outboxRepository<span class="token punctuation">.</span><span class="token function">save</span><span class="token punctuation">(</span><span class="token class-name">OutboxEvent</span><span class="token punctuation">.</span><span class="token function">orderCreated</span><span class="token punctuation">(</span>order<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> order<span class="token punctuation">.</span><span class="token function">getId</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>库存条件更新、订单和 Outbox 在同一本地事务提交；发送 MQ、调用支付或发邮件不应在持锁事务中直接等待。</p>
+<h4 id="21-5-事务管理器必须与数据访问方式匹配"><a href="#21-5-事务管理器必须与数据访问方式匹配" class="headerlink" title="21.5 事务管理器必须与数据访问方式匹配"></a>21.5 事务管理器必须与数据访问方式匹配</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">数据访问方式</th>
+<th align="left">常见管理器</th>
+<th align="left">关键点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">JDBC &#x2F; JdbcTemplate &#x2F; MyBatis</td>
+<td align="left"><code>JdbcTransactionManager</code> 或 <code>DataSourceTransactionManager</code></td>
+<td align="left">事务管理器与 Mapper 必须使用同一个 <code>DataSource</code></td>
+</tr>
+<tr>
+<td align="left">JPA</td>
+<td align="left"><code>JpaTransactionManager</code></td>
+<td align="left">管理 EntityManager，并协调其 JDBC 连接</td>
+</tr>
+<tr>
+<td align="left">JTA&#x2F;XA</td>
+<td align="left"><code>JtaTransactionManager</code>&#x2F;容器管理器</td>
+<td align="left">仅在确实需要多个 XA 资源原子提交时使用</td>
+</tr>
+<tr>
+<td align="left">R2DBC</td>
+<td align="left"><code>R2dbcTransactionManager</code></td>
+<td align="left">使用 Reactor Context，不依赖传统 ThreadLocal</td>
+</tr>
+</tbody></table></div>
+<p>多数据源应用若存在多个事务管理器，应明确指定：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token annotation punctuation">@Transactional</span><span class="token punctuation">(</span>transactionManager <span class="token operator">=</span> <span class="token string">"orderTransactionManager"</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">void</span> <span class="token function">createOrder</span><span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token comment">// 只保证 orderDataSource 对应的本地事务</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>给方法指定一个事务管理器，并不会让另一个数据源自动加入同一原子事务。MyBatis-Spring 的 <code>SqlSessionFactoryBean</code> 与事务管理器也必须引用同一个 <code>DataSource</code>。</p>
+<h4 id="21-6-传播行为：逻辑事务与物理事务"><a href="#21-6-传播行为：逻辑事务与物理事务" class="headerlink" title="21.6 传播行为：逻辑事务与物理事务"></a>21.6 传播行为：逻辑事务与物理事务</h4><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th align="left">传播行为</th>
+<th align="left">有外层事务时</th>
+<th align="left">无外层事务时</th>
+<th align="left">典型用途&#x2F;风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>REQUIRED</code></td>
+<td align="left">加入同一物理事务</td>
+<td align="left">新建事务</td>
+<td align="left">默认；内层标记 rollback-only 会影响整体提交</td>
+</tr>
+<tr>
+<td align="left"><code>REQUIRES_NEW</code></td>
+<td align="left">挂起外层，另取连接新建事务</td>
+<td align="left">新建事务</td>
+<td align="left">独立审计等；会额外占连接，可能耗尽连接池</td>
+</tr>
+<tr>
+<td align="left"><code>NESTED</code></td>
+<td align="left">同一物理事务建立 Savepoint</td>
+<td align="left">新建事务</td>
+<td align="left">JDBC 局部回滚；依赖管理器和驱动支持</td>
+</tr>
+<tr>
+<td align="left"><code>SUPPORTS</code></td>
+<td align="left">加入</td>
+<td align="left">非事务执行</td>
+<td align="left">可选事务语义要谨慎</td>
+</tr>
+<tr>
+<td align="left"><code>MANDATORY</code></td>
+<td align="left">加入</td>
+<td align="left">抛异常</td>
+<td align="left">强制只能在上层事务中调用</td>
+</tr>
+<tr>
+<td align="left"><code>NOT_SUPPORTED</code></td>
+<td align="left">挂起后非事务执行</td>
+<td align="left">非事务执行</td>
+<td align="left">不希望占用事务的长查询&#x2F;外部操作</td>
+</tr>
+<tr>
+<td align="left"><code>NEVER</code></td>
+<td align="left">抛异常</td>
+<td align="left">非事务执行</td>
+<td align="left">明确禁止事务上下文</td>
+</tr>
+</tbody></table></div>
+<p><code>REQUIRED</code> 的内外层虽然各有逻辑事务范围，但共享一个物理事务。内层捕获异常前若已把事务标成 rollback-only，外层最后尝试提交会得到 <code>UnexpectedRollbackException</code>。</p>
+<p><code>REQUIRES_NEW</code> 不是“忽略外层失败”的免费方案：外层仍占着一个连接和锁，内层还需再借一个连接。并发线程都这样做时，连接池至少要为额外连接留出容量，否则会互相等待。</p>
+<p><code>NESTED</code> 通常映射 JDBC Savepoint；它不是独立提交，外层最终回滚时嵌套部分也会回滚。JPA&#x2F;JTA 场景是否支持不能想当然，应按实际事务管理器验证。</p>
+<h4 id="21-7-PostgreSQL-隔离级别与-Java-映射"><a href="#21-7-PostgreSQL-隔离级别与-Java-映射" class="headerlink" title="21.7 PostgreSQL 隔离级别与 Java 映射"></a>21.7 PostgreSQL 隔离级别与 Java 映射</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Spring&#x2F;JDBC</th>
+<th align="left">PostgreSQL 行为</th>
+<th align="left">适用与风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>READ_UNCOMMITTED</code></td>
+<td align="left">实际按 <code>READ COMMITTED</code> 处理</td>
+<td align="left">PG 不提供脏读语义</td>
+</tr>
+<tr>
+<td align="left"><code>READ_COMMITTED</code></td>
+<td align="left">默认；每条语句取得新快照</td>
+<td align="left">多数短 OLTP；同一事务两次查询可看到不同已提交结果</td>
+</tr>
+<tr>
+<td align="left"><code>REPEATABLE_READ</code></td>
+<td align="left">事务级稳定快照；PG 还会阻止标准所允许的幻读</td>
+<td align="left">报表&#x2F;一致快照；写冲突可能返回 <code>40001</code></td>
+</tr>
+<tr>
+<td align="left"><code>SERIALIZABLE</code></td>
+<td align="left">SSI 检测无法串行化的读写依赖</td>
+<td align="left">复杂业务不变量；必须准备整体重试</td>
+</tr>
+</tbody></table></div>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token annotation punctuation">@Transactional</span><span class="token punctuation">(</span>isolation <span class="token operator">=</span> <span class="token class-name">Isolation</span><span class="token punctuation">.</span><span class="token constant">SERIALIZABLE</span><span class="token punctuation">)</span>
+<span class="token keyword">public</span> <span class="token keyword">void</span> <span class="token function">allocateQuota</span><span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token comment">// 整个业务单元必须可安全重试</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>隔离越高不等于一定更好。它可能增加回滚、等待或监控开销。即使是 <code>SERIALIZABLE</code>，Java 应用仍要捕获序列化失败并从事务入口重做整个业务单元，而不是只重放最后一条 SQL。</p>
+<h4 id="21-8-并发写入的首选工具"><a href="#21-8-并发写入的首选工具" class="headerlink" title="21.8 并发写入的首选工具"></a>21.8 并发写入的首选工具</h4><ol>
+<li><strong>数据库约束</strong>：唯一、外键、CHECK 和 NOT NULL 是最后防线。</li>
+<li><strong>单条条件更新</strong>：扣库存、状态机迁移优先用原子 SQL 和受影响行数判断。</li>
+<li><strong>乐观锁</strong>：低冲突场景用 <code>version</code> 条件；更新失败后重新读取并由业务决定重试。</li>
+<li><strong>悲观锁</strong>：确需串行修改同一记录时使用 <code>SELECT ... FOR UPDATE</code>，锁定顺序要一致。</li>
+<li><strong>幂等键</strong>：请求号&#x2F;业务号建立唯一约束，重复请求返回已有结果。</li>
+<li><strong>可重试事务</strong>：只对明确的瞬时冲突重试，业务操作必须幂等。</li>
+</ol>
+<p>乐观锁示例：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">UPDATE</span> orders
+<span class="token keyword">SET</span> <span class="token keyword">status</span> <span class="token operator">=</span> :nextStatus<span class="token punctuation">,</span>
+    version <span class="token operator">=</span> version <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span>
+    updated_at <span class="token operator">=</span> <span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">WHERE</span> id <span class="token operator">=</span> :id
+  <span class="token operator">AND</span> <span class="token keyword">status</span> <span class="token operator">=</span> :expectedStatus
+  <span class="token operator">AND</span> version <span class="token operator">=</span> :expectedVersion<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>若受影响行数为 0，可能是数据不存在、状态已经改变或版本冲突，不能无条件当成成功。</p>
+<p>任务抢占示例：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> id
+<span class="token keyword">FROM</span> job_queue
+<span class="token keyword">WHERE</span> <span class="token keyword">status</span> <span class="token operator">=</span> <span class="token string">'READY'</span>
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> priority <span class="token keyword">DESC</span><span class="token punctuation">,</span> id
+<span class="token keyword">FOR</span> <span class="token keyword">UPDATE</span> SKIP LOCKED
+<span class="token keyword">LIMIT</span> <span class="token number">10</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>SKIP LOCKED</code> 适合队列消费者分工，不适合需要完整一致结果的普通业务查询。</p>
+<h4 id="21-9-Transactional-常见失效与误用"><a href="#21-9-Transactional-常见失效与误用" class="headerlink" title="21.9 @Transactional 常见失效与误用"></a>21.9 <code>@Transactional</code> 常见失效与误用</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">现象</th>
+<th align="left">原因</th>
+<th align="left">处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">同类内部调用不生效</td>
+<td align="left"><code>this.method()</code> 没经过代理</td>
+<td align="left">拆到另一个 Bean，或在外部事务入口组织调用</td>
+</tr>
+<tr>
+<td align="left">自己 <code>new</code> 出来的 Service 不生效</td>
+<td align="left">对象不受 Spring 管理</td>
+<td align="left">由容器创建并注入</td>
+</tr>
+<tr>
+<td align="left">捕获异常后仍提交</td>
+<td align="left">异常没有离开代理边界</td>
+<td align="left">重新抛出，或明确 <code>setRollbackOnly()</code></td>
+</tr>
+<tr>
+<td align="left">checked exception 未回滚</td>
+<td align="left">默认通常只回滚 <code>RuntimeException</code>&#x2F;<code>Error</code></td>
+<td align="left">用合适异常体系或 <code>rollbackFor</code>；保持团队一致规则</td>
+</tr>
+<tr>
+<td align="left"><code>@Async</code>&#x2F;线程池内不共享事务</td>
+<td align="left">线程绑定资源不会自动跨线程</td>
+<td align="left">在线程内部新建事务，或改为可靠消息&#x2F;任务</td>
+</tr>
+<tr>
+<td align="left">private&#x2F;非代理入口不生效</td>
+<td align="left">代理无法截获预期调用，且代理类型&#x2F;版本规则不同</td>
+<td align="left">把事务入口设计为可从 Bean 外部调用的方法并写集成测试</td>
+</tr>
+<tr>
+<td align="left"><code>readOnly=true</code> 仍发生写入</td>
+<td align="left">它主要是提示，行为依赖驱动&#x2F;ORM&#x2F;数据库</td>
+<td align="left">权限、路由和数据库只读事务共同保证</td>
+</tr>
+<tr>
+<td align="left">内层异常已捕获，外层却 <code>UnexpectedRollbackException</code></td>
+<td align="left">共享事务已被标记 rollback-only</td>
+<td align="left">明确异常传播或重新设计传播边界</td>
+</tr>
+<tr>
+<td align="left">多数据源只回滚一个库</td>
+<td align="left">选错&#x2F;漏选事务管理器</td>
+<td align="left">明确 manager；跨库采用 XA 或最终一致性方案</td>
+</tr>
+<tr>
+<td align="left">方法执行完才报错</td>
+<td align="left">JPA 延迟到 flush&#x2F;commit 才发 SQL 或检查约束</td>
+<td align="left">在需要确定失败位置时显式 <code>flush()</code>，仍以最终 commit 为准</td>
+</tr>
+</tbody></table></div>
+<p>Spring 默认事务属性通常是 <code>REQUIRED</code>、数据库默认隔离、读写、底层默认超时，并对 <code>RuntimeException</code> 和 <code>Error</code> 回滚。不要只记注解；应验证代理是否存在、实际 manager、连接、数据库会话和提交结果。</p>
+<h4 id="21-10-JPA-与-MyBatis-的事务差异"><a href="#21-10-JPA-与-MyBatis-的事务差异" class="headerlink" title="21.10 JPA 与 MyBatis 的事务差异"></a>21.10 JPA 与 MyBatis 的事务差异</h4><p><strong>JPA&#x2F;Hibernate：</strong></p>
+<ul>
+<li>持久化上下文会做脏检查，实体修改不一定立即发送 SQL。</li>
+<li><code>save()</code>&#x2F;<code>persist()</code> 不代表已经提交；约束异常可能在 flush 或 commit 才出现。</li>
+<li>批量 JPQL&#x2F;原生更新可能绕过持久化上下文，应 clear&#x2F;refresh 或避免继续使用陈旧实体。</li>
+<li>懒加载依赖持久化上下文；不要用 Open Session in View 隐藏不清晰的查询和事务边界。</li>
+<li><code>readOnly=true</code> 可给驱动&#x2F;ORM优化提示，但不是授权控制。</li>
+</ul>
+<p><strong>MyBatis：</strong></p>
+<ul>
+<li>SQL 执行时机更直接，但事务仍由 JDBC 连接决定。</li>
+<li>使用 MyBatis-Spring 时应注入 Mapper&#x2F;<code>SqlSessionTemplate</code>，不要手动提交、回滚或关闭 Spring 管理的 Session。</li>
+<li>同一事务必须让 <code>SqlSessionFactoryBean</code> 和事务管理器使用同一 <code>DataSource</code>。</li>
+<li><code>ExecutorType.BATCH</code> 会推迟批次结果和错误暴露；需要分批 flush、限制事务规模并明确失败恢复。</li>
+<li>未进入 Spring 事务的 Mapper 调用可能被单独提交，不能假设连续调用天然属于一个事务。</li>
+</ul>
+<h4 id="21-11-超时、连接池和事务长度"><a href="#21-11-超时、连接池和事务长度" class="headerlink" title="21.11 超时、连接池和事务长度"></a>21.11 超时、连接池和事务长度</h4><figure class="code-block" data-lang="yaml"><figcaption class="code-block__bar"><span class="code-block__lang">YAML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-yaml" data-language="yaml" tabindex="0"><code class="language-yaml"><span class="token key atrule">spring</span><span class="token punctuation">:</span>
+  <span class="token key atrule">datasource</span><span class="token punctuation">:</span>
+    <span class="token key atrule">hikari</span><span class="token punctuation">:</span>
+      <span class="token comment"># 示例起点，不是生产通用答案；必须按数据库容量和压测调整</span>
+      <span class="token key atrule">maximum-pool-size</span><span class="token punctuation">:</span> <span class="token number">20</span>
+      <span class="token key atrule">minimum-idle</span><span class="token punctuation">:</span> <span class="token number">5</span>
+      <span class="token key atrule">connection-timeout</span><span class="token punctuation">:</span> <span class="token number">3000</span>
+      <span class="token key atrule">validation-timeout</span><span class="token punctuation">:</span> <span class="token number">1000</span>
+      <span class="token key atrule">max-lifetime</span><span class="token punctuation">:</span> <span class="token number">1800000</span>
+      <span class="token key atrule">keepalive-time</span><span class="token punctuation">:</span> <span class="token number">300000</span>
+  <span class="token key atrule">jpa</span><span class="token punctuation">:</span>
+    <span class="token key atrule">open-in-view</span><span class="token punctuation">:</span> <span class="token boolean important">false</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>容量关系：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">所有应用实例 maximumPoolSize 总和
++ 管理/迁移/监控连接
++ REQUIRES_NEW、调度和故障切换余量
+&lt; PostgreSQL 可安全承载的连接预算<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>connection-timeout</code> 是等待连接的时间，<code>@Transactional(timeout=...)</code> 是事务期限，数据库 <code>statement_timeout</code> 是语句期限，<code>lock_timeout</code> 是等锁期限；四者不是同一个参数。应用超时后还要确认 JDBC 取消是否送达、数据库语句是否仍运行，以及连接是否能安全复用。</p>
+<p>事务中避免：远程 HTTP、人工等待、大文件处理、无界循环、全表报表和大批量一次性写入。先准备数据，再用短事务完成必须原子提交的部分。</p>
+<h4 id="21-12-可重试事务"><a href="#21-12-可重试事务" class="headerlink" title="21.12 可重试事务"></a>21.12 可重试事务</h4><p>PostgreSQL 应用通常依据 SQLSTATE 而不是本地化错误文本分类：</p>
+<ul>
+<li><code>40001</code>：<code>serialization_failure</code>，应从事务入口整体重试。</li>
+<li><code>40P01</code>：<code>deadlock_detected</code>，通常可在幂等前提下整体重试。</li>
+<li><code>23505</code>：<code>unique_violation</code>，多数是业务冲突；仅在能证明属于并发生成竞争时重试。</li>
+<li>连接中断&#x2F;提交结果未知：不能直接假设回滚，应通过幂等键查询最终状态。</li>
+</ul>
+<p>重试要求：限制次数、指数退避加抖动、记录 attempt&#x2F;SQLSTATE&#x2F;traceId、整个事务重新读取数据。不要在持有旧事务或旧实体快照时只重试单条 SQL，也不要重试语法错误、权限错误和确定的约束失败。</p>
+<h4 id="21-13-跨数据库、MQ-和远程服务的一致性"><a href="#21-13-跨数据库、MQ-和远程服务的一致性" class="headerlink" title="21.13 跨数据库、MQ 和远程服务的一致性"></a>21.13 跨数据库、MQ 和远程服务的一致性</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">错误模型：数据库事务中 INSERT 订单 → 调支付 HTTP → 发 MQ → COMMIT
+问题：数据库能回滚，但已经成功的远程支付/MQ 不会被本地 rollback 撤销<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>常用选择：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">方案</th>
+<th align="left">适用</th>
+<th align="left">必须补齐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">本地事务 + Outbox</td>
+<td align="left">数据库状态变化后可靠发事件</td>
+<td align="left">唯一 event_id、后台发布、确认后标记、重复消费幂等、积压监控</td>
+</tr>
+<tr>
+<td align="left">MQ 事务消息</td>
+<td align="left">消息平台提供事务语义且团队有成熟运维</td>
+<td align="left">回查、半消息、超时和消费幂等</td>
+</tr>
+<tr>
+<td align="left">Saga&#x2F;补偿</td>
+<td align="left">长流程、多服务、允许中间状态</td>
+<td align="left">状态机、补偿幂等、人工处理和审计</td>
+</tr>
+<tr>
+<td align="left">XA&#x2F;2PC</td>
+<td align="left">少量资源且必须强原子、基础设施支持</td>
+<td align="left">协调器、超时、悬挂事务、性能和恢复演练</td>
+</tr>
+</tbody></table></div>
+<p>Outbox 最小表：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> outbox_event <span class="token punctuation">(</span>
+    event_id uuid <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    aggregate_type <span class="token keyword">text</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    aggregate_id <span class="token keyword">text</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    event_type <span class="token keyword">text</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    payload jsonb <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    created_at timestamptz <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">DEFAULT</span> <span class="token function">now</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    published_at timestamptz
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">CREATE</span> <span class="token keyword">INDEX</span> idx_outbox_unpublished
+<span class="token keyword">ON</span> outbox_event <span class="token punctuation">(</span>created_at<span class="token punctuation">,</span> event_id<span class="token punctuation">)</span>
+<span class="token keyword">WHERE</span> published_at <span class="token operator">IS</span> <span class="token boolean">NULL</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>业务记录与 Outbox 事件在同一数据库事务写入。发布者可能在“消息已发出但 published_at 未写回”时崩溃，所以系统应按至少一次投递设计，消费者以 <code>event_id</code> 幂等；不能把 Outbox 误称为恰好一次。</p>
+<p><code>@TransactionalEventListener(AFTER_COMMIT)</code> 适合进程内、允许丢失或可重建的提交后动作。它本身不持久化事件；若进程在提交后、监听完成前退出，动作可能丢失。</p>
+<h4 id="21-14-事务观测与排查"><a href="#21-14-事务观测与排查" class="headerlink" title="21.14 事务观测与排查"></a>21.14 事务观测与排查</h4><p>应用侧至少记录：事务入口、耗时、成功&#x2F;回滚、异常类型、SQLSTATE、重试次数和 traceId；不要记录密码、完整敏感参数或海量 SQL 正文。</p>
+<p>临时诊断可提高日志级别，问题结束后恢复：</p>
+<figure class="code-block" data-lang="yaml"><figcaption class="code-block__bar"><span class="code-block__lang">YAML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-yaml" data-language="yaml" tabindex="0"><code class="language-yaml"><span class="token key atrule">logging</span><span class="token punctuation">:</span>
+  <span class="token key atrule">level</span><span class="token punctuation">:</span>
+    <span class="token key atrule">org.springframework.transaction.interceptor</span><span class="token punctuation">:</span> TRACE
+    <span class="token key atrule">org.springframework.jdbc.datasource</span><span class="token punctuation">:</span> DEBUG<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>同时关联：</p>
+<ul>
+<li>Hikari 活跃、空闲、等待和超时连接数。</li>
+<li>PostgreSQL <code>pg_stat_activity</code> 的事务开始时间、state、wait event 和 application_name。</li>
+<li>锁等待&#x2F;死锁、回滚率、<code>idle in transaction</code>、慢事务和 WAL 增长。</li>
+<li>APM 中 Controller → Service → SQL&#x2F;MQ 的 trace，但数据库事务时间以真正的 begin&#x2F;commit 为准。</li>
+</ul>
+<p>排查顺序：确认是否经过代理 → 确认事务管理器&#x2F;数据源 → 确认传播和隔离 → 确认异常是否越过边界 → 确认 SQL 是否在同一连接 → 检查数据库提交、锁和 SQLSTATE。</p>
+<h4 id="21-15-事务测试与验收"><a href="#21-15-事务测试与验收" class="headerlink" title="21.15 事务测试与验收"></a>21.15 事务测试与验收</h4><ul>
+<li>单元测试验证领域规则，但不能证明真实数据库隔离、锁、约束和提交行为。</li>
+<li>使用与生产同类型&#x2F;主版本兼容的 PostgreSQL 做集成测试；不要用 H2 推断 PG 并发语义。</li>
+<li>Spring 测试上的 <code>@Transactional</code> 默认常在测试结束回滚，可能掩盖 commit 阶段异常、<code>AFTER_COMMIT</code> 监听和真实清理问题。</li>
+<li>对提交语义使用 <code>@Commit</code>、<code>TestTransaction</code> 或非事务测试，并在测试后显式清理。</li>
+<li>并发测试用两个独立线程和连接，通过屏障控制顺序，验证锁等待、版本冲突、死锁或 <code>40001</code> 重试。</li>
+<li>Outbox 测试至少覆盖提交成功、业务回滚、重复发布、消费者重复消费、发布后回写前崩溃和积压恢复。</li>
+<li>验收要检查最终数据库状态、约束、事件和审计记录，而不只断言 Java 方法没有抛异常。</li>
+</ul>
+<h4 id="21-16-事务设计检查清单"><a href="#21-16-事务设计检查清单" class="headerlink" title="21.16 事务设计检查清单"></a>21.16 事务设计检查清单</h4><ul>
+<li>事务边界是否对应一个完整业务用例，并保持足够短？</li>
+<li>业务唯一性、状态约束和余额&#x2F;库存不变量是否有数据库防线？</li>
+<li>并发冲突采用原子 SQL、乐观锁、悲观锁还是 Serializable，理由是什么？</li>
+<li><code>@Transactional</code> 是否经过代理，使用了正确事务管理器和数据源？</li>
+<li>checked exception、捕获异常和 rollback-only 是否符合预期？</li>
+<li><code>REQUIRES_NEW</code> 是否有真实必要，连接池是否有余量？</li>
+<li>是否存在事务内 HTTP&#x2F;MQ&#x2F;文件&#x2F;长计算？</li>
+<li>超时、死锁、序列化失败和提交结果未知怎样恢复？</li>
+<li>跨系统是否使用 Outbox&#x2F;事务消息&#x2F;Saga，并保证幂等和可对账？</li>
+<li>是否用真实 PostgreSQL 验证了提交、回滚、并发和恢复？</li>
+</ul>
+<p>更完整的 Spring AOP、代理和容器调用链见 Spring 基础理解；多数据源兼容边界要结合具体项目验证。</p>
+<h3 id="22-官方资料"><a href="#22-官方资料" class="headerlink" title="22. 官方资料"></a>22. 官方资料</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/">PostgreSQL 17 文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/sql-explain.html">PostgreSQL EXPLAIN</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/pgstatstatements.html">pg_stat_statements</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/auto-explain.html">auto_explain</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/runtime-config-statistics.html">运行时统计与 track_io_timing</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/routine-vacuuming.html">VACUUM 与 autovacuum</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/monitoring-locks.html">锁监控</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/ddl-partitioning.html">声明式分区</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/sql-createextension.html">CREATE EXTENSION</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/postgres-fdw.html">postgres_fdw</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/pgtrgm.html">pg_trgm</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.timescale.com/use-timescale/latest/hypertables/">TimescaleDB Hypertables</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.citusdata.com/en/stable/installation/single_node_debian.html">Citus 安装与配置</a></li>
+<li><a target="_blank" rel="noopener" href="https://debezium.io/documentation/reference/stable/connectors/postgresql.html">Debezium PostgreSQL Connector</a></li>
+<li><a target="_blank" rel="noopener" href="https://doris.apache.org/docs/4.x/key-features/data-model/">Apache Doris 数据模型</a></li>
+<li><a target="_blank" rel="noopener" href="https://doris.apache.org/docs/4.x/query-acceleration/materialized-view/intro/">Apache Doris 物化视图</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-framework/reference/data-access/transaction.html">Spring Framework 事务管理</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-decl-explained.html">Spring 声明式事务实现</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html">Spring 事务传播行为</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-framework/reference/data-access/jdbc/connections.html">Spring JDBC 连接与事务管理器</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html">Spring 事务事件</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-data/jpa/reference/jpa/transactions.html">Spring Data JPA 事务</a></li>
+<li><a target="_blank" rel="noopener" href="https://mybatis.org/spring/transactions.html">MyBatis-Spring 事务</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/transaction-iso.html">PostgreSQL 事务隔离</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/mvcc-serialization-failure-handling.html">PostgreSQL 序列化失败处理</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.postgresql.org/docs/17/errcodes-appendix.html">PostgreSQL SQLSTATE 错误码</a></li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>面试中最有价值的不是背某个执行计划节点，而是展示一次完整调优：真实慢请求、数据分布、执行计划、根因、方案、副作用和复测。PG 与 Doris 的组合也应从业务事实源和分析 SLA 出发，而不是为了技术栈而同步两份数据。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/19/postgres-doris-architecture/">https://mirror18.github.io/2026/09/19/postgres-doris-architecture/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%80%A7%E8%83%BD/">
+                                    <span class="chip bg-color">数据库性能</span>
+                                </a>
+                            
+                                <a href="/tags/OLTP-%E4%B8%8E-OLAP/">
+                                    <span class="chip bg-color">OLTP 与 OLAP</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/19/pbac-rpa-design/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="多维表格、PBAC 权限与 RPA 自动化设计">
+                        
+                        <span class="card-title">多维表格、PBAC 权限与 RPA 自动化设计</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%A4%9A%E7%BB%B4%E8%A1%A8%E6%A0%BC/">
+                        <span class="chip bg-color">多维表格</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9D%83%E9%99%90%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/">
+                        <span class="chip bg-color">权限与自动化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/14/backlog-spec-kit/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="Backlog 与 Spec Kit 业务边界治理实践">
+                        
+                        <span class="card-title">Backlog 与 Spec Kit 业务边界治理实践</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-14
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/AI-%E7%BC%96%E7%A8%8B/">
+                        <span class="chip bg-color">AI 编程</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%A1%B9%E7%9B%AE%E6%8E%A7%E5%88%B6%E9%9D%A2/">
+                        <span class="chip bg-color">项目控制面</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

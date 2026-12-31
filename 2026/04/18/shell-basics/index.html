@@ -1,0 +1,1271 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="shell基本概念, Mirror&#39;s blog">
+    <meta name="description" content="来源：GNU Bash 官方手册 https://www.gnu.org/software/bash/manual/（个人学习笔记）
+
+Shell 本身的语法比较简单，重点是要结合 linux 上的命令去处理。
+
+这个严格上来说算不上编程语">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>shell基本概念 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-3.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">shell基本概念</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E8%BF%90%E7%BB%B4/">
+                                <span class="chip bg-color">运维</span>
+                            </a>
+                        
+                            <a href="/tags/shell/">
+                                <span class="chip bg-color">shell</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                运维
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-04-18
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.5k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    13 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>来源：GNU Bash 官方手册 <a target="_blank" rel="noopener" href="https://www.gnu.org/software/bash/manual/%EF%BC%88%E4%B8%AA%E4%BA%BA%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%89">https://www.gnu.org/software/bash/manual/（个人学习笔记）</a></p>
+<ol>
+<li>Shell 本身的语法比较简单，重点是要结合 linux 上的命令去处理。</li>
+</ol>
+<p>这个严格上来说算不上编程语言。因为他的特殊功能都是通过 linux 上的命令去提供的。</p>
+<p>本身能提供的就是业务处理。所以将 shell 和 linux 上的命令分开确实是不太明智。</p>
+<h2 id="基础"><a href="#基础" class="headerlink" title="基础"></a>基础</h2><p>对于任何一个脚本来说。本质上就是输入，输出。根据数据状态判断业务运行逻辑。</p>
+<p>而对于 shell 来说。能做的确实不多，判断状态，外加循环。剩下的功能都是在调用 linux 上本身的命令。</p>
+<p>本质上这个难也是因为 linux 上的命令太多，以及不知道自己要干什么。</p>
+<p>以几个方面对命令分类。</p>
+<p>首先就是查看当前系统状态。包含进程，磁盘和 cpu 的消耗。</p>
+<p> Ps ，top, df ,du</p>
+<p> 然后是查看网络配置。包含防火墙之类的。<br> ifconfig, netstat 。</p>
+<p>剩下的就是文本操作，在 linux 上，文件才是一等公民，</p>
+<p>Read ,echo , awk, less 。等等等</p>
+<p>后面的就是组合操作了。 | 通道符。可以理解左边输出到 terminal 上的东西作为参数输入到 | 的右边了。这样就符合所谓的文本一等公民了。本质上就是对输入输出流的一种定义。</p>
+<p>当然命令不会这么简单的就这么分类。剩下的就是属于插件类命令。具体干什么看程序的定义。毕竟也有编译之类的存在。</p>
+<p>还有运行程序。这些都很简单。</p>
+<h2 id="Shell-规则"><a href="#Shell-规则" class="headerlink" title="Shell 规则"></a>Shell 规则</h2><p>分为两部分，这里主要是怎么作为编程语言去使用。</p>
+<h3 id="Shell-关键字详解"><a href="#Shell-关键字详解" class="headerlink" title="Shell 关键字详解"></a>Shell 关键字详解</h3><p>Shell 的 “ 关键字 “ 通常指构成脚本逻辑结构的保留字以及内置命令。它们用于控制流程、定义结构和变量作用域。</p>
+<h3 id="流程控制关键字"><a href="#流程控制关键字" class="headerlink" title="流程控制关键字"></a>流程控制关键字</h3><p>这是脚本逻辑的核心，决定了代码执行的顺序。</p>
+<ol>
+<li>条件判断：<br>if, then, elif, else, fi：这是最基本的条件判断结构。if 后跟判断条件，then 后执行逻辑，fi 表示判断块结束。<br>case, esac：用于多分支选择结构，类似于其他语言中的 switch-case。case 变量 in 匹配模式后执行相应命令，esac 是结束标记。</li>
+<li>循环结构：<br>for, in, do, done：用于遍历列表。常见形式有 C 语言风格（for ((i&#x3D;0; i&lt;10; i++))）和 Python 风格（for i in list）。<br>while, until：while 在条件为真时循环，until 在条件为假时循环，它们都需要配合 do 和 done 使用。<br>break, continue：用于控制循环内部的跳转，break 跳出循环，continue 跳过本次循环。</li>
+<li>选择菜单：<br>select：用于生成交互式菜单，常与 case 配合使用。</li>
+<li>函数与作用域关键字<br>用于模块化代码和管理变量的生命周期。<br>function：用于定义函数。在 Bash 中，定义函数可以省略 function 关键字，直接使用 函数名 () 的形式，但 function 关键字能提高代码可读性。<br>local：用于在函数内部声明局部变量。如果不使用 local，函数内的变量默认是全局的，会污染外部命名空间。<br>return：用于函数返回值。注意，Shell 函数的返回值只能是整数（0-255），通常表示执行状态，而非计算结果。<br>exit：用于终止整个脚本的执行，并返回一个退出状态码给系统。</li>
+<li>变量操作关键字<br>readonly：将变量声明为只读，之后无法修改或删除。<br>unset：删除变量（注意：不能删除 readonly 变量）。<br>export：将变量导出为环境变量，使其在子进程中也能访问。<br>declare &#x2F; typeset：用于声明变量的类型（如整数、数组），但在规范编写中，通常建议仅用于关联数组。</li>
+<li>其他常用内置命令（常作关键字使用）<br>echo：打印文本到标准输出。<br>read：从标准输入读取数据，常用于交互式脚本。<br>test 或 [ ]：用于条件测试，检查文件属性、字符串或数值比较。<br>exec：执行命令并替换当前 Shell 进程。</li>
+</ol>
+<h2 id="Shell-脚本怎么写：语法与结构"><a href="#Shell-脚本怎么写：语法与结构" class="headerlink" title="Shell 脚本怎么写：语法与结构"></a>Shell 脚本怎么写：语法与结构</h2><p>编写 Shell 脚本不仅仅是堆砌命令，还需要遵循特定的语法规则。</p>
+<ol>
+<li><p>脚本的基本骨架<br>一个规范的 Shell 脚本通常包含以下部分：<br>Shebang (#!)：脚本的第一行，指定解释器路径，如 #!&#x2F;bin&#x2F;bash 或 #!&#x2F;usr&#x2F;bin&#x2F;env bash。<br>注释 (#)：以 # 开头的行被视为注释，用于解释代码逻辑。<br>代码块：包含变量定义、函数定义和主逻辑代码。<br>示例结构：</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+<span class="token comment">## 0.3 这是一个示例脚本</span>
+
+<span class="token comment">## 0.4 变量定义</span>
+<span class="token assign-left variable">VAR</span><span class="token operator">=</span><span class="token string">"Hello"</span>
+
+<span class="token comment">## 0.5 函数定义</span>
+<span class="token keyword">function</span> <span class="token function-name function">greet</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token builtin class-name">local</span> <span class="token assign-left variable">name</span><span class="token operator">=</span><span class="token variable">$1</span>
+    <span class="token builtin class-name">echo</span> <span class="token string">"<span class="token variable">$VAR</span>, <span class="token variable">$name</span>"</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token comment">## 0.6 主逻辑</span>
+greet <span class="token string">"World"</span>
+<span class="token builtin class-name">exit</span> <span class="token number">0</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+</li>
+<li><p>变量的定义与使用<br>Shell 变量默认为字符串类型，定义时等号两边不能有空格。<br>定义：name&#x3D;”value”。<br>使用：使用 $ 符号引用，如 $name 或 ${name}（推荐后者，可明确变量边界）。<br>特殊变量：<br>$0：脚本名称。<br>$1 - $n：第 n 个参数。<br>$#：参数个数。<br>$@ &#x2F; $*：所有参数。<br>$?：上一个命令的退出状态（0 表示成功）。<br><code>$$：当前进程 PID。</code></p>
+</li>
+<li><p>运算与判断<br>Shell 不支持原生的数学运算，需要通过特定语法实现。</p>
+</li>
+</ol>
+<p>数学运算：推荐使用 <code>$(( ))</code> 或 <code>$[ ]</code>，例如 <code>result=$ ((a + b))</code>。</p>
+<p>条件测试：推荐使用 <code> 而非 `[ ]` 或 test。</code> 是 Bash 的扩展语法，支持正则匹配且逻辑更严密，不易出错。</p>
+<p>数值比较：-eq (等于), -ne (不等于), -gt (大于), -lt (小于) 等。</p>
+<p>字符串比较：&#x3D; 或 &#x3D;&#x3D; (相等), !&#x3D; (不等), -z (空字符串) 等。</p>
+<p>文件测试：-f (文件存在), -d (目录存在) 等。</p>
+<ol start="4">
+<li>引号与转义</li>
+</ol>
+<p>单引号 <code>&#39; &#39;</code>：原样输出，不解析变量和命令。</p>
+<p>双引号 <code>&quot; &quot;</code>：解析变量和命令，但保留空格和特殊字符的字面量（除了 <code>$</code>、<code>`</code>、<code>\</code>）。</p>
+<p>反引号 <code>` `</code> 或 <code>$()</code>：命令替换，执行命令并将结果赋值给变量。推荐使用 <code>$()</code>，因为它更直观且支持嵌套。</p>
+<h2 id="编写规范与最佳实践"><a href="#编写规范与最佳实践" class="headerlink" title="编写规范与最佳实践"></a>编写规范与最佳实践</h2><p>为了写出健壮、易维护的 Shell 脚本，建议遵循以下规范：</p>
+<ol>
+<li><p>代码风格：<br>缩进：使用 4 个空格进行缩进，避免使用 Tab 键。<br>命名：变量名使用小写（环境变量除外），函数名使用下划线分隔（如 get_data）。<br>大括号：引用变量时，除了特殊变量（如 $1），建议统一使用 ${var} 格式，以避免歧义。</p>
+</li>
+<li><p>安全性建议：<br>变量引用：所有变量引用建议用双引号括起来（如 “$var”），防止变量为空或包含空格时引发错误。<br>函数变量：在函数内部修改变量时，务必使用 local 声明，防止影响全局环境。<br>错误检查：对于关键操作（如 cd 目录），建议检查返回值，失败时退出脚本，例如 cd &#x2F;some&#x2F;path || exit。</p>
+</li>
+<li><p>现代写法偏好：</p>
+</li>
+</ol>
+<p>使用 <code>[[ ]]</code> 进行条件测试，代替 <code>[ ]</code>。</p>
+<p>使用 <code>$(command)</code> 代替反引号 <code>`command`</code> 进行命令替换。</p>
+<p>使用 <code>(( ))</code> 进行数值运算和比较，比 -gt 等操作符更直观。</p>
+<h2 id="Linux-命令"><a href="#Linux-命令" class="headerlink" title="Linux 命令"></a>Linux 命令</h2><p>这里以功能使用为核心。不然命令也记不下</p>
+<h3 id="排查磁盘空间不足"><a href="#排查磁盘空间不足" class="headerlink" title="排查磁盘空间不足"></a>排查磁盘空间不足</h3><p>分两种情况。一个是实际占有，也就是说磁盘上有大文件夹存在，经常出现的是日志文件。第二种是程序占用已删除文件。这种出现于，服务器上已经将大量占用磁盘空间的文件删除了。但是仍然还有进程在持有他。</p>
+<p>首先是查看命令。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">df</span> <span class="token parameter variable">-h</span>  <span class="token comment"># 查看当前磁盘容量</span>
+<span class="token function">df</span> <span class="token parameter variable">-i</span> <span class="token comment"># 查看inode 使用节点数，</span>
+<span class="token function">df</span> <span class="token parameter variable">-T</span> <span class="token comment"># 查看磁盘类型</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>上面的命令会详细展示当前系统可用的磁盘空间。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">du</span> <span class="token parameter variable">-h</span> <span class="token parameter variable">-d</span> <span class="token number">1</span> / <span class="token comment"># 查看根目录下，每个文件夹的大小，并且转换为人类的语言</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>上面是显示实际文件占用空间大小。</p>
+<p>但系统运行磁盘大小是根据 <code>df </code> 命令查得的。</p>
+<p>而最根本的原因其实是在于删除文件不规范。</p>
+<p>在清理文件的时候，不能饿使用 <code>rm</code> 命令，这样是删除了文件，但同时有进程在占用，所以在空间上被删除了，但是实际仍然在占用</p>
+<p>而针对这样的文件，可以使用</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">cat</span> /dev/null <span class="token operator">></span> 日志文件.log <span class="token comment"># 这样就可以将市级文件大小给覆盖，而又不会泄露句柄</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>如果文件被删除了，那重启这个进程吧。</p>
+<p>当 <code>df</code> 和 <code>du</code> 命令两者空间大小差距大的时候，可以使用 <code>lsof</code> 命令查看当前被进程占用的文件。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">lsof</span> <span class="token operator">|</span> <span class="token function">grep</span> deleted  <span class="token comment"># 用于筛选出被删除的文件</span>
+
+<span class="token function">lsof</span> <span class="token parameter variable">-i</span> :8080
+
+<span class="token function">lsof</span> <span class="token parameter variable">-p</span> <span class="token number">1234</span>
+
+<span class="token function">lsof</span> /var/log/messages<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>在展示的第一列是进程名，第二列是 PID 。最后显示的是文件路径。可以根据这个来进行查找要重启的进程。</p>
+<p>停止的话依靠下面的命令</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">kill</span> <span class="token parameter variable">-9</span> PID <span class="token comment"># 关闭单独的进程</span>
+<span class="token function">killall</span> <span class="token parameter variable">-9</span> 进程名
+<span class="token function">pkill</span> <span class="token parameter variable">-9</span> 进程名<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>当然一般情况下，其实是 rsyslog 这个系统日志工具给占用的。这个时候重启下就好了。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">systemctl restart rsyslog<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<h3 id="文件查找"><a href="#文件查找" class="headerlink" title="文件查找"></a>文件查找</h3><p>有两种实现方法。一个是直接使用 <code>find</code> 命令</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">find</span> / <span class="token parameter variable">-name</span> <span class="token string">"*.log"</span> <span class="token comment"># 根路径下 按照文件名去查找结尾为log的文件</span>
+<span class="token function">find</span> / <span class="token parameter variable">-type</span> f <span class="token parameter variable">-name</span> <span class="token string">"*.txt"</span> <span class="token comment"># type 是指定类型，f是文件，d是目录，l是软连接</span>
+<span class="token function">find</span> / <span class="token parameter variable">-type</span> d <span class="token parameter variable">-name</span> <span class="token string">"test"</span>
+
+<span class="token function">find</span> / <span class="token parameter variable">-size</span> +100M    <span class="token comment"># 大于 100M</span>
+<span class="token function">find</span> / <span class="token parameter variable">-size</span> <span class="token parameter variable">-1G</span>      <span class="token comment"># 小于 1G</span>
+<span class="token function">find</span> / <span class="token parameter variable">-size</span> 50M      <span class="token comment"># 等于 50M</span>
+<span class="token function">find</span> / <span class="token parameter variable">-mtime</span> <span class="token parameter variable">-1</span>    <span class="token comment"># 1天内修改过</span>
+<span class="token function">find</span> / <span class="token parameter variable">-mtime</span> +7    <span class="token comment"># 7天前修改过</span>
+<span class="token function">find</span> /var/log <span class="token parameter variable">-name</span> <span class="token string">"*.log"</span> <span class="token parameter variable">-exec</span> <span class="token function">rm</span> <span class="token parameter variable">-rf</span> <span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span> <span class="token punctuation">\</span><span class="token punctuation">;</span> <span class="token comment"># 找到兵删除所有log文件</span>
+<span class="token function">find</span> / <span class="token parameter variable">-user</span> root <span class="token comment"># 按照用户找</span>
+<span class="token function">find</span> / <span class="token parameter variable">-perm</span> <span class="token number">777</span> <span class="token comment"># 按照权限</span>
+<span class="token function">find</span> / <span class="token parameter variable">-maxdepth</span> <span class="token number">2</span> <span class="token parameter variable">-name</span> <span class="token string">"*.log"</span> <span class="token comment"># 限制查找层级</span>
+<span class="token function">find</span> / <span class="token parameter variable">-iname</span> <span class="token string">"*.Log"</span> <span class="token comment"># 忽略大小写</span>
+<span class="token function">find</span> / <span class="token parameter variable">-empty</span> <span class="token comment"># 查找空目录</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>而这是基于所有东西都是文件的基础之上。所以有另外的方法</p>
+<p>就是用 grep 命令</p>
+<p><code>grep</code> 是搜索文本中的关键词，平平无奇，但是结合管道命令就不一样了。<code>|</code> 将左边的输出文本输入到右边当文本使用。所以可以结合 <code>ls</code> 命令，然后查找文件名或者路径名。</p>
+<p>同时他也有他自己的参数可以用。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">grep</span> <span class="token parameter variable">-i</span> <span class="token string">"error"</span> log.log <span class="token comment"># 忽略大小写查找文件中含有此文本的行</span>
+<span class="token function">grep</span> <span class="token parameter variable">-v</span> <span class="token string">"debug"</span> log.log <span class="token comment"># 反向匹配，也就是排除这个行的</span>
+<span class="token function">grep</span> <span class="token parameter variable">-n</span> <span class="token string">"error"</span> log.log <span class="token comment"># 显示行号</span>
+<span class="token function">grep</span> <span class="token parameter variable">-c</span> <span class="token string">"error"</span> log.log <span class="token comment"># 只显示匹配行数</span>
+<span class="token function">grep</span> <span class="token parameter variable">-r</span> <span class="token string">"java"</span> /opt/ <span class="token comment"># 递归搜索文件夹里面的所有文件</span>
+<span class="token function">grep</span> <span class="token parameter variable">-rl</span> <span class="token string">"error"</span> /var/log/ <span class="token comment"># 只显示匹配的文件名</span>
+<span class="token function">grep</span> <span class="token parameter variable">-w</span> <span class="token string">"abc"</span> file.log <span class="token comment"># 全词匹配</span>
+<span class="token function">grep</span> <span class="token parameter variable">-E</span> <span class="token string">"error|warn|info"</span> log.log <span class="token comment"># 正则匹配</span>
+<span class="token function">grep</span> <span class="token parameter variable">-A</span> <span class="token number">2</span> <span class="token string">"error"</span> log.log <span class="token comment"># 匹配行后两行</span>
+<span class="token function">grep</span> <span class="token parameter variable">-B</span> <span class="token number">2</span> <span class="token string">"error"</span> log.log <span class="token comment"># 匹配行前2行</span>
+<span class="token function">grep</span> <span class="token parameter variable">-C</span> <span class="token number">2</span> <span class="token string">"error"</span> log.log <span class="token comment"># 匹配行前后3行</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="网络排查"><a href="#网络排查" class="headerlink" title="网络排查"></a>网络排查</h3><p>网络这一块比较复杂。需要明白自己的需求再去处理。</p>
+<p>首先是测试与外部网络的连通性。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">ping</span> www.baidu.com<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+<p>这个是基于 <code>ICMP</code> 协议。但一般来讲，会被禁掉。<br>一般要处理的话，就要基于 <code>TCP</code> 协议。这里有以下的内容</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">telnet <span class="token number">127.0</span>.0.1 <span class="token number">8080</span> <span class="token comment"># telnet协议是在TCP 协议之上，</span>
+<span class="token function">traceroute</span> <span class="token number">127.0</span>.0.1 <span class="token comment"># 使用UDP 协议处理，不指定端口，因为是用ICMP 来返回是否可达</span>
+<span class="token function">traceroute</span> <span class="token parameter variable">-I</span> <span class="token number">127.0</span>.0.1 <span class="token comment"># 使用ICMP 协议进行探测，类似ping</span>
+<span class="token function">traceroute</span> <span class="token parameter variable">-n</span> <span class="token parameter variable">-m</span> <span class="token number">15</span> <span class="token parameter variable">-w</span> <span class="token number">3</span> <span class="token parameter variable">-q</span> <span class="token number">2</span> <span class="token parameter variable">-f</span> <span class="token number">5</span> <span class="token parameter variable">-T</span> <span class="token parameter variable">-p</span> <span class="token number">80</span> <span class="token number">127.0</span>.0.1 <span class="token comment"># 使用TCP 协议进行探测，-n 不反向解析路由发送过来的ip域名。-m 是最大跳数， -w 是超市时间，-q 每跳发送两个包，-f 从第五跳开始追踪，-T 指定TCP 协议。-p 指定端口</span>
+
+tracert <span class="token number">127.0</span>.0.1 <span class="token comment"># 但是不支持TCP 和指定端口</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>第二种就是处理当前环境上的网络了。用于排查当前机器的网络状态统计。</p>
+<p><code>netstat</code></p>
+<p>参数全称作用</p>
+<p>-t	–tcp	只显示 TCP 协议的连接</p>
+<p>-u	–udp	只显示 UDP 协议的连接</p>
+<p>-n	–numeric	不解析域名 &#x2F; 服务名，直接显示 IP: 端口（速度快，最常用）</p>
+<p>-l	–listening	只显示 正在监听 的端口（看服务有没有启动成功）</p>
+<p>-p	–program	显示 占用端口的进程 PID 和程序名（排查端口占用神器）</p>
+<p>-a	–all	显示所有连接（监听 + 已建立）</p>
+<p>-r	–route	显示 路由表（相当于 route -n）</p>
+<p>-i	–interface	显示 网卡接口状态（相当于 ifconfig）</p>
+<p>-s	–statistics	显示各协议的网络统计信息（排查网络异常）</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">netstat</span> <span class="token parameter variable">-tunlp</span>
+<span class="token function">netstat</span> <span class="token parameter variable">-antp</span>
+<span class="token function">netstat</span> <span class="token parameter variable">-r</span> 
+<span class="token function">netstat</span> <span class="token parameter variable">-i</span>
+
+<span class="token function">wc</span> <span class="token parameter variable">-l</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="防火墙"><a href="#防火墙" class="headerlink" title="防火墙"></a>防火墙</h3><p>个人或者云端，防火墙都是要么不用，要么权限是隔离开的。但是在企业中，会需要自己去操作防火墙，去进行应用放行。</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">iptables <span class="token parameter variable">-I</span> INPUT <span class="token parameter variable">-p</span> tcp <span class="token parameter variable">--dport</span> <span class="token number">6443</span> <span class="token parameter variable">-j</span> ACCEPT<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>进行放行端口。</p>
+<p>这里有几个需要注意的点是，<code>iptables</code> 上面的规则默认情况下是重启后就没的，除非进行持久化。 <code>firewall</code> 一般是找这个应用，去看如何进行放行的。</p>
+<p><code>docker</code> 一般会 和 <code>firewall</code> 起冲突，需要看关闭哪一个的管理了。</p>
+<ol>
+<li>Linux 很强大，但是这份强大是建立在对整个系统的熟悉之上。他把大部分的权限都交给你，而你就是要去相信自己敲下的命令。</li>
+<li>吐槽下这东西的强大还是建立在 linux 的软件之上的。也就是所谓的命令。</li>
+</ol>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/04/18/shell-basics/">https://mirror18.github.io/2026/04/18/shell-basics/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E8%BF%90%E7%BB%B4/">
+                                    <span class="chip bg-color">运维</span>
+                                </a>
+                            
+                                <a href="/tags/shell/">
+                                    <span class="chip bg-color">shell</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/04/18/rpc-basics/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-0.svg" class="responsive-img" alt="简易RPC框架-基本概念">
+                        
+                        <span class="card-title">简易RPC框架-基本概念</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-04-18
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E5%90%8E%E7%AB%AF/" class="post-category">
+                                    后端
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/RPC/">
+                        <span class="chip bg-color">RPC</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F/">
+                        <span class="chip bg-color">分布式</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/04/18/zookeeper/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="zookeeper">
+                        
+                        <span class="card-title">zookeeper</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-04-18
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/docker/">
+                        <span class="chip bg-color">docker</span>
+                    </a>
+                    
+                    <a href="/tags/zookeeper/">
+                        <span class="chip bg-color">zookeeper</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E5%8D%8F%E8%B0%83/">
+                        <span class="chip bg-color">分布式协调</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,1375 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="多维表格、PBAC 权限与 RPA 自动化设计, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+多维表格不是“数据库表套 UI”，而是 Schema、记录、视图、公式、关联、权限、版本与自动化共同组成的元数据驱动平台。
+动态字段存储应依据字段变化、过滤聚合、约束和审计选择关系列、JSONB、EAV 或混合模型。
+RBAC 解">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>多维表格、PBAC 权限与 RPA 自动化设计 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-6.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">多维表格、PBAC 权限与 RPA 自动化设计</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%A4%9A%E7%BB%B4%E8%A1%A8%E6%A0%BC/">
+                                <span class="chip bg-color">多维表格</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%9D%83%E9%99%90%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/">
+                                <span class="chip bg-color">权限与自动化</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-19
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    2.8k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    10 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>多维表格不是“数据库表套 UI”，而是 Schema、记录、视图、公式、关联、权限、版本与自动化共同组成的元数据驱动平台。</li>
+<li>动态字段存储应依据字段变化、过滤聚合、约束和审计选择关系列、JSONB、EAV 或混合模型。</li>
+<li>RBAC 解决稳定角色能力，PBAC&#x2F;ABAC 依据主体、资源、动作和环境策略解决行列级动态授权；授权必须下推到查询。</li>
+<li>公式字段应解析为 AST，构建依赖 DAG，检测环并做增量重算。</li>
+<li>RPA&#x2F;自动化是可靠执行系统，需要幂等、防循环、重试、补偿、配额、Secret 管理和人工介入，而不只是“触发一个脚本”。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-产品能力边界"><a href="#1-产品能力边界" class="headerlink" title="1. 产品能力边界"></a>1. 产品能力边界</h3><p>典型多维表格能力：</p>
+<ul>
+<li>Workspace&#x2F;Base&#x2F;Table 多租户组织。</li>
+<li>文本、数字、日期、人员、枚举、附件、关联、查找、公式等字段。</li>
+<li>记录的新增、批量编辑、导入、导出和历史。</li>
+<li>个人&#x2F;共享视图的筛选、排序、分组、隐藏和冻结。</li>
+<li>行、列、视图和动作权限。</li>
+<li>表间关联、反向关联、汇总和计算。</li>
+<li>自动化触发器、条件、动作、执行记录。</li>
+<li>Webhook、开放 API、插件或 RPA 集成。</li>
+</ul>
+<p>非目标也要明确：它不是无限规模 OLAP、任意代码执行环境或无约束的关系数据库替代品。</p>
+<h3 id="2-领域模型"><a href="#2-领域模型" class="headerlink" title="2. 领域模型"></a>2. 领域模型</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">Workspace
+ └─ Base
+     ├─ Member / Role / Policy
+     └─ Table
+         ├─ FieldDefinition
+         │   ├─ type
+         │   ├─ config
+         │   └─ schemaVersion
+         ├─ Record
+         │   ├─ system fields
+         │   └─ CellValue
+         ├─ View
+         │   ├─ filter AST
+         │   ├─ sort/group
+         │   └─ field visibility
+         ├─ FormulaDependency
+         ├─ Revision / AuditLog
+         └─ Automation
+             ├─ Trigger
+             ├─ Condition
+             ├─ Action
+             └─ Execution<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>稳定标识：字段改名不能改变 fieldId，视图和公式引用 ID 而非展示名。</p>
+<h3 id="3-字段类型系统"><a href="#3-字段类型系统" class="headerlink" title="3. 字段类型系统"></a>3. 字段类型系统</h3><p>每种字段类型应实现统一协议：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">validate(input, config)
+normalize(input, config)
+serialize(value)
+deserialize(raw)
+compare(a, b)
+supportedOperators()
+compileFilter(operator, value)
+render(value, locale)
+convertFrom(sourceType, value)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>字段配置示例：</p>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_amount"</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"decimal"</span><span class="token punctuation">,</span>
+  <span class="token property">"config"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+    <span class="token property">"scale"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+    <span class="token property">"roundingMode"</span><span class="token operator">:</span> <span class="token string">"HALF_UP"</span><span class="token punctuation">,</span>
+    <span class="token property">"min"</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    <span class="token property">"currency"</span><span class="token operator">:</span> <span class="token string">"CNY"</span>
+  <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+  <span class="token property">"schemaVersion"</span><span class="token operator">:</span> <span class="token number">3</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>类型变更需要：兼容性检查、样本预览、异步迁移、失败明细、双读&#x2F;回滚策略和历史版本解释。</p>
+<h3 id="4-动态字段存储"><a href="#4-动态字段存储" class="headerlink" title="4. 动态字段存储"></a>4. 动态字段存储</h3><h4 id="4-1-关系列"><a href="#4-1-关系列" class="headerlink" title="4.1 关系列"></a>4.1 关系列</h4><p>优点是类型、约束和执行计划最好；缺点是频繁 DDL 和多租户表数量治理复杂。适合字段集合相对稳定的强业务表。</p>
+<h4 id="4-2-JSONB"><a href="#4-2-JSONB" class="headerlink" title="4.2 JSONB"></a>4.2 JSONB</h4><figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> record <span class="token punctuation">(</span>
+    id <span class="token keyword">bigint</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    tenant_id <span class="token keyword">bigint</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    table_id <span class="token keyword">bigint</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    schema_version <span class="token keyword">int</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    <span class="token keyword">values</span> jsonb <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    version <span class="token keyword">int</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    created_at timestamptz <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    updated_at timestamptz <span class="token operator">NOT</span> <span class="token boolean">NULL</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>适合整行读取和变化快的扩展字段。高频字段可用表达式索引或抽出关系列，但索引数量必须受控。</p>
+<h4 id="4-3-EAV"><a href="#4-3-EAV" class="headerlink" title="4.3 EAV"></a>4.3 EAV</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">record(id, table_id, ...)
+cell(record_id, field_id, value_type, value_text, value_number, value_time, ...)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>适合高度稀疏、字段级审计和独立更新；代价是多条件筛选、排序、聚合需要多次 JOIN&#x2F;自连接，类型约束与索引复杂。</p>
+<h4 id="4-4-混合模型"><a href="#4-4-混合模型" class="headerlink" title="4.4 混合模型"></a>4.4 混合模型</h4><p>常用折中：</p>
+<ul>
+<li>Record 保存租户、表、版本、审计等固定字段。</li>
+<li>动态 values 使用 JSONB 或 Cell 表。</li>
+<li>高频筛选&#x2F;排序字段建立受控索引或物化投影。</li>
+<li>分析数据异步同步到 OLAP。</li>
+</ul>
+<h3 id="5-Schema-版本"><a href="#5-Schema-版本" class="headerlink" title="5. Schema 版本"></a>5. Schema 版本</h3><p>每条记录应能解释自己按哪个 Schema 写入。读取流程：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">记录 schemaVersion
+  → 加载对应字段定义
+  → 解析/迁移为当前读取模型
+  → 返回 API DTO<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>不能只保存“当前字段定义”，否则字段类型、公式或枚举变化后历史数据失去语义。</p>
+<h3 id="6-查询-DSL"><a href="#6-查询-DSL" class="headerlink" title="6. 查询 DSL"></a>6. 查询 DSL</h3><figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"logic"</span><span class="token operator">:</span> <span class="token string">"and"</span><span class="token punctuation">,</span>
+  <span class="token property">"conditions"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">&#123;</span><span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_status"</span><span class="token punctuation">,</span> <span class="token property">"op"</span><span class="token operator">:</span> <span class="token string">"in"</span><span class="token punctuation">,</span> <span class="token property">"value"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"OPEN"</span><span class="token punctuation">]</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+    <span class="token punctuation">&#123;</span>
+      <span class="token property">"logic"</span><span class="token operator">:</span> <span class="token string">"or"</span><span class="token punctuation">,</span>
+      <span class="token property">"conditions"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">&#123;</span><span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_amount"</span><span class="token punctuation">,</span> <span class="token property">"op"</span><span class="token operator">:</span> <span class="token string">"gte"</span><span class="token punctuation">,</span> <span class="token property">"value"</span><span class="token operator">:</span> <span class="token number">1000</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+        <span class="token punctuation">&#123;</span><span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_owner"</span><span class="token punctuation">,</span> <span class="token property">"op"</span><span class="token operator">:</span> <span class="token string">"contains"</span><span class="token punctuation">,</span> <span class="token property">"value"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token number">42</span><span class="token punctuation">]</span><span class="token punctuation">&#125;</span>
+      <span class="token punctuation">]</span>
+    <span class="token punctuation">&#125;</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>后端编译步骤：</p>
+<ol>
+<li>校验 table、fieldId 与当前 Schema。</li>
+<li>校验字段类型支持该操作符。</li>
+<li>规范化 value。</li>
+<li>注入租户和权限条件。</li>
+<li>限制嵌套深度、条件数、关联跳数和查询成本。</li>
+<li>编译为参数化 Jimmer&#x2F;SQL 表达式。</li>
+</ol>
+<p>禁止接收任意 SQL、列名和排序表达式。</p>
+<h3 id="7-分页与排序"><a href="#7-分页与排序" class="headerlink" title="7. 分页与排序"></a>7. 分页与排序</h3><ul>
+<li>offset 适合小数据随机跳页。</li>
+<li>cursor 适合大数据连续翻页。</li>
+<li>动态字段排序要有类型一致的投影或专用索引。</li>
+<li>排序末尾增加稳定唯一 ID，避免同值记录漏失&#x2F;重复。</li>
+<li>精确总数很昂贵时，产品应允许近似数或延迟计算。</li>
+</ul>
+<h3 id="8-关联字段"><a href="#8-关联字段" class="headerlink" title="8. 关联字段"></a>8. 关联字段</h3><p>关联记录需要明确：</p>
+<ul>
+<li>单向还是双向展示。</li>
+<li>关联是否允许跨表、跨 Base、跨租户。</li>
+<li>删除目标时阻止、置空、软删除还是级联。</li>
+<li>关联值的显示字段变化如何刷新。</li>
+<li>循环关联和深层展开的最大深度。</li>
+<li>权限不足时是否隐藏记录、显示占位还是拒绝整个结果。</li>
+</ul>
+<p>反向关联应由索引或关系表推导，不要在两边保存不可控的重复列表。</p>
+<h3 id="9-公式引擎"><a href="#9-公式引擎" class="headerlink" title="9. 公式引擎"></a>9. 公式引擎</h3><p>处理流程：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">公式文本 → Lexer/Parser → AST → 类型检查
+        → 字段引用提取 → 依赖 DAG → 环检测
+        → 执行计划 → 计算结果/错误<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>示例：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">f_total = f_quantity * f_price
+f_level = IF(f_total >= 10000, "A", "B")<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>依赖：<code>quantity → total → level</code>、<code>price → total → level</code>。当 price 变化时，只重算 total 和 level。</p>
+<p>需要处理：null、除零、时区、精度、数组、错误传播、公式版本和重算水位。</p>
+<h3 id="10-公式增量重算"><a href="#10-公式增量重算" class="headerlink" title="10. 公式增量重算"></a>10. 公式增量重算</h3><ol>
+<li>写入原始字段并提交记录版本。</li>
+<li>根据 DAG 找受影响下游字段。</li>
+<li>小范围同步计算，复杂计算写任务队列。</li>
+<li>任务携带 recordVersion；旧任务不能覆盖新结果。</li>
+<li>失败保存错误码与可解释信息。</li>
+<li>支持按表&#x2F;字段发起版本化全量重算。</li>
+</ol>
+<h3 id="11-历史、审计与恢复"><a href="#11-历史、审计与恢复" class="headerlink" title="11. 历史、审计与恢复"></a>11. 历史、审计与恢复</h3><p>三种概念要分开：</p>
+<ul>
+<li><strong>审计日志</strong>：谁、何时、从何处、对什么做了什么。</li>
+<li><strong>版本历史</strong>：记录&#x2F;字段前后值，可展示差异。</li>
+<li><strong>恢复能力</strong>：将对象恢复到某个版本，需要权限、冲突处理和新审计记录。</li>
+</ul>
+<p>存储选择：全量快照读取快但占空间；差量节省空间但重放慢；事件流表达业务事实但演进复杂。可按定期快照 + 中间差量折中。</p>
+<h3 id="12-RBAC、PBAC-与-ABAC"><a href="#12-RBAC、PBAC-与-ABAC" class="headerlink" title="12. RBAC、PBAC 与 ABAC"></a>12. RBAC、PBAC 与 ABAC</h3><h4 id="RBAC"><a href="#RBAC" class="headerlink" title="RBAC"></a>RBAC</h4><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">User → Role → Permission(action, resourceType)<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p>适合稳定岗位能力，例如“表管理员可创建字段”。</p>
+<h4 id="PBAC-ABAC"><a href="#PBAC-ABAC" class="headerlink" title="PBAC&#x2F;ABAC"></a>PBAC&#x2F;ABAC</h4><p>策略根据：</p>
+<ul>
+<li>Subject：用户、部门、岗位、等级、租户。</li>
+<li>Object：Base、Table、Record、Field、数据分类。</li>
+<li>Action：read、update、export、share、execute。</li>
+<li>Environment：时间、网络、设备、请求来源。</li>
+</ul>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">allow if
+  subject.department == object.ownerDepartment
+  and action in [read, update]
+  and environment.networkZone == "internal"<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>NIST 将 ABAC 描述为对主体、对象、操作和环境属性与策略进行评估后作出授权决策。PBAC 常被用作更宽泛的“以策略为中心”表述，工程上要先定义团队采用的术语。</p>
+<h3 id="13-权限架构"><a href="#13-权限架构" class="headerlink" title="13. 权限架构"></a>13. 权限架构</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">Policy Administration Point（策略管理）
+              │
+              ▼
+Policy Decision Point（决策） ← Policy Information Point（属性）
+              │
+              ▼
+Policy Enforcement Point（API/查询/导出/自动化执行）<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>决策输出不仅是 allow&#x2F;deny，还可包含：行过滤条件、可见字段、脱敏方式、允许动作和拒绝原因。</p>
+<h3 id="14-查询权限下推"><a href="#14-查询权限下推" class="headerlink" title="14. 查询权限下推"></a>14. 查询权限下推</h3><p>错误方式：查出全部记录后在 Java 中过滤。它会泄露计数、排序、分页或缓存，并浪费资源。</p>
+<p>正确方式：</p>
+<figure class="code-block" data-lang="sql"><figcaption class="code-block__bar"><span class="code-block__lang">SQL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-sql" data-language="sql" tabindex="0"><code class="language-sql"><span class="token keyword">SELECT</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token keyword">FROM</span> record r
+<span class="token keyword">WHERE</span> r<span class="token punctuation">.</span>tenant_id <span class="token operator">=</span> :tenantId
+  <span class="token operator">AND</span> r<span class="token punctuation">.</span>table_id <span class="token operator">=</span> :tableId
+  <span class="token operator">AND</span> <span class="token punctuation">(</span>
+      r<span class="token punctuation">.</span>owner_id <span class="token operator">=</span> :userId
+      <span class="token operator">OR</span> <span class="token keyword">EXISTS</span> <span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>部门授权<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span>
+  <span class="token punctuation">)</span>
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token keyword">LIMIT</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>字段权限在查询投影和序列化再次执行；导出和后台任务使用同一授权内核。</p>
+<h3 id="15-权限缓存"><a href="#15-权限缓存" class="headerlink" title="15. 权限缓存"></a>15. 权限缓存</h3><p>缓存键至少包含主体、租户、资源、动作、策略版本和相关上下文。撤权比授权更敏感：</p>
+<ul>
+<li>高风险撤权同步失效或强制版本检查。</li>
+<li>普通决策结果使用短 TTL。</li>
+<li>策略变更发布失效事件。</li>
+<li>默认拒绝，属性不可用时 fail closed。</li>
+<li>保留决策原因和策略版本供审计。</li>
+</ul>
+<h3 id="16-视图模型"><a href="#16-视图模型" class="headerlink" title="16. 视图模型"></a>16. 视图模型</h3><p>View 保存用户意图，不直接保存任意 SQL：</p>
+<figure class="code-block" data-lang="json"><figcaption class="code-block__bar"><span class="code-block__lang">JSON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-json" data-language="json" tabindex="0"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"filter"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span><span class="token property">"..."</span><span class="token operator">:</span> <span class="token string">"受控 AST"</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+  <span class="token property">"sort"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_time"</span><span class="token punctuation">,</span> <span class="token property">"direction"</span><span class="token operator">:</span> <span class="token string">"desc"</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"group"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">&#123;</span><span class="token property">"fieldId"</span><span class="token operator">:</span> <span class="token string">"f_status"</span><span class="token punctuation">&#125;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"hiddenFields"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"f_secret"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token property">"frozenFields"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"f_name"</span><span class="token punctuation">]</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>视图不是权限。隐藏列只是展示偏好，后端仍必须执行字段授权。</p>
+<h3 id="17-RPA-自动化领域模型"><a href="#17-RPA-自动化领域模型" class="headerlink" title="17. RPA&#x2F;自动化领域模型"></a>17. RPA&#x2F;自动化领域模型</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">AutomationDefinition
+ ├─ trigger
+ ├─ conditions
+ ├─ actions
+ ├─ version
+ └─ enabled
+
+AutomationExecution
+ ├─ executionId
+ ├─ triggerEventId
+ ├─ definitionVersion
+ ├─ status
+ ├─ actionRuns
+ └─ audit/error<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>触发器：记录变化、定时、Webhook、手动。动作：更新记录、创建记录、发消息、调用受控接口、创建人工任务。</p>
+<h3 id="18-自动化可靠性"><a href="#18-自动化可靠性" class="headerlink" title="18. 自动化可靠性"></a>18. 自动化可靠性</h3><ul>
+<li><strong>幂等</strong>：eventId + definitionVersion + actionIndex 唯一。</li>
+<li><strong>防循环</strong>：记录 causationId、最大链深和同一自动化再入规则。</li>
+<li><strong>重试</strong>：仅对可恢复错误，指数退避与抖动。</li>
+<li><strong>补偿</strong>：外部副作用不能简单数据库回滚，需显式逆向动作或人工处理。</li>
+<li><strong>配额</strong>：按租户限制触发频率、并发、外部调用和总执行时间。</li>
+<li><strong>Secret</strong>：引用托管凭证，不把密钥存定义或日志。</li>
+<li><strong>版本</strong>：运行绑定定义版本，编辑不会改变进行中的执行。</li>
+</ul>
+<h3 id="19-Webhook-安全"><a href="#19-Webhook-安全" class="headerlink" title="19. Webhook 安全"></a>19. Webhook 安全</h3><ul>
+<li>验证签名、时间戳和 nonce，防伪造与重放。</li>
+<li>限制来源、内容类型和请求体大小。</li>
+<li>立即返回接收结果，异步执行长任务。</li>
+<li>保存 eventId 并做幂等。</li>
+<li>日志脱敏，不记录 Authorization、Secret 或完整敏感数据。</li>
+</ul>
+<h3 id="20-前端交互"><a href="#20-前端交互" class="headerlink" title="20. 前端交互"></a>20. 前端交互</h3><ul>
+<li>虚拟滚动只渲染可见行列。</li>
+<li>使用稳定 recordId&#x2F;fieldId，避免按数组位置更新。</li>
+<li>大批量编辑返回逐项结果和 operationId。</li>
+<li>乐观更新依赖版本号，冲突时提示合并&#x2F;刷新。</li>
+<li>Schema、记录、视图和权限能力分接口缓存。</li>
+<li>实时协作需定义操作日志、冲突模型和断线恢复，而不只是 WebSocket 广播整行。</li>
+</ul>
+<h3 id="21-性能与容量"><a href="#21-性能与容量" class="headerlink" title="21. 性能与容量"></a>21. 性能与容量</h3><p>需量化：租户数、每表记录数、字段数、视图数、公式依赖、附件、并发编辑、自动化执行率和历史保留。</p>
+<p>常见热点：</p>
+<ul>
+<li>JSONB&#x2F;EAV 多条件查询。</li>
+<li>公式级联重算。</li>
+<li>关联字段展开。</li>
+<li>大范围权限策略。</li>
+<li>精确 count 和任意排序。</li>
+<li>导入导出及批量更新。</li>
+</ul>
+<h3 id="22-测试矩阵"><a href="#22-测试矩阵" class="headerlink" title="22. 测试矩阵"></a>22. 测试矩阵</h3><ul>
+<li>字段类型的解析、规范化、比较与转换。</li>
+<li>Schema 版本迁移和回滚。</li>
+<li>公式环检测、精度、null 和版本竞争。</li>
+<li>跨租户、行权限、字段权限、导出和自动化越权。</li>
+<li>视图筛选&#x2F;排序&#x2F;分页稳定性。</li>
+<li>自动化重复事件、重试、死信、防循环和配额。</li>
+<li>大表、高字段数、热点租户和复杂筛选压测。</li>
+</ul>
+<h3 id="23-高频面试题"><a href="#23-高频面试题" class="headerlink" title="23. 高频面试题"></a>23. 高频面试题</h3><ol>
+<li>动态字段为什么不全部放 JSONB？</li>
+<li>如何在分页前执行行级权限？</li>
+<li>字段改名&#x2F;改类型如何保证历史数据可解释？</li>
+<li>公式依赖如何检测环并增量重算？</li>
+<li>视图和权限有什么区别？</li>
+<li>自动化重复触发如何幂等、防循环？</li>
+<li>如何对大表任意字段筛选和排序？</li>
+<li>RBAC、PBAC、ABAC 如何组合？</li>
+</ol>
+<h3 id="24-资料"><a href="#24-资料" class="headerlink" title="24. 资料"></a>24. 资料</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://www.nist.gov/publications/guide-attribute-based-access-control-abac-definition-and-considerations-0">NIST SP 800-162：ABAC 定义与设计考虑</a></li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>实现顺序应从最小闭环开始：固定字段 + 少量动态字段、受控查询、RBAC 和审计；再增加公式、关联、PBAC 与自动化。若一开始就支持任意嵌套、任意脚本和实时协作，系统会在查询成本、权限和可恢复性上快速失控。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/19/pbac-rpa-design/">https://mirror18.github.io/2026/09/19/pbac-rpa-design/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%A4%9A%E7%BB%B4%E8%A1%A8%E6%A0%BC/">
+                                    <span class="chip bg-color">多维表格</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%9D%83%E9%99%90%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/">
+                                    <span class="chip bg-color">权限与自动化</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/19/ooad-mybatis-nginx/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="OOAD、MyBatis 与 Nginx Tomcat 生产工程">
+                        
+                        <span class="card-title">OOAD、MyBatis 与 Nginx Tomcat 生产工程</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Java-%E4%BC%81%E4%B8%9A%E5%BC%80%E5%8F%91/">
+                        <span class="chip bg-color">Java 企业开发</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%94%9F%E4%BA%A7%E6%8E%92%E9%9A%9C/">
+                        <span class="chip bg-color">生产排障</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/19/postgres-doris-architecture/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="PostgreSQL 17、SQL 调优与 Doris 分析架构">
+                        
+                        <span class="card-title">PostgreSQL 17、SQL 调优与 Doris 分析架构</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%80%A7%E8%83%BD/">
+                        <span class="chip bg-color">数据库性能</span>
+                    </a>
+                    
+                    <a href="/tags/OLTP-%E4%B8%8E-OLAP/">
+                        <span class="chip bg-color">OLTP 与 OLAP</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

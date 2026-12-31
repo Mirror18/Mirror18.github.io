@@ -1,0 +1,1538 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Git 忽略策略说明, Mirror&#39;s blog">
+    <meta name="description" content="来源：Git 官方文档 https://git-scm.com/docs/gitignore 及 GitHub gitignore 指南 https://docs.github.com/en/get-started/gitignore（个人">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Git 忽略策略说明 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-1.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Git 忽略策略说明</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Obsidian-Git-%E6%96%87%E4%BB%B6%E8%B7%9F%E8%B8%AA%E7%AD%96%E7%95%A5%E8%AF%A6%E8%A7%A3/">
+                                <span class="chip bg-color">Obsidian Git 文件跟踪策略详解</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%B7%A5%E5%85%B7/" class="post-category">
+                                工具
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-27
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    1.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    7 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <p>来源：Git 官方文档 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/gitignore">https://git-scm.com/docs/gitignore</a> 及 GitHub gitignore 指南 <a target="_blank" rel="noopener" href="https://docs.github.com/en/get-started/gitignore%EF%BC%88%E4%B8%AA%E4%BA%BA%E5%AE%9E%E6%93%8D%E6%80%BB%E7%BB%93%EF%BC%89">https://docs.github.com/en/get-started/gitignore（个人实操总结）</a></p>
+<blockquote>
+<p><strong>目标</strong>：在”跟踪配置更改”和”避免频繁提交无关文件”之间找到最佳平衡<br><strong>策略</strong>：智能忽略 - 跟踪重要配置，忽略状态文件</p>
+</blockquote>
+<hr>
+<h2 id="一、核心设计理念"><a href="#一、核心设计理念" class="headerlink" title="一、核心设计理念"></a>一、核心设计理念</h2><h3 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h3><p>Obsidian 的文件可以分为三类：</p>
+<ol>
+<li><p><strong>重要配置</strong>（需要跟踪）</p>
+<ul>
+<li>插件列表</li>
+<li>快捷键配置</li>
+<li>应用设置</li>
+<li>插件配置</li>
+</ul>
+</li>
+<li><p><strong>状态文件</strong>（应该忽略）</p>
+<ul>
+<li>工作区布局</li>
+<li>视图状态</li>
+<li>缓存文件</li>
+<li>临时数据</li>
+</ul>
+</li>
+<li><p><strong>笔记内容</strong>（必须跟踪）</p>
+<ul>
+<li>所有 <code>.md</code> 文件</li>
+<li>附件资源</li>
+</ul>
+</li>
+</ol>
+<h3 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a>解决方案</h3><p>使用 <code>.gitignore</code> + <code>git rm --cached</code> 组合：</p>
+<ul>
+<li><code>.gitignore</code>：防止新文件被跟踪</li>
+<li><code>git rm --cached</code>：从跟踪中移除已跟踪的文件</li>
+</ul>
+<hr>
+<h2 id="二、文件分类详解"><a href="#二、文件分类详解" class="headerlink" title="二、文件分类详解"></a>二、文件分类详解</h2><h3 id="✅-始终跟踪的文件"><a href="#✅-始终跟踪的文件" class="headerlink" title="✅ 始终跟踪的文件"></a>✅ 始终跟踪的文件</h3><h4 id="核心配置（9个）"><a href="#核心配置（9个）" class="headerlink" title="核心配置（9个）"></a>核心配置（9个）</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+<th>变化频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app.json</code></td>
+<td>应用设置</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>appearance.json</code></td>
+<td>外观主题</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>community-plugins.json</code></td>
+<td>插件列表</td>
+<td>中</td>
+</tr>
+<tr>
+<td><code>core-plugins.json</code></td>
+<td>核心插件</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>daily-notes.json</code></td>
+<td>日记配置</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>hotkeys.json</code></td>
+<td>快捷键</td>
+<td>中</td>
+</tr>
+<tr>
+<td><code>types.json</code></td>
+<td>属性类型</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>templates.json</code></td>
+<td>模板设置</td>
+<td>低</td>
+</tr>
+<tr>
+<td><code>zk-prefixer.json</code></td>
+<td>Zettelkasten</td>
+<td>低</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么跟踪</strong>：</p>
+<ul>
+<li>这些是你的个性化配置</li>
+<li>多设备同步时需要保持一致</li>
+<li>变化不频繁，每次变化都是有意义的</li>
+</ul>
+<h4 id="插件配置（每个插件的-data-json）"><a href="#插件配置（每个插件的-data-json）" class="headerlink" title="插件配置（每个插件的 data.json）"></a>插件配置（每个插件的 data.json）</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.obsidian/plugins/*/data.json
+.obsidian/plugins/*/manifest.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p><strong>包括</strong>：</p>
+<ul>
+<li>QuickAdd 配置</li>
+<li>Dataview 配置</li>
+<li>Tasks 配置</li>
+<li>Linter 配置</li>
+<li>Metadata Menu 配置</li>
+<li>等等…</li>
+</ul>
+<p><strong>为什么跟踪</strong>：</p>
+<ul>
+<li>包含你的插件个性化设置</li>
+<li>重装 Obsidian 时可以快速恢复</li>
+<li>变化时通常是你主动修改了配置</li>
+</ul>
+<h4 id="主题文件"><a href="#主题文件" class="headerlink" title="主题文件"></a>主题文件</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.obsidian/themes/<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p><strong>为什么跟踪</strong>：</p>
+<ul>
+<li>自定义主题可能需要备份</li>
+<li>体积不大</li>
+<li>变化很少</li>
+</ul>
+<h4 id="所有笔记"><a href="#所有笔记" class="headerlink" title="所有笔记"></a>所有笔记</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">**/*.md<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<p><strong>为什么跟踪</strong>：</p>
+<ul>
+<li>这是最重要的内容</li>
+<li>Git 的主要目的</li>
+</ul>
+<hr>
+<h3 id="❌-应该忽略的文件"><a href="#❌-应该忽略的文件" class="headerlink" title="❌ 应该忽略的文件"></a>❌ 应该忽略的文件</h3><h4 id="工作区状态（高频变化）"><a href="#工作区状态（高频变化）" class="headerlink" title="工作区状态（高频变化）"></a>工作区状态（高频变化）</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>workspace.json</code></td>
+<td>每次打开&#x2F;关闭&#x2F;调整窗口都会变化</td>
+</tr>
+<tr>
+<td><code>workspace-*.json</code></td>
+<td>工作区变体</td>
+</tr>
+<tr>
+<td><code>workspaces.json</code></td>
+<td>保存的工作区列表</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么不跟踪</strong>：</p>
+<ul>
+<li>每次打开 Obsidian 都会变化</li>
+<li>与个人工作环境相关，不同设备可能不同</li>
+<li>变化没有实际意义</li>
+</ul>
+<h4 id="视图状态"><a href="#视图状态" class="headerlink" title="视图状态"></a>视图状态</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>graph.json</code></td>
+<td>关系图谱视图状态</td>
+</tr>
+<tr>
+<td><code>backlink.json</code></td>
+<td>反向链接面板状态</td>
+</tr>
+<tr>
+<td><code>page-preview.json</code></td>
+<td>页面预览设置</td>
+</tr>
+<tr>
+<td><code>switcher.json</code></td>
+<td>快速切换器状态</td>
+</tr>
+<tr>
+<td><code>canvas.json</code></td>
+<td>Canvas 视图状态</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么不跟踪</strong>：</p>
+<ul>
+<li>UI 状态，不影响功能</li>
+<li>频繁变化</li>
+<li>每台设备可以有不同的视图偏好</li>
+</ul>
+<h4 id="插件内部状态"><a href="#插件内部状态" class="headerlink" title="插件内部状态"></a>插件内部状态</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.obsidian/plugins/*/states.json
+.obsidian/plugins/*/cache/
+.obsidian/plugins/*/markdown-states.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>为什么不跟踪</strong>：</p>
+<ul>
+<li>插件运行时自动生成</li>
+<li>频繁变化</li>
+<li>可以重新生成</li>
+</ul>
+<h4 id="缓存和日志"><a href="#缓存和日志" class="headerlink" title="缓存和日志"></a>缓存和日志</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.obsidian/.cache/
+.obsidian/cache/
+.obsidian/logs/
+*.log<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>为什么不跟踪</strong>：</p>
+<ul>
+<li>临时数据</li>
+<li>体积可能很大</li>
+<li>可以随时重建</li>
+</ul>
+<h4 id="系统文件"><a href="#系统文件" class="headerlink" title="系统文件"></a>系统文件</h4><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.DS_Store        <span class="token comment"># macOS</span>
+Thumbs.db        <span class="token comment"># Windows</span>
+desktop.ini      <span class="token comment"># Windows</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>为什么不跟踪</strong>：</p>
+<ul>
+<li>操作系统生成</li>
+<li>与 Obsidian 无关</li>
+</ul>
+<hr>
+<h2 id="三、当前-gitignore-配置"><a href="#三、当前-gitignore-配置" class="headerlink" title="三、当前 .gitignore 配置"></a>三、当前 .gitignore 配置</h2><figure class="code-block" data-lang="ignore"><figcaption class="code-block__bar"><span class="code-block__lang">IGNORE</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-ignore" data-language="ignore" tabindex="0"><code class="language-ignore"><span class="token entry string">.obsidian<span class="token punctuation">/</span>workspace.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>workspace-<span class="token operator">*</span>.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>workspaces.json</span>
+
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>graph.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>backlink.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>page-preview.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>switcher.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>canvas.json</span>
+
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>.cache<span class="token punctuation">/</span></span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>cache<span class="token punctuation">/</span></span>
+<span class="token entry string"><span class="token operator">*</span>.cache</span>
+
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>plugins<span class="token punctuation">/</span><span class="token operator">*</span><span class="token punctuation">/</span>states.json</span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>plugins<span class="token punctuation">/</span><span class="token operator">*</span><span class="token punctuation">/</span>cache<span class="token punctuation">/</span></span>
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>plugins<span class="token punctuation">/</span><span class="token operator">*</span><span class="token punctuation">/</span>markdown-states.json</span>
+
+<span class="token entry string">.obsidian<span class="token punctuation">/</span>logs<span class="token punctuation">/</span></span>
+<span class="token entry string"><span class="token operator">*</span>.log</span>
+
+<span class="token entry string">.DS_Store</span>
+<span class="token entry string">Thumbs.db</span>
+<span class="token entry string">desktop.ini</span>
+
+<span class="token entry string"><span class="token operator">*</span>.tmp</span>
+<span class="token entry string"><span class="token operator">*</span>.temp</span>
+<span class="token entry string"><span class="token operator">*</span>~</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="四、如何管理工作区配置"><a href="#四、如何管理工作区配置" class="headerlink" title="四、如何管理工作区配置"></a>四、如何管理工作区配置</h2><h3 id="问题"><a href="#问题" class="headerlink" title="问题"></a>问题</h3><p>如果 <code>workspace.json</code> 被忽略了，如何在不同设备间同步工作区布局？</p>
+<h3 id="解决方案-1"><a href="#解决方案-1" class="headerlink" title="解决方案"></a>解决方案</h3><h4 id="方案一：手动导出工作区（推荐）"><a href="#方案一：手动导出工作区（推荐）" class="headerlink" title="方案一：手动导出工作区（推荐）"></a>方案一：手动导出工作区（推荐）</h4><ol>
+<li><p><strong>保存工作区</strong>：</p>
+<ul>
+<li>Ctrl+Shift+P → “Workspaces: Save current workspace”</li>
+<li>命名为 “main” 或其他名称</li>
+</ul>
+</li>
+<li><p><strong>工作区文件位置</strong>：</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">.obsidian/workspaces.json<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+</li>
+<li><p><strong>手动同步</strong>：</p>
+<ul>
+<li>需要时手动复制此文件到其他设备</li>
+<li>或者临时从 <code>.gitignore</code> 中移除此文件</li>
+</ul>
+</li>
+</ol>
+<h4 id="方案二：使用-Obsidian-Sync"><a href="#方案二：使用-Obsidian-Sync" class="headerlink" title="方案二：使用 Obsidian Sync"></a>方案二：使用 Obsidian Sync</h4><p>如果你有 Obsidian Sync 订阅，工作区会自动同步。</p>
+<h4 id="方案三：接受差异"><a href="#方案三：接受差异" class="headerlink" title="方案三：接受差异"></a>方案三：接受差异</h4><p>实际上，不同设备的工作区布局可能本来就应该不同：</p>
+<ul>
+<li>桌面电脑：大屏幕，可以多分屏</li>
+<li>笔记本：小屏幕，简单布局</li>
+<li>平板：触摸操作，不同布局</li>
+</ul>
+<hr>
+<h2 id="五、实际操作指南"><a href="#五、实际操作指南" class="headerlink" title="五、实际操作指南"></a>五、实际操作指南</h2><h3 id="场景一：修改了插件配置"><a href="#场景一：修改了插件配置" class="headerlink" title="场景一：修改了插件配置"></a>场景一：修改了插件配置</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token number">1</span>. 在 Obsidian 中修改配置
+<span class="token number">2</span>. Ctrl+S 保存
+<span class="token number">3</span>. Ctrl+Shift+P → <span class="token string">"Git: Commit and sync"</span>
+<span class="token number">4</span>. 完成！配置已备份<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>会被跟踪的文件</strong>：</p>
+<ul>
+<li><code>.obsidian/plugins/xxx/data.json</code></li>
+</ul>
+<h3 id="场景二：调整了工作区布局"><a href="#场景二：调整了工作区布局" class="headerlink" title="场景二：调整了工作区布局"></a>场景二：调整了工作区布局</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token number">1</span>. 调整窗口、面板
+<span class="token number">2</span>. workspace.json 自动更新
+<span class="token number">3</span>. Git 忽略此变化
+<span class="token number">4</span>. 无需提交<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>不会被跟踪</strong>：</p>
+<ul>
+<li><code>.obsidian/workspace.json</code>（已在 .gitignore 中）</li>
+</ul>
+<h3 id="场景三：添加了新插件"><a href="#场景三：添加了新插件" class="headerlink" title="场景三：添加了新插件"></a>场景三：添加了新插件</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token number">1</span>. 安装新插件
+<span class="token number">2</span>. community-plugins.json 更新
+<span class="token number">3</span>. 插件的 data.json 创建
+<span class="token number">4</span>. Ctrl+Shift+P → <span class="token string">"Git: Commit and sync"</span>
+<span class="token number">5</span>. 新插件配置已备份<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>会被跟踪的文件</strong>：</p>
+<ul>
+<li><code>.obsidian/community-plugins.json</code></li>
+<li><code>.obsidian/plugins/new-plugin/data.json</code></li>
+<li><code>.obsidian/plugins/new-plugin/manifest.json</code></li>
+</ul>
+<h3 id="场景四：更新了主题"><a href="#场景四：更新了主题" class="headerlink" title="场景四：更新了主题"></a>场景四：更新了主题</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token number">1</span>. 更换主题或更新主题
+<span class="token number">2</span>. appearance.json 可能更新
+<span class="token number">3</span>. themes/ 文件夹可能变化
+<span class="token number">4</span>. Ctrl+Shift+P → <span class="token string">"Git: Commit and sync"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>会被跟踪的文件</strong>：</p>
+<ul>
+<li><code>.obsidian/appearance.json</code></li>
+<li><code>.obsidian/themes/xxx/*</code></li>
+</ul>
+<hr>
+<h2 id="六、常见问题"><a href="#六、常见问题" class="headerlink" title="六、常见问题"></a>六、常见问题</h2><h3 id="Q1-如何查看哪些文件被跟踪？"><a href="#Q1-如何查看哪些文件被跟踪？" class="headerlink" title="Q1: 如何查看哪些文件被跟踪？"></a>Q1: 如何查看哪些文件被跟踪？</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> ls-files
+
+<span class="token function">git</span> ls-files .obsidian/
+
+<span class="token function">git</span> status <span class="token parameter variable">--short</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="Q2-如果想跟踪-workspace-json-怎么办？"><a href="#Q2-如果想跟踪-workspace-json-怎么办？" class="headerlink" title="Q2: 如果想跟踪 workspace.json 怎么办？"></a>Q2: 如果想跟踪 workspace.json 怎么办？</h3><p><strong>方法一</strong>：临时从 .gitignore 中移除</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> <span class="token function">add</span> .obsidian/workspace.json
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"chore: 添加 workspace.json 跟踪"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p><strong>方法二</strong>：强制添加</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> <span class="token function">add</span> <span class="token parameter variable">-f</span> .obsidian/workspace.json
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"chore: 强制添加 workspace.json"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p><strong>但不推荐</strong>，因为会频繁变化。</p>
+<h3 id="Q3-如何撤销对某个文件的跟踪？"><a href="#Q3-如何撤销对某个文件的跟踪？" class="headerlink" title="Q3: 如何撤销对某个文件的跟踪？"></a>Q3: 如何撤销对某个文件的跟踪？</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> <span class="token function">rm</span> <span class="token parameter variable">--cached</span> 文件名
+
+<span class="token function">git</span> <span class="token function">rm</span> <span class="token parameter variable">--cached</span> .obsidian/workspace.json
+
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"chore: 停止跟踪 workspace.json"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="Q4-gitignore-不生效怎么办？"><a href="#Q4-gitignore-不生效怎么办？" class="headerlink" title="Q4: .gitignore 不生效怎么办？"></a>Q4: .gitignore 不生效怎么办？</h3><p><strong>原因</strong>：文件已经被跟踪</p>
+<p><strong>解决</strong>：</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> <span class="token function">rm</span> <span class="token parameter variable">--cached</span> 文件名
+
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"chore: 更新忽略规则"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="Q5-如何查看某个文件是否被忽略？"><a href="#Q5-如何查看某个文件是否被忽略？" class="headerlink" title="Q5: 如何查看某个文件是否被忽略？"></a>Q5: 如何查看某个文件是否被忽略？</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> check-ignore <span class="token parameter variable">-v</span> 文件名
+
+<span class="token function">git</span> check-ignore <span class="token parameter variable">-v</span> .obsidian/workspace.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>如果有输出，说明被忽略；如果没有输出，说明未被忽略。</p>
+<h3 id="Q6-附件文件太大怎么办？"><a href="#Q6-附件文件太大怎么办？" class="headerlink" title="Q6: 附件文件太大怎么办？"></a>Q6: 附件文件太大怎么办？</h3><p><strong>选项一</strong>：忽略附件文件夹</p>
+<figure class="code-block" data-lang="ignore"><figcaption class="code-block__bar"><span class="code-block__lang">IGNORE</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-ignore" data-language="ignore" tabindex="0"><code class="language-ignore"><span class="token entry string">asset<span class="token punctuation">/</span><span class="token operator">**</span><span class="token punctuation">/</span><span class="token operator">*</span>.png</span>
+<span class="token entry string">asset<span class="token punctuation">/</span><span class="token operator">**</span><span class="token punctuation">/</span><span class="token operator">*</span>.jpg</span>
+<span class="token entry string">asset<span class="token punctuation">/</span><span class="token operator">**</span><span class="token punctuation">/</span><span class="token operator">*</span>.gif</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>选项二</strong>：使用 Git LFS（大文件存储）</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> lfs <span class="token function">install</span>
+
+<span class="token function">git</span> lfs track <span class="token string">"*.pdf"</span>
+<span class="token function">git</span> lfs track <span class="token string">"*.png"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><strong>选项三</strong>：使用外部存储</p>
+<ul>
+<li>将大文件放在 OneDrive&#x2F;Dropbox</li>
+<li>Obsidian 中只保留链接</li>
+</ul>
+<hr>
+<h2 id="七、最佳实践"><a href="#七、最佳实践" class="headerlink" title="七、最佳实践"></a>七、最佳实践</h2><h3 id="1-定期清理"><a href="#1-定期清理" class="headerlink" title="1. 定期清理"></a>1. 定期清理</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> status
+<span class="token function">git</span> log <span class="token parameter variable">--oneline</span> <span class="token parameter variable">-20</span>
+
+<span class="token function">git</span> ls-files <span class="token parameter variable">-s</span> <span class="token operator">|</span> <span class="token function">sort</span> <span class="token parameter variable">-k4</span> <span class="token operator">|</span> <span class="token function">tail</span> <span class="token parameter variable">-20</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="2-有意义的提交消息"><a href="#2-有意义的提交消息" class="headerlink" title="2. 有意义的提交消息"></a>2. 有意义的提交消息</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"feat: 添加 Metadata Menu Field Classes 配置"</span>
+
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"update"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="3-多设备工作流"><a href="#3-多设备工作流" class="headerlink" title="3. 多设备工作流"></a>3. 多设备工作流</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">设备 A 工作结束：
+<span class="token number">1</span>. Commit
+<span class="token number">2</span>. Push
+
+设备 B 开始工作：
+<span class="token number">1</span>. Pull
+<span class="token number">2</span>. 开始工作
+
+设备 B 工作结束：
+<span class="token number">1</span>. Commit
+<span class="token number">2</span>. Push
+
+设备 A 再次工作：
+<span class="token number">1</span>. Pull
+<span class="token number">2</span>. 继续工作<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="4-备份验证"><a href="#4-备份验证" class="headerlink" title="4. 备份验证"></a>4. 备份验证</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">git</span> remote show origin
+
+<span class="token function">git</span> log origin/master <span class="token parameter variable">-5</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="八、总结"><a href="#八、总结" class="headerlink" title="八、总结"></a>八、总结</h2><h3 id="跟踪策略"><a href="#跟踪策略" class="headerlink" title="跟踪策略"></a>跟踪策略</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>策略</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心配置</td>
+<td>✅ 跟踪</td>
+<td>重要，变化少</td>
+</tr>
+<tr>
+<td>插件配置</td>
+<td>✅ 跟踪</td>
+<td>个性化设置</td>
+</tr>
+<tr>
+<td>笔记内容</td>
+<td>✅ 跟踪</td>
+<td>核心资产</td>
+</tr>
+<tr>
+<td>工作区状态</td>
+<td>❌ 忽略</td>
+<td>频繁变化</td>
+</tr>
+<tr>
+<td>视图状态</td>
+<td>❌ 忽略</td>
+<td>UI 状态</td>
+</tr>
+<tr>
+<td>缓存文件</td>
+<td>❌ 忽略</td>
+<td>可重建</td>
+</tr>
+</tbody></table></div>
+<h3 id="关键文件"><a href="#关键文件" class="headerlink" title="关键文件"></a>关键文件</h3><p><strong>跟踪</strong>：</p>
+<ul>
+<li><code>.obsidian/*.json</code>（除了 workspace）</li>
+<li><code>.obsidian/plugins/*/data.json</code></li>
+<li><code>.obsidian/themes/</code></li>
+<li><code>**/*.md</code></li>
+</ul>
+<p><strong>忽略</strong>：</p>
+<ul>
+<li><code>.obsidian/workspace.json</code></li>
+<li><code>.obsidian/graph.json</code></li>
+<li><code>.obsidian/plugins/*/states.json</code></li>
+<li><code>.obsidian/cache/</code></li>
+</ul>
+<h3 id="工作流程"><a href="#工作流程" class="headerlink" title="工作流程"></a>工作流程</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">日常使用：
+<span class="token number">1</span>. 正常工作
+<span class="token number">2</span>. Ctrl+Shift+P → Git: Commit and <span class="token function">sync</span>
+<span class="token number">3</span>. 完成
+
+配置更改：
+<span class="token number">1</span>. 修改配置
+<span class="token number">2</span>. 自动保存到 data.json
+<span class="token number">3</span>. Ctrl+Shift+P → Git: Commit and <span class="token function">sync</span>
+<span class="token number">4</span>. 配置已备份
+
+工作区调整：
+<span class="token number">1</span>. 调整布局
+<span class="token number">2</span>. workspace.json 变化（被忽略）
+<span class="token number">3</span>. 无需提交<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<blockquote>
+<p><strong>核心理念</strong>：跟踪有意义的配置变化，忽略无意义的状态变化<br><strong>最后更新</strong>：2026-04-17</p>
+</blockquote>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/27/gitignore/">https://mirror18.github.io/2026/09/27/gitignore/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Obsidian-Git-%E6%96%87%E4%BB%B6%E8%B7%9F%E8%B8%AA%E7%AD%96%E7%95%A5%E8%AF%A6%E8%A7%A3/">
+                                    <span class="chip bg-color">Obsidian Git 文件跟踪策略详解</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/27/enterprise-app-design/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-2.svg" class="responsive-img" alt="企业应用通用设计与特殊场景">
+                        
+                        <span class="card-title">企业应用通用设计与特殊场景</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/software-design/">
+                        <span class="chip bg-color">software-design</span>
+                    </a>
+                    
+                    <a href="/tags/architecture/">
+                        <span class="chip bg-color">architecture</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/27/high-concurrency/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-3.svg" class="responsive-img" alt="高并发社交系统、分布式 ID 与缓存一致性">
+                        
+                        <span class="card-title">高并发社交系统、分布式 ID 与缓存一致性</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Java-%E9%9D%A2%E8%AF%95/">
+                        <span class="chip bg-color">Java 面试</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%AB%98%E5%B9%B6%E5%8F%91/">
+                        <span class="chip bg-color">高并发</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+# ===================== 1. 全局配置（所有Job共享）=====================
+
+# 1.1 定义流水线阶段（执行顺序严格按此排列）
+
+stages:
+
+  - prepare       # 环境准备：检查依赖、缓存预热
+
+  - build         # 编译打包：生成jar包
+
+  - test          # 测试：单元测试+集成测试
+
+  - sonar         # 代码质量：SonarQube扫描（风控必备）
+
+  - deploy-test   # 部署测试环境：自动执行
+
+  - deploy-prod   # 部署生产环境：手动审批（核心防护）
+
+  
+
+# 1.2 基础镜像（统一环境，避免本地/CI环境不一致）
+
+image: maven:3.8.8-openjdk-17
+
+  
+
+# 1.3 缓存配置（十年老兵核心优化：提速80%，避免重复下载依赖）
+
+cache:
+
+  key: ${CI_PROJECT_ID}-maven  # 按项目ID缓存，避免多项目冲突
+
+  paths:
+
+    - ~/.m2/repository/        # Maven依赖缓存路径
+
+  policy: pull-push            # 先拉缓存，再推新缓存（默认，可省略）
+
+  
+
+# 1.4 全局变量（统一管理，方便修改）
+
+variables:
+
+  # 项目基础配置
+
+  APP_NAME: "my-java-app"      # 你的应用名称
+
+  JAR_PATH: "target/${APP_NAME}-1.0.0.jar"  # 打包后的jar包路径（和pom.xml一致）
+
+  # 部署相关（测试/生产环境服务器信息，建议存在GitLab CI/CD变量中，这里仅示例）
+
+  TEST_SERVER_IP: "192.168.1.100"  # 测试服务器IP
+
+  PROD_SERVER_IP: "192.168.1.200"  # 生产服务器IP
+
+  DEPLOY_DIR: "/opt/apps"          # 服务器部署目录
+
+  
+
+# 1.5 分支过滤（只对核心分支触发流水线，避免开发分支乱触发）
+
+only:
+
+  - master       # 主分支：部署生产
+
+  - develop      # 开发分支：部署测试
+
+  - /^release.*$/ # 发布分支：可选
+
+  
+
+# ===================== 2. 各阶段Job配置 =====================
+
+# 2.1 环境准备Job
+
+prepare_job:
+
+  stage: prepare
+
+  script:
+
+    - echo "===== 检查环境 ====="
+
+    - java -version
+
+    - mvn -v
+
+    - echo "===== 预热Maven依赖 ====="
+
+    - mvn dependency:resolve  # 提前下载pom.xml所有依赖
+
+  allow_failure: false        # 环境有问题直接熔断，不往下走
+
+  
+
+# 2.2 编译构建Job（核心：生成可部署的jar包）
+
+build_job:
+
+  stage: build
+
+  script:
+
+    - echo "===== 清理旧构建产物 ====="
+
+    - mvn clean
+
+    - echo "===== 编译+打包 ====="
+
+    - mvn compile package -DskipTests  # 跳过测试加速打包（测试单独做）
+
+  artifacts:
+
+    paths:
+
+      - ${JAR_PATH}           # 上传jar包作为制品
+
+      - target/site/          # 上传测试报告目录
+
+    expire_in: 14 days        # 制品保留14天（平衡存储和排查需求）
+
+  allow_failure: false
+
+  after_script:
+
+    - echo "构建完成，jar包路径：${JAR_PATH}"  # 日志提示，方便排查
+
+  
+
+# 2.3 单元测试Job（CI核心风控：代码有问题直接拦）
+
+test_job:
+
+  stage: test
+
+  script:
+
+    - echo "===== 运行单元测试 ====="
+
+    - mvn test  # 运行src/test/java下所有测试用例
+
+    - echo "===== 生成测试报告 ====="
+
+    - mvn surefire-report:report  # 生成HTML测试报告
+
+  artifacts:
+
+    paths:
+
+      - target/site/surefire-report.html  # 上传测试报告
+
+    reports:
+
+      junit: target/surefire-reports/TEST-*.xml  # GitLab自动解析JUnit报告（可视化测试结果）
+
+  allow_failure: false
+
+  
+
+# 2.4 代码质量扫描Job（SonarQube，需提前配置GitLab集成Sonar）
+
+sonar_job:
+
+  stage: sonar
+
+  script:
+
+    - echo "===== 代码质量扫描 ====="
+
+    - mvn sonar:sonar \
+
+        -Dsonar.projectKey=${CI_PROJECT_NAME} \
+
+        -Dsonar.host.url=${SONAR_URL} \  # SonarQube地址（存在CI/CD变量）
+
+        -Dsonar.login=${SONAR_TOKEN}     # SonarQube令牌（存在CI/CD变量）
+
+  allow_failure: true  # 代码质量问题不熔断，但会告警（根据团队规则调整）
+
+  
+
+# 2.5 部署测试环境Job（自动执行）
+
+deploy_test_job:
+
+  stage: deploy-test
+
+  script:
+
+    - echo "===== 部署到测试环境 ${TEST_SERVER_IP} ====="
+
+    # 1. 安装sshpass（用于免密登录服务器，生产建议用SSH密钥）
+
+    - apt-get update && apt-get install -y sshpass
+
+    # 2. 远程创建部署目录
+
+    - sshpass -p ${TEST_SERVER_PASSWORD} ssh root@${TEST_SERVER_IP} "mkdir -p ${DEPLOY_DIR}/${APP_NAME}"
+
+    # 3. 上传jar包到测试服务器
+
+    - sshpass -p ${TEST_SERVER_PASSWORD} scp ${JAR_PATH} root@${TEST_SERVER_IP}:${DEPLOY_DIR}/${APP_NAME}/
+
+    # 4. 重启应用（假设用systemd管理，需提前配置服务）
+
+    - sshpass -p ${TEST_SERVER_PASSWORD} ssh root@${TEST_SERVER_IP} "systemctl restart ${APP_NAME}"
+
+    # 5. 检查应用状态
+
+    - sshpass -p ${TEST_SERVER_PASSWORD} ssh root@${TEST_SERVER_IP} "systemctl status ${APP_NAME}"
+
+  only:
+
+    - develop      # 仅开发分支部署测试环境
+
+  allow_failure: false
+
+  
+
+# 2.6 部署生产环境Job（手动审批，核心防护）
+
+deploy_prod_job:
+
+  stage: deploy-prod
+
+  script:
+
+    - echo "===== 部署到生产环境 ${PROD_SERVER_IP} ====="
+
+    # 步骤和测试环境一致，仅服务器IP不同
+
+    - apt-get update && apt-get install -y sshpass
+
+    - sshpass -p ${PROD_SERVER_PASSWORD} ssh root@${PROD_SERVER_IP} "mkdir -p ${DEPLOY_DIR}/${APP_NAME}"
+
+    - sshpass -p ${PROD_SERVER_PASSWORD} scp ${JAR_PATH} root@${PROD_SERVER_IP}:${DEPLOY_DIR}/${APP_NAME}/
+
+    - sshpass -p ${PROD_SERVER_PASSWORD} ssh root@${PROD_SERVER_IP} "systemctl restart ${APP_NAME}"
+
+    - sshpass -p ${PROD_SERVER_PASSWORD} ssh root@${PROD_SERVER_IP} "systemctl status ${APP_NAME}"
+
+  only:
+
+    - master       # 仅主分支部署生产环境
+
+  when: manual     # 手动触发（必须在GitLab界面点击“运行”才会执行）
+
+  allow_failure: false
+
+  environment:
+
+    name: production  # 标记为生产环境（GitLab界面可视化环境）
+
+    url: https://your-prod-domain.com  # 生产环境访问地址（可选）

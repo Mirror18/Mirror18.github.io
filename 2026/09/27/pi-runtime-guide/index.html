@@ -1,0 +1,1587 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="Pi Agent Runtime 学习指南, Mirror&#39;s blog">
+    <meta name="description" content="
+当前实现基线：本页保留「学 Pi Runtime」的学习路线与实验设计（文中 0.87.1 是旧实验基线，当前运行版本以 pi --version 为准）。当前 Pi 1.11.0 的架构、上下文压缩与缓存、会话树、模型接入、原生工作流事">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>Pi Agent Runtime 学习指南 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-4.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">Pi Agent Runtime 学习指南</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                                <span class="chip bg-color">Agent 工程</span>
+                            </a>
+                        
+                            <a href="/tags/Pi-Agent/">
+                                <span class="chip bg-color">Pi Agent</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-27
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.4k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    16 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p><strong>当前实现基线</strong>：本页保留「学 Pi Runtime」的学习路线与实验设计（文中 0.87.1 是旧实验基线，当前运行版本以 <code>pi --version</code> 为准）。当前 Pi 1.11.0 的架构、上下文压缩与缓存、会话树、模型接入、原生工作流事实见 pi-架构与能力全景、pi-上下文注入压缩与缓存、pi-会话树与分支机制、pi-会话与模型管理、pi-原生工作流与多harness对照。</p>
+</blockquote>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ol>
+<li>Pi 是一个可扩展的 Agent Harness，适合观察模型请求、工具执行、上下文、会话、事件和 Agent Loop，不是企业 Agent 全栈的全部内容。</li>
+<li>学 Pi 的目标不是熟练背命令，而是能沿着一次请求追踪输入、上下文、模型、工具、结果回填、状态变化和停止条件。</li>
+<li>学习分四步：作为用户观察 → 编写扩展 → 阅读关键链路 → 自己实现最小 Runtime。不要从通读整个仓库开始。</li>
+<li>Pi 的 Skills、Prompt Templates、Extensions 和 AGENTS.md 分别解决不同问题；不要把所有定制都堆进系统提示。</li>
+<li>Pi 工具使用进程权限，学习和扩展时必须使用可信目录、最小凭据和隔离环境。</li>
+<li>目标相对稳定（能追踪一次请求、能改写扩展、能实现最小 Runtime），版本、事件名与工具面会变：实现事实查新系列笔记，本页只负责「为什么学、怎么练、怎么验收」。</li>
+</ol>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-Pi-的定位"><a href="#1-Pi-的定位" class="headerlink" title="1. Pi 的定位"></a>1. Pi 的定位</h3><p>Pi 官方将其定义为终端中的可扩展 Agent。它可以直接使用，也可以通过 Print&#x2F;JSON、RPC 或 TypeScript SDK 嵌入其他程序。[^pi-overview]</p>
+<p>Pi 的价值在于把 Agent Runtime 的关键部分以较直接的方式暴露出来：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">Model Provider
+  + System Prompt / Context Files
+  + Messages / Session Tree
+  + Tool Definitions / Execution
+  + Agent Loop
+  + Events / Streaming
+  + Compaction
+  + Extensions / Skills / Templates<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>它不是模型，也不是 RAG 数据平台。模型仍来自外部服务或本地端点，企业数据、权限和业务工具仍需自己设计。</p>
+<h3 id="2-先理解四个层次"><a href="#2-先理解四个层次" class="headerlink" title="2. 先理解四个层次"></a>2. 先理解四个层次</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">层次</th>
+<th align="left">作用</th>
+<th align="left">学习问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>pi-ai</code>&#x2F;模型适配</td>
+<td align="left">统一不同模型供应商</td>
+<td align="left">请求、Streaming、工具消息如何归一化？</td>
+</tr>
+<tr>
+<td align="left">Agent Core</td>
+<td align="left">模型—工具循环和状态</td>
+<td align="left">什么触发下一轮，什么结束？</td>
+</tr>
+<tr>
+<td align="left">Coding Agent&#x2F;Harness</td>
+<td align="left">Session、资源、内置工具、TUI</td>
+<td align="left">上下文、分支、压缩和事件如何管理？</td>
+</tr>
+<tr>
+<td align="left">Extension&#x2F;SDK&#x2F;RPC</td>
+<td align="left">定制和嵌入</td>
+<td align="left">外部应用如何控制 Agent？</td>
+</tr>
+</tbody></table></div>
+<p>具体包名和目录可能随项目版本变化，学习时以 <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest">Pi 当前文档</a> 和所安装版本源码为准。</p>
+<h3 id="3-Agent-Loop"><a href="#3-Agent-Loop" class="headerlink" title="3. Agent Loop"></a>3. Agent Loop</h3><p>Pi 官方描述的基本过程：</p>
+<ol>
+<li>用户消息加入活动分支；</li>
+<li>Runtime 从系统提示、活动分支、工具和模型设置构建请求；</li>
+<li>模型流式返回文本和工具调用；</li>
+<li>Pi 记录响应并执行工具；</li>
+<li>Pi 记录工具结果；</li>
+<li>若需要继续或存在排队消息，发起下一轮；</li>
+<li>否则结束当前运行。[^pi-how]</li>
+</ol>
+<p>学习时逐项记录：</p>
+<ul>
+<li>请求前的消息列表；</li>
+<li>模型看到的工具定义；</li>
+<li>每个 Tool Call 的 ID 和参数；</li>
+<li>工具结果如何转换成模型消息；</li>
+<li>哪个事件表示一轮结束；</li>
+<li>哪个事件表示 Agent 不会继续；</li>
+<li>用户中止时哪些队列和状态被保留。</li>
+</ul>
+<h3 id="4-AGENTS-md、SYSTEM-md、Skill、Template-和-Extension"><a href="#4-AGENTS-md、SYSTEM-md、Skill、Template-和-Extension" class="headerlink" title="4. AGENTS.md、SYSTEM.md、Skill、Template 和 Extension"></a>4. AGENTS.md、SYSTEM.md、Skill、Template 和 Extension</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">机制</th>
+<th align="left">适合放什么</th>
+<th align="left">不适合放什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">AGENTS.md</td>
+<td align="left">项目稳定规则、命令、目录、安全边界</td>
+<td align="left">单次任务细节、临时聊天内容</td>
+</tr>
+<tr>
+<td align="left">SYSTEM.md</td>
+<td align="left">替换或追加系统级角色与规则</td>
+<td align="left">大量参考资料和脚本</td>
+</tr>
+<tr>
+<td align="left">Skill</td>
+<td align="left">按需加载的专业流程、脚本和资源</td>
+<td align="left">所有任务都会用的项目事实</td>
+</tr>
+<tr>
+<td align="left">Prompt Template</td>
+<td align="left">用户重复发起的任务模板</td>
+<td align="left">可执行工具逻辑</td>
+</tr>
+<tr>
+<td align="left">Extension</td>
+<td align="left">工具、命令、事件、界面和行为扩展</td>
+<td align="left">纯知识说明</td>
+</tr>
+</tbody></table></div>
+<p>选择最小机制：一句可复用任务用 Template；专业 SOP 用 Skill；需要执行代码或监听事件时用 Extension。</p>
+<h3 id="5-Session、Branch-与-Compaction"><a href="#5-Session、Branch-与-Compaction" class="headerlink" title="5. Session、Branch 与 Compaction"></a>5. Session、Branch 与 Compaction</h3><p>Pi 会话记录为树：每个条目指向父条目，当前叶子决定活动分支。回到旧节点继续会形成新分支，而不是删除原历史。[^pi-how]</p>
+<p>需要理解：</p>
+<ul>
+<li>会话文件保存什么事件；</li>
+<li>活动分支如何转换成模型消息；</li>
+<li>分支与新 Session 的区别；</li>
+<li>Compaction 何时触发；</li>
+<li>摘要怎样替代旧消息进入后续上下文；</li>
+<li>原始事件为何仍应保留；</li>
+<li>摘要丢失事实时如何定位。</li>
+</ul>
+<p>实验：在同一任务形成两个分支，分别采用不同方案，观察活动上下文与会话文件变化。</p>
+<h3 id="6-Steering、Follow-up-和-Abort"><a href="#6-Steering、Follow-up-和-Abort" class="headerlink" title="6. Steering、Follow-up 和 Abort"></a>6. Steering、Follow-up 和 Abort</h3><ul>
+<li>Steering：当前 Assistant Turn 结束后插入新指令，改变进行中的运行；</li>
+<li>Follow-up：当前待处理工作完成后再进入；</li>
+<li>Abort：停止当前运行，并按 Runtime 规则处理排队消息。</li>
+</ul>
+<p>实验：</p>
+<ol>
+<li>让 Agent 执行多步只读检查；</li>
+<li>中途发送 Steering，要求缩小范围；</li>
+<li>发送 Follow-up，要求任务结束后总结；</li>
+<li>再执行一次并 Abort；</li>
+<li>对比事件顺序、状态和最后可恢复位置。</li>
+</ol>
+<h3 id="7-第一阶段：把-Pi-当观察工具"><a href="#7-第一阶段：把-Pi-当观察工具" class="headerlink" title="7. 第一阶段：把 Pi 当观察工具"></a>7. 第一阶段：把 Pi 当观察工具</h3><p>选择一个无副作用任务：</p>
+<blockquote>
+<p>阅读一个小型仓库，列出启动入口、测试入口和配置来源，不修改文件。</p>
+</blockquote>
+<p>记录：</p>
+<ul>
+<li>Pi 加载了哪些项目规则；</li>
+<li>使用了哪些内置工具；</li>
+<li>模型调用了多少轮；</li>
+<li>哪些结果属于环境事实；</li>
+<li>哪些内容只是模型推断；</li>
+<li>如何停止；</li>
+<li>Session 如何保存。</li>
+</ul>
+<p>验收：能够画出一次运行的时序图，并从 Session&#x2F;JSON 事件中找到对应证据。</p>
+<h3 id="8-第二阶段：编写只读扩展"><a href="#8-第二阶段：编写只读扩展" class="headerlink" title="8. 第二阶段：编写只读扩展"></a>8. 第二阶段：编写只读扩展</h3><p>目标：实现一个调用本地测试 API 的 <code>get_task_status</code> 工具。</p>
+<p>要求：</p>
+<ul>
+<li>TypeScript；</li>
+<li><code>taskId</code> 使用明确 Schema；</li>
+<li>API 地址来自配置，不由模型决定；</li>
+<li>使用测试 Token，不读取生产凭据；</li>
+<li>超时和最大响应大小；</li>
+<li>返回固定 JSON；</li>
+<li>日志脱敏；</li>
+<li>无权限、找不到、超时和 5xx 分开；</li>
+<li>只允许 GET&#x2F;只读业务接口。</li>
+</ul>
+<p>不要在第一个扩展中实现：任意 URL、任意 SQL、Shell、文件写入或自动更新。</p>
+<h3 id="9-第三阶段：阅读关键源码链路"><a href="#9-第三阶段：阅读关键源码链路" class="headerlink" title="9. 第三阶段：阅读关键源码链路"></a>9. 第三阶段：阅读关键源码链路</h3><p>按调用链阅读，而不是按目录全部阅读：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">prompt()/用户输入
+→ Session 接收
+→ Context/Resource 加载
+→ Agent Loop
+→ Provider Streaming
+→ Tool Call 解析
+→ Tool 执行
+→ Tool Result 入历史
+→ Event 发送
+→ Session/Compaction 持久化
+→ Settled/结束<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>每一段回答：</p>
+<ol>
+<li>输入类型是什么？</li>
+<li>输出类型是什么？</li>
+<li>谁拥有状态？</li>
+<li>错误如何传播？</li>
+<li>取消如何传播？</li>
+<li>是否有副作用？</li>
+<li>如何测试？</li>
+</ol>
+<h3 id="10-第四阶段：自己实现最小-Runtime"><a href="#10-第四阶段：自己实现最小-Runtime" class="headerlink" title="10. 第四阶段：自己实现最小 Runtime"></a>10. 第四阶段：自己实现最小 Runtime</h3><p>不要复制完整 Pi，先实现：</p>
+<figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token operator">!</span>terminal <span class="token operator">&amp;&amp;</span> step <span class="token operator">&lt;</span> <span class="token constant">MAX_STEPS</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  <span class="token keyword">const</span> response <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">model</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span> allowedTools<span class="token punctuation">)</span>
+  <span class="token function">record</span><span class="token punctuation">(</span>response<span class="token punctuation">)</span>
+
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>response<span class="token punctuation">.</span>finalAnswer<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token function">validate</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>finalAnswer<span class="token punctuation">)</span>
+    <span class="token function">complete</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>finalAnswer<span class="token punctuation">)</span>
+    <span class="token keyword">break</span>
+  <span class="token punctuation">&#125;</span>
+
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> call <span class="token keyword">of</span> response<span class="token punctuation">.</span>toolCalls<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token function">validateTool</span><span class="token punctuation">(</span>call<span class="token punctuation">)</span>
+    <span class="token keyword">const</span> result <span class="token operator">=</span> <span class="token keyword">await</span> <span class="token function">executeWithTimeout</span><span class="token punctuation">(</span>call<span class="token punctuation">)</span>
+    <span class="token function">record</span><span class="token punctuation">(</span>result<span class="token punctuation">)</span>
+  <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>然后按顺序增加：</p>
+<ol>
+<li>Streaming 事件；</li>
+<li>Abort；</li>
+<li>Tool 白名单；</li>
+<li>总超时和 Token&#x2F;调用预算；</li>
+<li>Checkpoint；</li>
+<li>Approval 状态；</li>
+<li>Context Compaction；</li>
+<li>恢复；</li>
+<li>Trace。</li>
+</ol>
+<p>验收不是代码行数，而是失败测试：工具超时、错误参数、重复失败、用户取消、预算耗尽、审批暂停和恢复。</p>
+<h3 id="11-Pi-SDK、RPC-和-JSON-模式的学习价值"><a href="#11-Pi-SDK、RPC-和-JSON-模式的学习价值" class="headerlink" title="11. Pi SDK、RPC 和 JSON 模式的学习价值"></a>11. Pi SDK、RPC 和 JSON 模式的学习价值</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">接口</th>
+<th align="left">适合学习</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Interactive</td>
+<td align="left">人与 Agent 协作和 Steering</td>
+</tr>
+<tr>
+<td align="left">Print</td>
+<td align="left">单次自动化调用</td>
+</tr>
+<tr>
+<td align="left">JSON Event Stream</td>
+<td align="left">消息、工具和生命周期事件</td>
+</tr>
+<tr>
+<td align="left">RPC</td>
+<td align="left">语言无关的进程控制</td>
+</tr>
+<tr>
+<td align="left">TypeScript SDK</td>
+<td align="left">进程内 Session、Model、Tools 和资源控制</td>
+</tr>
+</tbody></table></div>
+<p>Pi SDK 可以创建和控制 AgentSession、订阅事件、替换模型&#x2F;工具&#x2F;资源和使用持久或内存 Session。[^pi-sdk]</p>
+<h3 id="12-Pi-与业务-Agent-的差异"><a href="#12-Pi-与业务-Agent-的差异" class="headerlink" title="12. Pi 与业务 Agent 的差异"></a>12. Pi 与业务 Agent 的差异</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">Pi Coding Agent</th>
+<th align="left">企业数据平台 Agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">主要环境是工作目录和终端</td>
+<td align="left">主要环境是业务 API、数据库和权限系统</td>
+</tr>
+<tr>
+<td align="left">工具包括读写文件、Shell</td>
+<td align="left">初期工具应以受控只读 API 为主</td>
+</tr>
+<tr>
+<td align="left">Session 围绕开发对话</td>
+<td align="left">Task 还要包含审批、租户、业务状态和 SLA</td>
+</tr>
+<tr>
+<td align="left">用户通常是开发者本人</td>
+<td align="left">用户、租户、角色和数据范围复杂</td>
+</tr>
+<tr>
+<td align="left">结果常以文件和命令验证</td>
+<td align="left">结果需业务证据、审计和 UAT</td>
+</tr>
+</tbody></table></div>
+<p>不能把 Coding Agent 的宽权限直接复制到企业 Agent。</p>
+<h3 id="13-安全规则"><a href="#13-安全规则" class="headerlink" title="13. 安全规则"></a>13. 安全规则</h3><ul>
+<li>只在可信仓库加载项目资源；</li>
+<li>安装第三方扩展前审查源码、权限和依赖；</li>
+<li>不在 Pi 进程环境中放生产凭据；</li>
+<li>对不可信文件或扩展使用容器&#x2F;虚拟机；</li>
+<li>首个自定义工具只读；</li>
+<li>分享 Session 前检查源码、路径、日志和秘密；</li>
+<li>API Key 使用受控存储，不写入仓库；</li>
+<li>设置模型调用和任务预算。</li>
+</ul>
+<p>Pi 文档明确指出项目可信控制不构成工具沙箱，工具和扩展使用 Pi 进程权限。[^pi-security]</p>
+<h3 id="14-完成证明"><a href="#14-完成证明" class="headerlink" title="14. 完成证明"></a>14. 完成证明</h3><ul>
+<li><input disabled="" type="checkbox"> 一次只读任务的时序图和事件样本</li>
+<li><input disabled="" type="checkbox"> 一个通过测试的只读扩展</li>
+<li><input disabled="" type="checkbox"> 一份 Agent Loop 源码调用链笔记</li>
+<li><input disabled="" type="checkbox"> 一个独立最小 Runtime</li>
+<li><input disabled="" type="checkbox"> 最大步数、超时、取消和重复错误测试</li>
+<li><input disabled="" type="checkbox"> Checkpoint 与恢复测试</li>
+<li><input disabled="" type="checkbox"> 审批暂停和参数绑定测试</li>
+<li><input disabled="" type="checkbox"> Pi 与 Spring 业务 Agent 的架构对比</li>
+<li><input disabled="" type="checkbox"> 安全边界和不采用 Pi 直接生产化的理由</li>
+</ul>
+<h3 id="15-Windows-安装与安全实验环境"><a href="#15-Windows-安装与安全实验环境" class="headerlink" title="15. Windows 安装与安全实验环境"></a>15. Windows 安装与安全实验环境</h3><p>Pi 当前 npm 包要求 Node.js 22.19 或更高版本。先在终端检查：</p>
+<figure class="code-block" data-lang="powershell"><figcaption class="code-block__bar"><span class="code-block__lang">POWERSHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-powershell" data-language="powershell" tabindex="0"><code class="language-powershell">node <span class="token operator">--</span>version
+npm <span class="token operator">--</span>version<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>按官方 Quickstart 的 npm 方式安装。为了让本学习项目可复现，先使用 2026-09-27 核对的实验基线 <code>0.87.1</code>：</p>
+<figure class="code-block" data-lang="powershell"><figcaption class="code-block__bar"><span class="code-block__lang">POWERSHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-powershell" data-language="powershell" tabindex="0"><code class="language-powershell">npm view @earendil-works/pi-coding-agent version engines <span class="token operator">--</span>json
+npm install <span class="token operator">-</span>g <span class="token operator">--</span>ignore-scripts @earendil-works/pi-coding-agent@0<span class="token punctuation">.</span>87<span class="token punctuation">.</span>1
+pi <span class="token operator">--</span>version<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p><code>--ignore-scripts</code> 是官方给出的正常安装方式之一，Pi 的普通 npm 安装不需要依赖生命周期脚本。<code>npm view</code> 若显示新版本，不要在同一组实验中直接升级；先更新学习地图中的版本基线，再用相同事件样本和扩展测试做一次升级回归。</p>
+<h4 id="15-1-选择-Windows-运行方式"><a href="#15-1-选择-Windows-运行方式" class="headerlink" title="15.1 选择 Windows 运行方式"></a>15.1 选择 Windows 运行方式</h4><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">方式</th>
+<th align="left">适合情况</th>
+<th align="left">注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">原生 Windows + Git Bash</td>
+<td align="left">仓库和工具链主要在 Windows</td>
+<td align="left">Pi 默认用 Git Bash 执行 Bash 工具</td>
+</tr>
+<tr>
+<td align="left">原生 Windows + PowerShell 工具</td>
+<td align="left">依赖 PowerShell 模块或 Windows 命令</td>
+<td align="left">需要显式配置工具集合</td>
+</tr>
+<tr>
+<td align="left">WSL</td>
+<td align="left">开发环境已经在 Linux&#x2F;WSL</td>
+<td align="left">文件路径与 Windows 环境分离</td>
+</tr>
+</tbody></table></div>
+<p>第一阶段不要在真实工作仓库实验写工具。创建独立目录：</p>
+<figure class="code-block" data-lang="powershell"><figcaption class="code-block__bar"><span class="code-block__lang">POWERSHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-powershell" data-language="powershell" tabindex="0"><code class="language-powershell"><span class="token function">New-Item</span> <span class="token operator">-</span>ItemType Directory <span class="token operator">-</span>Path ~<span class="token operator">/</span>projects/pi-agent-learning
+<span class="token function">Set-Location</span> ~<span class="token operator">/</span>projects/pi-agent-learning
+git init<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>目录中只放可丢弃测试文件，不放生产凭据。启动 Pi 后通过 <code>/login</code> 选择模型提供方；凭据按官方机制存储，不写入仓库。</p>
+<h3 id="16-第一组实验：观察-Runtime"><a href="#16-第一组实验：观察-Runtime" class="headerlink" title="16. 第一组实验：观察 Runtime"></a>16. 第一组实验：观察 Runtime</h3><h4 id="16-1-只读任务"><a href="#16-1-只读任务" class="headerlink" title="16.1 只读任务"></a>16.1 只读任务</h4><p>准备三个小文件，让 Pi 执行：</p>
+<blockquote>
+<p>只读取当前目录，说明文件之间的关系。不得修改文件或运行有副作用命令。</p>
+</blockquote>
+<p>记录：</p>
+<ul>
+<li>实际加载的上下文文件；</li>
+<li>模型和工具集合；</li>
+<li>每一轮 Assistant Message；</li>
+<li>Tool Call 和 Tool Result；</li>
+<li>最后结束事件；</li>
+<li>Session 文件中父子 Entry 的关系。</li>
+</ul>
+<h4 id="16-2-JSON-Event-Stream"><a href="#16-2-JSON-Event-Stream" class="headerlink" title="16.2 JSON Event Stream"></a>16.2 JSON Event Stream</h4><p>使用当前 CLI 文档提供的 JSON 模式运行一个只读任务，把 JSONL 保存为实验附件。重点识别：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">agent/turn 生命周期
+message_start / message_update / message_end
+tool_execution_start / update / end
+队列、Compaction、Retry
+agent_end / agent_settled<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>不要死记所有事件名。先回答：哪个事件只是流式增量？哪个消息是最终权威消息？哪个事件表示 Pi 不会自动继续？当前 SDK 文档指出 <code>message_end</code> 包含完成消息，<code>agent_end</code> 后仍可能有自动恢复或排队工作，宿主判断稳定结束应观察 <code>agent_settled</code>。[^pi-sdk]</p>
+<h4 id="16-3-分支与-Compaction"><a href="#16-3-分支与-Compaction" class="headerlink" title="16.3 分支与 Compaction"></a>16.3 分支与 Compaction</h4><ol>
+<li>完成一次多步只读任务；</li>
+<li>回到较早 Entry 形成另一个分支；</li>
+<li>比较活动分支进入模型的历史；</li>
+<li>触发或观察一次 Compaction；</li>
+<li>验证旧 Entry 仍保留，但后续模型上下文使用摘要。</li>
+</ol>
+<p>实验结论应区分“Session 文件保留的完整事件”和“当前模型实际看到的上下文”。</p>
+<h3 id="17-第二组实验：只读-Extension"><a href="#17-第二组实验：只读-Extension" class="headerlink" title="17. 第二组实验：只读 Extension"></a>17. 第二组实验：只读 Extension</h3><p>官方文档说明 Extension 是运行在 Pi 进程内的 TypeScript 模块，可注册工具、命令和事件处理器。它拥有进程权限，因此第一个扩展只连接本地测试 API。</p>
+<h4 id="17-1-目标"><a href="#17-1-目标" class="headerlink" title="17.1 目标"></a>17.1 目标</h4><p>注册 <code>get_lab_task_status</code>：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">输入：taskId，正整数
+数据源：http://127.0.0.1:18080，仅当前环境 Fixture
+输出：固定 JSON 状态
+超时：2 秒
+最大响应：64 KB
+副作用：无<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h4 id="17-2-代码骨架"><a href="#17-2-代码骨架" class="headerlink" title="17.2 代码骨架"></a>17.2 代码骨架</h4><p>具体 TypeBox 类型和 Extension API 签名以安装版本的声明为准：</p>
+<figure class="code-block" data-lang="typescript"><figcaption class="code-block__bar"><span class="code-block__lang">TYPESCRIPT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-typescript" data-language="typescript" tabindex="0"><code class="language-typescript"><span class="token keyword">import</span> <span class="token keyword">type</span> <span class="token punctuation">&#123;</span> ExtensionAPI <span class="token punctuation">&#125;</span> <span class="token keyword">from</span> <span class="token string">'@earendil-works/pi-coding-agent'</span>
+
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token keyword">function</span> <span class="token punctuation">(</span>pi<span class="token operator">:</span> ExtensionAPI<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+  pi<span class="token punctuation">.</span><span class="token function">registerTool</span><span class="token punctuation">(</span><span class="token punctuation">&#123;</span>
+    name<span class="token operator">:</span> <span class="token string">'get_lab_task_status'</span><span class="token punctuation">,</span>
+    description<span class="token operator">:</span> <span class="token string">'Read one task from the local lab API. No search or write.'</span><span class="token punctuation">,</span>
+    parameters<span class="token operator">:</span> <span class="token punctuation">&#123;</span><span class="token comment">/* taskId schema */</span><span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+    <span class="token keyword">async</span> <span class="token function">execute</span><span class="token punctuation">(</span>_toolCallId<span class="token punctuation">,</span> params<span class="token punctuation">,</span> signal<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+      <span class="token comment">// validate taskId</span>
+      <span class="token comment">// fetch fixed localhost origin with timeout and signal</span>
+      <span class="token comment">// enforce content type and response size</span>
+      <span class="token comment">// remove sensitive fields</span>
+      <span class="token keyword">return</span> <span class="token punctuation">&#123;</span>
+        content<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">&#123;</span> type<span class="token operator">:</span> <span class="token string">'text'</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>result<span class="token punctuation">)</span> <span class="token punctuation">&#125;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+        details<span class="token operator">:</span> <span class="token punctuation">&#123;</span> taskId<span class="token operator">:</span> params<span class="token punctuation">.</span>taskId<span class="token punctuation">,</span> evidenceId <span class="token punctuation">&#125;</span>
+      <span class="token punctuation">&#125;</span>
+    <span class="token punctuation">&#125;</span>
+  <span class="token punctuation">&#125;</span><span class="token punctuation">)</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>学习重点不是复制代码，而是查阅安装版本的 TypeScript 声明，确认参数顺序、Schema 类型、Result 和取消信号。</p>
+<h4 id="17-3-必测用例"><a href="#17-3-必测用例" class="headerlink" title="17.3 必测用例"></a>17.3 必测用例</h4><ul>
+<li>合法 taskId；</li>
+<li>负数和字符串；</li>
+<li>404、403、500；</li>
+<li>超时；</li>
+<li>返回超过上限；</li>
+<li>返回包含密码字段；</li>
+<li>运行中 Abort；</li>
+<li>相同调用不会改变服务端数据。</li>
+</ul>
+<h4 id="17-4-事件观察"><a href="#17-4-事件观察" class="headerlink" title="17.4 事件观察"></a>17.4 事件观察</h4><p>监听工具开始&#x2F;结束、消息完成和 <code>agent_settled</code>。确认慢事件处理器会拖慢流消费，因此事件回调只做快速记录，耗时工作放到受控队列。</p>
+<h3 id="18-第三组实验：SDK-与最小-Runtime-对照"><a href="#18-第三组实验：SDK-与最小-Runtime-对照" class="headerlink" title="18. 第三组实验：SDK 与最小 Runtime 对照"></a>18. 第三组实验：SDK 与最小 Runtime 对照</h3><p>使用 SDK 时，<code>createAgentSession()</code> 创建拥有对话、模型、工具、队列、Compaction 和扩展运行时的 Session；不用持久文件时可使用内存 SessionManager。[^pi-sdk]</p>
+<p>实验一：订阅事件后调用 <code>session.prompt()</code>，在 <code>finally</code> 中取消订阅并 <code>dispose()</code>。</p>
+<p>实验二：Prompt 正在 Streaming 时，分别使用 Steering 与 Follow-up，观察进入时机。</p>
+<p>实验三：调用 Abort，确认它停止活动操作并等待 Session 空闲。</p>
+<p>实验四：用同一个任务实现独立最小 Runtime，对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">能力</th>
+<th align="left">Pi</th>
+<th align="left">自己的最小 Runtime</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Provider 适配</td>
+<td align="left">已提供</td>
+<td align="left">需要实现</td>
+</tr>
+<tr>
+<td align="left">Agent Loop</td>
+<td align="left">已提供</td>
+<td align="left">自己控制</td>
+</tr>
+<tr>
+<td align="left">Session Tree</td>
+<td align="left">已提供</td>
+<td align="left">从线性历史开始</td>
+</tr>
+<tr>
+<td align="left">Compaction</td>
+<td align="left">已提供</td>
+<td align="left">自己定义摘要与证据</td>
+</tr>
+<tr>
+<td align="left">Extension</td>
+<td align="left">已提供</td>
+<td align="left">自己设计插件边界</td>
+</tr>
+<tr>
+<td align="left">企业权限</td>
+<td align="left">需要业务系统补充</td>
+<td align="left">必须自己实现</td>
+</tr>
+<tr>
+<td align="left">Approval</td>
+<td align="left">需要按应用设计</td>
+<td align="left">必须自己实现</td>
+</tr>
+</tbody></table></div>
+<p>最终写一篇对照结论：哪些能力属于通用 Agent Harness，哪些必须由企业应用提供。</p>
+<h3 id="19-四周-Pi-学习计划与自测"><a href="#19-四周-Pi-学习计划与自测" class="headerlink" title="19. 四周 Pi 学习计划与自测"></a>19. 四周 Pi 学习计划与自测</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">周</th>
+<th align="left">内容</th>
+<th align="left">产物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">1</td>
+<td align="left">安装、安全、交互、Session</td>
+<td align="left">一次只读任务时序图</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">JSON 事件、分支、Compaction</td>
+<td align="left">事件样本和活动上下文说明</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">只读 Extension</td>
+<td align="left">工具源码和失败测试</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left">SDK、Abort、Steering、最小 Runtime</td>
+<td align="left">Pi 与业务 Agent 对照报告</td>
+</tr>
+</tbody></table></div>
+<p>自测：</p>
+<ol>
+<li>一次 Agent Run 为什么可能包含多个模型 Turn？</li>
+<li><code>message_end</code>、<code>agent_end</code> 和 <code>agent_settled</code> 有什么区别？</li>
+<li>Session Tree 与普通聊天数组的差异是什么？</li>
+<li>Compaction 删除了原始事件吗？</li>
+<li>Skill 与 Extension 的执行权限有什么根本区别？</li>
+<li>为什么 Pi 项目信任不等于沙箱？</li>
+<li>何时用 JSON、RPC、SDK，而不是交互模式？</li>
+<li>为什么学习 Pi 后仍需要学习 Spring 业务权限和状态机？</li>
+</ol>
+<h3 id="20-外部资料"><a href="#20-外部资料" class="headerlink" title="20. 外部资料"></a>20. 外部资料</h3><p>[^pi-overview]: Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest">Documentation</a>，访问日期：2026-09-27。用于确认 Pi 的定位、交互&#x2F;Print&#x2F;JSON&#x2F;RPC&#x2F;SDK 入口和定制资源。</p>
+<p>[^pi-how]: Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/how-pi-works">How Pi Works</a>，访问日期：2026-09-27。用于核对 Agent Loop、活动分支、工具回填、Session Tree、Compaction、Steering&#x2F;Follow-up 和事件。</p>
+<p>[^pi-sdk]: Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/sdk">SDK</a>，访问日期：2026-09-27。用于核对 TypeScript SDK 的 Session 生命周期、持久化、Prompt、事件订阅和工具&#x2F;资源配置。</p>
+<p>[^pi-security]: Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest#work-safely">Documentation - Work safely</a>，访问日期：2026-09-27。用于确认工具和扩展运行权限及额外隔离要求。</p>
+<ul>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/">官方网站</a>，访问日期：2026-09-27。用于核对当前包名、安装入口和官方列出的扩展能力；npm Registry 在本次复核时返回 <code>@earendil-works/pi-coding-agent</code> 版本 <code>0.87.1</code>、Node.js 要求 <code>&gt;=22.19.0</code>。升级前重新核对版本和供应链。</li>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/quickstart">Quickstart</a>，访问日期：2026-09-27。用于核对 Node.js 最低版本、npm 安装命令、<code>/login</code>、Session 继续方式和定制机制选择。</li>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/windows">Run Pi on Windows</a>，访问日期：2026-09-27。用于核对原生 Windows、Git Bash、PowerShell Tool 与 WSL 的差异。</li>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/extensions">Extensions</a>，访问日期：2026-09-27。用于核对 Extension 生命周期、工具注册、事件并发和进程权限；精确类型以安装版本导出的声明为准。</li>
+<li>Pi, <a target="_blank" rel="noopener" href="https://pi.dev/docs/latest/json">JSON Event Stream</a>，访问日期：2026-09-27。用于核对 JSONL 事件类别和 Streaming 消息重建方式。</li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>Pi 最有价值的学习方式是“观察—修改—重建”。只把它当另一个 Coding Agent，会增加工具使用经验，却未必理解 Runtime。反过来，如果只读源码而不观察真实事件，也容易停留在静态结构。</p>
+<p>完成 Pi 学习后，应能把概念迁移到 Spring Agent 应用：知道为什么需要 Tool Context、Checkpoint、Approval、Event 和预算，也知道 Coding Agent 的文件&#x2F;Shell 权限不能照搬到企业业务环境。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/27/pi-runtime-guide/">https://mirror18.github.io/2026/09/27/pi-runtime-guide/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                                    <span class="chip bg-color">Agent 工程</span>
+                                </a>
+                            
+                                <a href="/tags/Pi-Agent/">
+                                    <span class="chip bg-color">Pi Agent</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/27/agent-diagnosis-assistant/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-5.svg" class="responsive-img" alt="Agent 数据平台诊断助手实战">
+                        
+                        <span class="card-title">Agent 数据平台诊断助手实战</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">Agent 工程</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/">
+                        <span class="chip bg-color">项目实战</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/27/agent-eval/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-7.svg" class="responsive-img" alt="Agent 评测、可观测性与成本治理">
+                        
+                        <span class="card-title">Agent 评测、可观测性与成本治理</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-27
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/AI/" class="post-category">
+                                    AI
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">Agent 工程</span>
+                    </a>
+                    
+                    <a href="/tags/AI-%E8%AF%84%E6%B5%8B/">
+                        <span class="chip bg-color">AI 评测</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

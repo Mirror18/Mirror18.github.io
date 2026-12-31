@@ -1,0 +1,1330 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="OOAD、MyBatis 与 Nginx Tomcat 生产工程, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+OOAD 的目标是把用例、对象、职责、状态和不变量变成可维护设计，而不是为了画 UML。
+MyBatis 提供 SQL 控制力；动态 SQL、ResultMap、分页、缓存和批量必须对注入、N+1、内存和事务负责。
+Nginx、T">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>OOAD、MyBatis 与 Nginx Tomcat 生产工程 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-1.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">OOAD、MyBatis 与 Nginx Tomcat 生产工程</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Java-%E4%BC%81%E4%B8%9A%E5%BC%80%E5%8F%91/">
+                                <span class="chip bg-color">Java 企业开发</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%94%9F%E4%BA%A7%E6%8E%92%E9%9A%9C/">
+                                <span class="chip bg-color">生产排障</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-09-19
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    11 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>OOAD 的目标是把用例、对象、职责、状态和不变量变成可维护设计，而不是为了画 UML。</li>
+<li>MyBatis 提供 SQL 控制力；动态 SQL、ResultMap、分页、缓存和批量必须对注入、N+1、内存和事务负责。</li>
+<li>Nginx、Tomcat、业务线程池和数据库连接池是一条容量链；任意一层盲目加大都会把压力推向下一层。</li>
+<li>502&#x2F;504、线程耗尽和连接池耗尽要用统一 trace 和分层时间线定位，不能只调大超时或重启。</li>
+<li>测试覆盖业务不变量、数据库方言、并发、权限和失败恢复，才能支撑生产交付。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-OOAD-的工作产物"><a href="#1-OOAD-的工作产物" class="headerlink" title="1. OOAD 的工作产物"></a>1. OOAD 的工作产物</h3><p>分析阶段回答：</p>
+<ul>
+<li>谁使用系统，目标是什么。</li>
+<li>主流程和异常流程是什么。</li>
+<li>核心对象、术语和关系是什么。</li>
+<li>有哪些状态、规则和不可破坏的不变量。</li>
+</ul>
+<p>设计阶段回答：</p>
+<ul>
+<li>规则属于哪个对象或服务。</li>
+<li>模块边界和依赖方向是什么。</li>
+<li>API、事务和事件边界是什么。</li>
+<li>持久化、外部接口和测试如何实现。</li>
+</ul>
+<h3 id="2-从需求到模型"><a href="#2-从需求到模型" class="headerlink" title="2. 从需求到模型"></a>2. 从需求到模型</h3><p>以“审核理赔申请”为例：</p>
+<ol>
+<li>用例：审核员查看资料并给出决定。</li>
+<li>实体：ClaimCase、Assessment、Decision。</li>
+<li>值对象：Money、CoveragePeriod、DecisionReason。</li>
+<li>状态：REVIEWING 才能进入 APPROVED&#x2F;REJECTED。</li>
+<li>不变量：批准金额不能超过可赔限额。</li>
+<li>外部依赖：规则、文档、支付。</li>
+<li>审计：谁基于哪个规则版本做出什么决定。</li>
+</ol>
+<p>先确定这些，再讨论 Controller 和表。</p>
+<h3 id="3-用例建模"><a href="#3-用例建模" class="headerlink" title="3. 用例建模"></a>3. 用例建模</h3><p>用例至少包含：参与者、前置条件、触发、正常流程、备选&#x2F;失败流程、后置条件和业务规则。验收测试直接从用例分支产生。</p>
+<h3 id="4-领域对象"><a href="#4-领域对象" class="headerlink" title="4. 领域对象"></a>4. 领域对象</h3><ul>
+<li>Entity：有稳定身份和生命周期。</li>
+<li>Value Object：由值定义相等性，通常不可变。</li>
+<li>Aggregate：一致性边界，外部通过根访问。</li>
+<li>Domain Service：跨多个对象且不自然属于单一对象的规则。</li>
+<li>Repository：聚合持久化抽象。</li>
+<li>Domain Event：已经发生的业务事实。</li>
+</ul>
+<p>不要把每张表机械映射成一个领域实体，也不要让聚合一次加载无限对象图。</p>
+<h3 id="5-贫血与充血"><a href="#5-贫血与充血" class="headerlink" title="5. 贫血与充血"></a>5. 贫血与充血</h3><p>简单 CRUD 可由应用服务编排。规则密集和状态复杂时，将校验与状态迁移放入领域对象：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token keyword">public</span> <span class="token class-name">ClaimDecision</span> <span class="token function">approve</span><span class="token punctuation">(</span><span class="token class-name">Money</span> amount<span class="token punctuation">,</span> <span class="token class-name">RuleVersion</span> ruleVersion<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token function">requireStatus</span><span class="token punctuation">(</span><span class="token class-name">ClaimStatus</span><span class="token punctuation">.</span><span class="token constant">REVIEWING</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>amount<span class="token punctuation">.</span><span class="token function">isGreaterThan</span><span class="token punctuation">(</span>payableLimit<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+        <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">DomainException</span><span class="token punctuation">(</span><span class="token string">"AMOUNT_EXCEEDS_LIMIT"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+    <span class="token keyword">return</span> <span class="token class-name">ClaimDecision</span><span class="token punctuation">.</span><span class="token function">approved</span><span class="token punctuation">(</span>id<span class="token punctuation">,</span> amount<span class="token punctuation">,</span> ruleVersion<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>数据库、HTTP 和消息客户端不应塞入实体；它们由应用服务和端口协调。</p>
+<h3 id="6-SOLID-的实际意义"><a href="#6-SOLID-的实际意义" class="headerlink" title="6. SOLID 的实际意义"></a>6. SOLID 的实际意义</h3><ul>
+<li>SRP：模块只有一个主要变化原因。</li>
+<li>OCP：新规则通过策略扩展，而非修改长 if&#x2F;else。</li>
+<li>LSP：子类型可替代，不改变契约。</li>
+<li>ISP：拆分读取、命令、批量和管理接口。</li>
+<li>DIP：业务依赖支付&#x2F;消息端口，而非具体 SDK。</li>
+</ul>
+<p>原则服务于变化，不应生成无业务价值的接口层级。</p>
+<h3 id="7-分层"><a href="#7-分层" class="headerlink" title="7. 分层"></a>7. 分层</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">interfaces：HTTP/消息输入、DTO、鉴权入口
+application：用例编排、事务、幂等
+domain：实体、值对象、规则、不变量、领域事件
+infrastructure：MyBatis、数据库、消息、外部客户端<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>应用层不应包含大量 SQL 字符串，领域层不应依赖 Spring MVC&#x2F;MyBatis。</p>
+<h3 id="8-MyBatis-边界"><a href="#8-MyBatis-边界" class="headerlink" title="8. MyBatis 边界"></a>8. MyBatis 边界</h3><p>MyBatis 让 SQL 显式，但开发者承担：</p>
+<ul>
+<li>SQL 注入与白名单。</li>
+<li>映射正确性。</li>
+<li>查询次数和 N+1。</li>
+<li>分页是否在数据库执行。</li>
+<li>缓存一致性。</li>
+<li>数据库方言和执行计划。</li>
+<li>批量内存与事务大小。</li>
+</ul>
+<h3 id="9-参数安全"><a href="#9-参数安全" class="headerlink" title="9. 参数安全"></a>9. 参数安全</h3><p><code>#&#123;&#125;</code> 生成预编译参数；<code>$&#123;&#125;</code> 是文本替换。动态列名&#x2F;排序必须后端白名单：</p>
+<figure class="code-block" data-lang="java"><figcaption class="code-block__bar"><span class="code-block__lang">JAVA</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-java" data-language="java" tabindex="0"><code class="language-java"><span class="token class-name">String</span> orderBy <span class="token operator">=</span> <span class="token keyword">switch</span> <span class="token punctuation">(</span>request<span class="token punctuation">.</span><span class="token function">sortField</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+    <span class="token keyword">case</span> <span class="token string">"createdTime"</span> <span class="token operator">-></span> <span class="token string">"created_time"</span><span class="token punctuation">;</span>
+    <span class="token keyword">case</span> <span class="token string">"status"</span> <span class="token operator">-></span> <span class="token string">"status"</span><span class="token punctuation">;</span>
+    <span class="token keyword">default</span> <span class="token operator">-></span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token class-name">IllegalArgumentException</span><span class="token punctuation">(</span><span class="token string">"unsupported sort field"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>不能把前端字符串直接放 <code>$&#123;orderBy&#125;</code>。</p>
+<h3 id="10-动态-SQL"><a href="#10-动态-SQL" class="headerlink" title="10. 动态 SQL"></a>10. 动态 SQL</h3><figure class="code-block" data-lang="markup"><figcaption class="code-block__bar"><span class="code-block__lang">MARKUP</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-markup" data-language="markup" tabindex="0"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>queryClaims<span class="token punctuation">"</span></span> <span class="token attr-name">resultMap</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>claimSummaryMap<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  SELECT id, claim_no, policy_id, status, occurred_at
+  FROM claim
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>where</span><span class="token punctuation">></span></span>
+    tenant_id = #&#123;tenantId&#125;
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>if</span> <span class="token attr-name">test</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>status != null<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>AND status = #&#123;status&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>if</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>if</span> <span class="token attr-name">test</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>from != null<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>AND occurred_at <span class="token entity named-entity" title="&gt;">&amp;gt;</span>= #&#123;from&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>if</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>if</span> <span class="token attr-name">test</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>to != null<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>AND occurred_at <span class="token entity named-entity" title="&lt;">&amp;lt;</span> #&#123;to&#125;<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>if</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>where</span><span class="token punctuation">></span></span>
+  ORDER BY occurred_at DESC, id DESC
+  LIMIT #&#123;size&#125;
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">></span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>空集合、null、时间区间和权限条件必须有测试。</p>
+<h3 id="11-ResultMap"><a href="#11-ResultMap" class="headerlink" title="11. ResultMap"></a>11. ResultMap</h3><p>简单列映射可自动完成；复杂映射使用 ResultMap。嵌套 select 容易 N+1；嵌套 result 的 JOIN 可能产生重复行和大结果集。</p>
+<p>列表页优先专用扁平 DTO；详情页再加载受控关联。不要用一个 ResultMap 返回所有层级。</p>
+<h3 id="12-MyBatis-缓存"><a href="#12-MyBatis-缓存" class="headerlink" title="12. MyBatis 缓存"></a>12. MyBatis 缓存</h3><p>一级缓存通常绑定 SqlSession；二级缓存绑定 namespace 并需配置。风险：</p>
+<ul>
+<li>同一 Session 返回相同对象引用，修改会影响后续读取。</li>
+<li>跨实例&#x2F;跨 namespace 更新难以准确失效。</li>
+<li>核心交易可能读取过期数据。</li>
+</ul>
+<p>默认先保证 SQL 和事务正确，再按真实热点在服务层设计缓存。</p>
+<h3 id="13-分页"><a href="#13-分页" class="headerlink" title="13. 分页"></a>13. 分页</h3><p>确认分页插件确实把分页条件改写为数据库方言的 <code>LIMIT/OFFSET</code> 等 SQL。MyBatis 默认 <code>RowBounds</code> 不会自动改写 SQL，而是在 JDBC <code>ResultSet</code> 处理阶段跳过并限制结果；它可能让数据库和网络读取多余记录，但不应简单描述成“先把全部结果装进 Java List 后再做内存分页”。深分页优先使用稳定游标；分页 count 与数据查询的权限、过滤条件必须一致。</p>
+<h3 id="14-批量"><a href="#14-批量" class="headerlink" title="14. 批量"></a>14. 批量</h3><ul>
+<li>控制批大小和事务大小。</li>
+<li>使用 Batch Executor&#x2F;JDBC batch 前验证驱动行为。</li>
+<li>定期 flush，避免内存堆积。</li>
+<li>失败保存批次、行号和原因。</li>
+<li>任务支持断点、幂等和重跑。</li>
+<li>大批量期间监控 WAL&#x2F;redo、锁和复制延迟。</li>
+</ul>
+<h3 id="15-Nginx-请求链路"><a href="#15-Nginx-请求链路" class="headerlink" title="15. Nginx 请求链路"></a>15. Nginx 请求链路</h3><figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">Client
+ → TLS/HTTP at Nginx
+ → location/routing/rate limit
+ → upstream connection
+ → Tomcat Connector
+ → Filter/Spring MVC
+ → business/database/downstream<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>每层有独立连接、队列、超时和日志。</p>
+<h3 id="16-Nginx-基础配置思路"><a href="#16-Nginx-基础配置思路" class="headerlink" title="16. Nginx 基础配置思路"></a>16. Nginx 基础配置思路</h3><figure class="code-block" data-lang="nginx"><figcaption class="code-block__bar"><span class="code-block__lang">NGINX</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-nginx" data-language="nginx" tabindex="0"><code class="language-nginx"><span class="token directive"><span class="token keyword">upstream</span> backend</span> <span class="token punctuation">&#123;</span>
+    <span class="token directive"><span class="token keyword">least_conn</span></span><span class="token punctuation">;</span>
+    <span class="token directive"><span class="token keyword">server</span> 10.0.0.11:8080 max_fails=3 fail_timeout=10s</span><span class="token punctuation">;</span>
+    <span class="token directive"><span class="token keyword">server</span> 10.0.0.12:8080 max_fails=3 fail_timeout=10s</span><span class="token punctuation">;</span>
+    <span class="token directive"><span class="token keyword">keepalive</span> <span class="token number">64</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span>
+
+<span class="token directive"><span class="token keyword">server</span></span> <span class="token punctuation">&#123;</span>
+    <span class="token directive"><span class="token keyword">listen</span> <span class="token number">443</span> ssl</span><span class="token punctuation">;</span>
+    <span class="token directive"><span class="token keyword">client_max_body_size</span> <span class="token number">20m</span></span><span class="token punctuation">;</span>
+
+    <span class="token directive"><span class="token keyword">location</span> /api/</span> <span class="token punctuation">&#123;</span>
+        <span class="token directive"><span class="token keyword">proxy_http_version</span> 1.1</span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_set_header</span> Host <span class="token variable">$host</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_set_header</span> X-Request-ID <span class="token variable">$request_id</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_set_header</span> X-Forwarded-For <span class="token variable">$proxy_add_x_forwarded_for</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_connect_timeout</span> <span class="token number">3s</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_send_timeout</span> <span class="token number">30s</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_read_timeout</span> <span class="token number">30s</span></span><span class="token punctuation">;</span>
+        <span class="token directive"><span class="token keyword">proxy_pass</span> http://backend</span><span class="token punctuation">;</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>示例值不是生产推荐值，应按业务和下游 SLA 设定。</p>
+<h3 id="17-超时预算"><a href="#17-超时预算" class="headerlink" title="17. 超时预算"></a>17. 超时预算</h3><p>外层超时应大于内层完成&#x2F;失败所需时间，但不能无限放大：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">客户端总预算 5s
+  Nginx 4.5s
+    应用 4s
+      数据库 1s
+      下游 A 1s（最多一次有限重试）<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>多层各重试 3 次会产生指数放大。只在最了解幂等和恢复可能性的层重试。</p>
+<h3 id="18-Nginx-缓冲与上传"><a href="#18-Nginx-缓冲与上传" class="headerlink" title="18. Nginx 缓冲与上传"></a>18. Nginx 缓冲与上传</h3><ul>
+<li>请求&#x2F;响应缓冲可保护慢客户端，但会使用内存&#x2F;临时文件。</li>
+<li>流式响应、SSE 和大文件需单独配置缓冲与超时。</li>
+<li>上传设置大小限制、类型、扫描和对象存储直传策略。</li>
+<li>不要仅调大 <code>client_max_body_size</code> 而忽略应用和磁盘。</li>
+</ul>
+<h3 id="19-代理头安全"><a href="#19-代理头安全" class="headerlink" title="19. 代理头安全"></a>19. 代理头安全</h3><p>只信任受控反向代理写入的 <code>X-Forwarded-*</code>。应用直接暴露时，客户端可伪造 IP、协议和 Host。应在网络和框架层限定可信代理。</p>
+<h3 id="20-Tomcat-Connector"><a href="#20-Tomcat-Connector" class="headerlink" title="20. Tomcat Connector"></a>20. Tomcat Connector</h3><p>关键容量关系：</p>
+<figure class="code-block" data-lang="text"><figcaption class="code-block__bar"><span class="code-block__lang">TEXT</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-text" data-language="text" tabindex="0"><code class="language-text">同时请求
+ → maxThreads 可处理
+ → maxConnections 可接收连接
+ → acceptCount 操作系统队列
+ → 再超出则拒绝或超时<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<p>Tomcat 官方文档说明，当处理线程用尽后，连接可继续接收到 <code>maxConnections</code>，再由 socket 队列按 <code>acceptCount</code> 排队。</p>
+<h3 id="21-线程池与连接池"><a href="#21-线程池与连接池" class="headerlink" title="21. 线程池与连接池"></a>21. 线程池与连接池</h3><p>假设 Tomcat 400 线程、数据库连接池 40：若请求都等数据库，360 个线程只是在应用内等待。增加 Tomcat 线程会增加内存和上下文切换，不能提高数据库吞吐。</p>
+<p>容量要联合设计：</p>
+<ul>
+<li>Nginx 上游连接。</li>
+<li>Tomcat 请求线程。</li>
+<li>业务线程池。</li>
+<li>数据库连接池。</li>
+<li>下游客户端连接池。</li>
+<li>CPU、内存和下游限额。</li>
+</ul>
+<h3 id="22-502-排查"><a href="#22-502-排查" class="headerlink" title="22. 502 排查"></a>22. 502 排查</h3><p>502 表示代理未获得有效上游响应。检查：</p>
+<ol>
+<li>上游进程&#x2F;端口&#x2F;协议。</li>
+<li>连接拒绝、重置、DNS 和证书。</li>
+<li>应用崩溃、OOM 或重启。</li>
+<li>响应头无效或过大。</li>
+<li>Nginx error log 与应用日志相同时间线。</li>
+</ol>
+<h3 id="23-504-排查"><a href="#23-504-排查" class="headerlink" title="23. 504 排查"></a>23. 504 排查</h3><p>504 表示等待上游超时。拆分：</p>
+<ul>
+<li>Nginx 排队&#x2F;连接时间。</li>
+<li>Tomcat 接收与线程排队。</li>
+<li>应用业务时间。</li>
+<li>数据库连接&#x2F;SQL&#x2F;锁。</li>
+<li>下游网络和服务时间。</li>
+</ul>
+<p>调大 <code>proxy_read_timeout</code> 只会让用户等更久，除非业务本身合法需要长响应。</p>
+<h3 id="24-线程耗尽"><a href="#24-线程耗尽" class="headerlink" title="24. 线程耗尽"></a>24. 线程耗尽</h3><p>证据：活跃线程接近上限、队列&#x2F;连接增长、线程栈大量相同 WAITING&#x2F;BLOCKED、响应延迟上升。</p>
+<p>根因可能是慢 SQL、下游无超时、锁竞争、同步文件&#x2F;网络、无限重试。先限流&#x2F;熔断&#x2F;隔离，再修复阻塞源。</p>
+<h3 id="25-数据库连接池耗尽"><a href="#25-数据库连接池耗尽" class="headerlink" title="25. 数据库连接池耗尽"></a>25. 数据库连接池耗尽</h3><p>检查 active&#x2F;idle&#x2F;pending、获取连接耗时、泄漏告警、事务时长、慢 SQL 和数据库 max connections。</p>
+<p>常见原因：连接未关闭、长事务、线程池远大于连接池、数据库慢、事务中远程调用。连接池加大可能压垮数据库。</p>
+<h3 id="26-JVM-与容器排障"><a href="#26-JVM-与容器排障" class="headerlink" title="26. JVM 与容器排障"></a>26. JVM 与容器排障</h3><ul>
+<li>CPU 高：定位热点线程并映射线程栈。</li>
+<li>内存增长：GC 后占用、类直方图、堆转储引用链。</li>
+<li>Full GC：分配速率、晋升、堆设置和对象生命周期。</li>
+<li>Direct memory&#x2F;文件句柄：NIO、客户端连接和资源关闭。</li>
+<li>停顿&#x2F;无响应：死锁、锁竞争、Safepoint、外部 I&#x2F;O。</li>
+</ul>
+<p>保存现场后再重启；重启是止血，不是根因修复。</p>
+<h3 id="27-日志与-trace"><a href="#27-日志与-trace" class="headerlink" title="27. 日志与 trace"></a>27. 日志与 trace</h3><p>Nginx、应用、SQL 和下游使用同一 requestId&#x2F;traceId。访问日志记录状态、请求时间、上游地址、上游连接&#x2F;响应时间；不记录 Token、密码或完整敏感请求。</p>
+<h3 id="28-优雅停机"><a href="#28-优雅停机" class="headerlink" title="28. 优雅停机"></a>28. 优雅停机</h3><ol>
+<li>从注册中心&#x2F;负载均衡摘除实例。</li>
+<li>停止接收新流量。</li>
+<li>等待请求和关键任务完成。</li>
+<li>停止消费者拉取并提交安全水位。</li>
+<li>关闭线程池、连接池和资源。</li>
+<li>超时后有界强制退出并告警。</li>
+</ol>
+<h3 id="29-测试策略"><a href="#29-测试策略" class="headerlink" title="29. 测试策略"></a>29. 测试策略</h3><h4 id="单元测试"><a href="#单元测试" class="headerlink" title="单元测试"></a>单元测试</h4><p>领域状态、不变量、金额&#x2F;日期、异常分支。</p>
+<h4 id="集成测试"><a href="#集成测试" class="headerlink" title="集成测试"></a>集成测试</h4><p>真实数据库方言、MyBatis ResultMap、事务、约束、锁和消息。</p>
+<h4 id="功能测试"><a href="#功能测试" class="headerlink" title="功能测试"></a>功能测试</h4><p>从 API&#x2F;用户视角覆盖主流程、失败与权限。</p>
+<h4 id="性能测试"><a href="#性能测试" class="headerlink" title="性能测试"></a>性能测试</h4><p>模拟真实数据分布和慢依赖，观察各线程池、连接池、GC、数据库与错误率。</p>
+<h4 id="故障测试"><a href="#故障测试" class="headerlink" title="故障测试"></a>故障测试</h4><p>数据库超时、下游断开、消息重复、磁盘不足、实例滚动和配置错误。</p>
+<h3 id="30-生产变更"><a href="#30-生产变更" class="headerlink" title="30. 生产变更"></a>30. 生产变更</h3><ul>
+<li>配置、代码、数据库迁移和依赖版本均可追踪。</li>
+<li>DDL 评估锁、回填和回滚。</li>
+<li>先小流量&#x2F;单实例验证。</li>
+<li>观察业务成功率而不只看进程健康。</li>
+<li>回滚方案包含数据兼容，不只是旧 JAR。</li>
+</ul>
+<h3 id="31-高频面试题"><a href="#31-高频面试题" class="headerlink" title="31. 高频面试题"></a>31. 高频面试题</h3><ol>
+<li>OOAD 如何从需求得到对象和职责？</li>
+<li>MyBatis <code>$&#123;&#125;</code> 在什么情况下可用，怎样安全？</li>
+<li>ResultMap 为什么会产生 N+1 或重复行？</li>
+<li>Tomcat 线程和数据库连接池怎样匹配？</li>
+<li>502 与 504 的区别和排查路径？</li>
+<li>为什么调大超时&#x2F;线程可能让系统更差？</li>
+<li>如何证明一次生产故障已真正修复？</li>
+<li>如何测试事务、并发和失败恢复？</li>
+</ol>
+<h3 id="32-官方资料"><a href="#32-官方资料" class="headerlink" title="32. 官方资料"></a>32. 官方资料</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://mybatis.org/mybatis-3/dynamic-sql.html">MyBatis Dynamic SQL</a></li>
+<li><a target="_blank" rel="noopener" href="https://mybatis.org/mybatis-3/configuration">MyBatis Configuration</a></li>
+<li><a target="_blank" rel="noopener" href="https://mybatis.org/mybatis-3/jacoco/org.apache.ibatis.executor.resultset/DefaultResultSetHandler.java.html">MyBatis DefaultResultSetHandler 源码（RowBounds 处理位置）</a></li>
+<li><a target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html">Nginx Proxy Module</a></li>
+<li><a target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html">Nginx Upstream Module</a></li>
+<li><a target="_blank" rel="noopener" href="https://tomcat.apache.org/tomcat-10.1-doc/config/http.html">Tomcat HTTP Connector</a></li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><p>OOAD、MyBatis 和容器运维看似分散，实际上对应同一条交付链：业务规则被正确建模，SQL 被正确执行，请求在有限资源中可靠完成，出错时能定位和恢复。面试回答应把三者串成真实模块，而不是分别背概念。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/09/19/ooad-mybatis-nginx/">https://mirror18.github.io/2026/09/19/ooad-mybatis-nginx/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Java-%E4%BC%81%E4%B8%9A%E5%BC%80%E5%8F%91/">
+                                    <span class="chip bg-color">Java 企业开发</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%94%9F%E4%BA%A7%E6%8E%92%E9%9A%9C/">
+                                    <span class="chip bg-color">生产排障</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/09/19/iot-edge-sync/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-7.svg" class="responsive-img" alt="IoT 数据接入、边缘计算与边云同步">
+                        
+                        <span class="card-title">IoT 数据接入、边缘计算与边云同步</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/IoT/">
+                        <span class="chip bg-color">IoT</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%BE%B9%E4%BA%91%E5%8D%8F%E5%90%8C/">
+                        <span class="chip bg-color">边云协同</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/09/19/pbac-rpa-design/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-6.svg" class="responsive-img" alt="多维表格、PBAC 权限与 RPA 自动化设计">
+                        
+                        <span class="card-title">多维表格、PBAC 权限与 RPA 自动化设计</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-09-19
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E5%A4%9A%E7%BB%B4%E8%A1%A8%E6%A0%BC/">
+                        <span class="chip bg-color">多维表格</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9D%83%E9%99%90%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/">
+                        <span class="chip bg-color">权限与自动化</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

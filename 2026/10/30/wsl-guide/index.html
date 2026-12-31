@@ -1,0 +1,1496 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="WSL 开发环境使用指南, Mirror&#39;s blog">
+    <meta name="description" content="
+WSL2 环境的配置与日常用法速查。环境于 2026-10 搭建并逐项验证通过。适用对象：习惯 Windows + WSL 混合开发的用户。所有命令默认在 WSL 终端（zsh）里执行，除非特别说明「在 Windows 侧」。
+
+
+0. ">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>WSL 开发环境使用指南 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-2.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">WSL 开发环境使用指南</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/">
+                                <span class="chip bg-color">开发环境</span>
+                            </a>
+                        
+                            <a href="/tags/WSL/">
+                                <span class="chip bg-color">WSL</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">
+                                <span class="chip bg-color">环境配置</span>
+                            </a>
+                        
+                            <a href="/tags/zsh/">
+                                <span class="chip bg-color">zsh</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%BB%88%E7%AB%AF/">
+                                <span class="chip bg-color">终端</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E5%B7%A5%E5%85%B7/" class="post-category">
+                                工具
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-10-30
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    2.9k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    12 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <blockquote>
+<p>WSL2 环境的配置与日常用法速查。环境于 2026-10 搭建并逐项验证通过。<br>适用对象：习惯 Windows + WSL 混合开发的用户。所有命令默认在 WSL 终端（zsh）里执行，<br>除非特别说明「在 Windows 侧」。</p>
+</blockquote>
+<hr>
+<h2 id="0-这份文档解决什么"><a href="#0-这份文档解决什么" class="headerlink" title="0. 这份文档解决什么"></a>0. 这份文档解决什么</h2><p>记录 WSL2 的<strong>配置结论</strong>和<strong>日常使用方法</strong>，避免每次都要重新排查。涵盖：进入方式、文件互通、<br>starship 提示符、zsh 别名、apt、pyenv(Python)、fnm(Node)、rustup(Rust)、Go、基础 CLI 工具，<br>以及<strong>重点的 PyTorch + CUDA 使用与排错</strong>。</p>
+<hr>
+<h2 id="1-环境概览（确认用）"><a href="#1-环境概览（确认用）" class="headerlink" title="1. 环境概览（确认用）"></a>1. 环境概览（确认用）</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发行版</td>
+<td>Ubuntu 26.04.1 LTS（WSL2）</td>
+</tr>
+<tr>
+<td>内核</td>
+<td>6.6.87.2-microsoft-standard-WSL2</td>
+</tr>
+<tr>
+<td>初始化系统</td>
+<td>systemd 已作为 PID1 运行</td>
+</tr>
+<tr>
+<td>默认登录 shell</td>
+<td>zsh（<code>/usr/bin/zsh</code>）</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA GeForce RTX 4060 Laptop GPU</td>
+</tr>
+<tr>
+<td>主机 NVIDIA 驱动</td>
+<td>支持 CUDA <strong>12.7</strong>（驱动版本 12070）</td>
+</tr>
+<tr>
+<td>用户 &#x2F; 家目录</td>
+<td><code>&lt;用户名&gt;</code> &#x2F; <code>~</code></td>
+</tr>
+<tr>
+<td>默认 Python</td>
+<td>3.12.16（由 pyenv 管理，系统自带 3.14 太新不用）</td>
+</tr>
+<tr>
+<td>默认 Node</td>
+<td>v26.13.0（fnm 管理）</td>
+</tr>
+<tr>
+<td>默认 Rust</td>
+<td>cargo 1.99.1</td>
+</tr>
+<tr>
+<td>默认 Go</td>
+<td>1.23.4</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-如何进入-WSL"><a href="#2-如何进入-WSL" class="headerlink" title="2. 如何进入 WSL"></a>2. 如何进入 WSL</h2><ul>
+<li><strong>方式一（最常用）</strong>：在 Windows 终端 &#x2F; PowerShell 直接输入 <code>wsl</code> 回车。已配置默认进入家目录 <code>~</code>。</li>
+<li><strong>方式二</strong>：Windows Terminal 里新建「Ubuntu」标签页。</li>
+<li><strong>方式三</strong>：VS Code 里 <code>Ctrl+Shift+`</code>，或对项目右键「在 WSL 中打开」。</li>
+<li>以 <strong>root</strong> 身份进入（无需密码）：<code>wsl -u root</code></li>
+<li>退出：<code>exit</code> 或 <code>Ctrl+D</code></li>
+</ul>
+<hr>
+<h2 id="3-Windows-与-WSL-的文件互通（重要）"><a href="#3-Windows-与-WSL-的文件互通（重要）" class="headerlink" title="3. Windows 与 WSL 的文件互通（重要）"></a>3. Windows 与 WSL 的文件互通（重要）</h2><ul>
+<li>WSL 里访问 Windows 磁盘：<code>/mnt/c</code>（C 盘）、<code>/mnt/d</code>（D 盘）。<br>例：<code>D:\projects\foo</code> → WSL 里是 <code>/mnt/d/projects/foo</code></li>
+<li>Windows 里访问 WSL 文件：资源管理器地址栏输入 <code>\\wsl$\Ubuntu\home\&lt;你的用户名&gt;</code><br>（若发行版名不同，把 <code>Ubuntu</code> 换成实际名字；可用 <code>wsl -l -v</code> 查看）。</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>性能红线</strong>：不要在大批小文件操作（npm install、pip 装包、编译、git clone 大仓库）时<br>放在 <code>/mnt/c</code>、<code>/mnt/d</code> 下跑。它们走 DrvFS 桥接，I&#x2F;O 极慢。<br>正确做法：项目放 WSL 原生目录（如 <code>~/projects</code>），只在必要时用 <code>/mnt</code> 读写 Windows 文件。</p>
+</blockquote>
+<hr>
+<h2 id="4-终端提示符-starship"><a href="#4-终端提示符-starship" class="headerlink" title="4. 终端提示符 starship"></a>4. 终端提示符 starship</h2><ul>
+<li><p>配置文件：<code>~/.config/starship.toml</code></p>
+</li>
+<li><p>版本：<strong>starship 1.27</strong>，装在 <code>~/.local/bin</code>（免 sudo，升级重跑 install.sh）。</p>
+</li>
+<li><p>已修复问题：之前在 C 盘根目录启动 <code>wsl</code> 会报<br><code>[WARN] Scanning current directory timed out</code>。修复办法是在 starship.toml <strong>顶层</strong>加：</p>
+<figure class="code-block" data-lang="toml"><figcaption class="code-block__bar"><span class="code-block__lang">TOML</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-toml" data-language="toml" tabindex="0"><code class="language-toml"><span class="token key property">scan_timeout</span> <span class="token punctuation">=</span> <span class="token number">1000</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<blockquote>
+<p>注意：这是<strong>顶层键</strong>，不要写成 <code>[starship]</code> 表里的值（那样会报 <code>Unknown key</code>）。</p>
+</blockquote>
+</li>
+<li><p>想改主题&#x2F;模块：直接编辑该文件，新开终端即生效。</p>
+</li>
+</ul>
+<h3 id="4-1-现代化四件套（zsh-starship-环境的常用工具）"><a href="#4-1-现代化四件套（zsh-starship-环境的常用工具）" class="headerlink" title="4.1 现代化四件套（zsh + starship 环境的常用工具）"></a>4.1 现代化四件套（zsh + starship 环境的常用工具）</h3><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>版本</th>
+<th>用途</th>
+<th>速记</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>starship</td>
+<td>1.27</td>
+<td>提示符</td>
+<td>自动显示 git 分支&#x2F;状态、java&#x2F;node&#x2F;python 版本、上一条命令耗时</td>
+</tr>
+<tr>
+<td>bat</td>
+<td>—</td>
+<td>cat 替代</td>
+<td>行号+高亮；<code>bat -A</code> 显示不可见字符；git 集成显示改动标记</td>
+</tr>
+<tr>
+<td>fd</td>
+<td>—</td>
+<td>find 替代</td>
+<td><code>fd 关键字</code> 按名字搜；<code>fd -e ts</code> 按扩展名；自动忽略 .git&#x2F;node_modules</td>
+</tr>
+<tr>
+<td>ffmpeg</td>
+<td>8.0.1</td>
+<td>音视频</td>
+<td><code>ffmpeg -i in.mp4 -vf scale=1080:-1 out.mp4</code> 压制；AI 视频合成流水线核心件</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>安装方式：apt 装 bat（包名 bat，二进制 batcat，软链到 <code>~/.local/bin/bat</code>）、fd-find（二进制 fdfind，软链 fd）、ffmpeg；starship 用官方脚本装到 <code>~/.local/bin</code>。</p>
+</blockquote>
+<hr>
+<h2 id="5-Shell（zsh）别名与设置"><a href="#5-Shell（zsh）别名与设置" class="headerlink" title="5. Shell（zsh）别名与设置"></a>5. Shell（zsh）别名与设置</h2><ul>
+<li><p>配置文件：<code>~/.zshrc</code>；默认 shell 已切 zsh 5.9（root 执行 <code>chsh -s /usr/bin/zsh &lt;用户名&gt;</code>，bash 保留可回退 <code>chsh -s /bin/bash</code>）。</p>
+</li>
+<li><p>已设别名（Ubuntu 下这些工具二进制名带后缀，别名只是补 convenience）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你敲的命令</th>
+<th>实际执行</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fd</code></td>
+<td><code>fdfind</code></td>
+<td>更现代的 <code>find</code></td>
+</tr>
+<tr>
+<td><code>bat</code></td>
+<td><code>batcat</code></td>
+<td>带语法高亮的 <code>cat</code></td>
+</tr>
+</tbody></table></div>
+</li>
+<li><p><code>cat/ls/ll/la/tree</code> 五个常用命令已被别名为现代版本（bat&#x2F;eza）。</p>
+</li>
+<li><p>每次开终端会自动 <code>cd ~</code>（进入家目录）。</p>
+</li>
+<li><p>改动后生效：<code>source ~/.zshrc</code> 或开个新终端。</p>
+</li>
+</ul>
+<h3 id="5-1-zshrc-结构（自上而下）"><a href="#5-1-zshrc-结构（自上而下）" class="headerlink" title="5.1 ~&#x2F;.zshrc 结构（自上而下）"></a>5.1 ~&#x2F;.zshrc 结构（自上而下）</h3><p>PATH（<code>~/.local/bin</code>）→ 历史配置（5 万条共享历史）→ 补全（compinit + 菜单选择）→ 插件加载 → zoxide&#x2F;fzf 初始化 → 常用命令别名（cat→bat、ls&#x2F;ll&#x2F;la&#x2F;tree→eza）→ 个人 alias（自 .bashrc 迁移 16 条）→ starship 初始化 → nvm&#x2F;sdkman 初始化（终端里 node&#x2F;java&#x2F;mvn 直接可用）。</p>
+<h3 id="5-2-zsh-两大插件"><a href="#5-2-zsh-两大插件" class="headerlink" title="5.2 zsh 两大插件"></a>5.2 zsh 两大插件</h3><p>经 apt 安装并启用：</p>
+<ul>
+<li><strong>zsh-autosuggestions</strong>：灰色历史建议，按 <code>→</code> 采纳。</li>
+<li><strong>zsh-syntax-highlighting</strong>：命令实时变绿（存在）&#x2F;变红（不存在）。</li>
+</ul>
+<blockquote>
+<p>另有 zoxide（<code>z</code> 跳目录）、fzf、eza、rg、tmux 继续可用。</p>
+</blockquote>
+<hr>
+<h2 id="6-系统包管理-apt（保持官方源）"><a href="#6-系统包管理-apt（保持官方源）" class="headerlink" title="6. 系统包管理 apt（保持官方源）"></a>6. 系统包管理 apt（保持官方源）</h2><ul>
+<li>当前<strong>未更换</strong> apt 源，保持 Ubuntu 官方源（更新最稳、兼容性最好）。</li>
+<li>用法：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token operator">&lt;</span>包名<span class="token operator">></span>
+<span class="token function">sudo</span> <span class="token function">apt</span> upgrade<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure></li>
+<li>若以后要换国内源（清华&#x2F;阿里&#x2F;中科大），单独处理，不要随手改，避免破坏依赖解析。</li>
+</ul>
+<hr>
+<h2 id="7-Python-环境（pyenv）"><a href="#7-Python-环境（pyenv）" class="headerlink" title="7. Python 环境（pyenv）"></a>7. Python 环境（pyenv）</h2><p><strong>为什么用 pyenv</strong>：系统自带 Python 是 3.14.4，太新，很多预编译轮子（尤其 PyTorch CUDA 版）<br>没有对应版本。因此用 pyenv 装 3.12.16 作为默认。</p>
+<ul>
+<li>当前默认版本：3.12.16（已设为 pyenv global）。</li>
+<li>切换 &#x2F; 查看：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">pyenv versions          <span class="token comment"># 列出已装版本</span>
+pyenv <span class="token function">install</span> <span class="token number">3.12</span>.16   <span class="token comment"># 安装（已装可跳过）</span>
+pyenv global <span class="token number">3.12</span>.16    <span class="token comment"># 全局默认</span>
+pyenv <span class="token builtin class-name">local</span> <span class="token number">3.12</span>.16     <span class="token comment"># 仅当前目录及子目录生效（写入 .python-version）</span>
+pyenv shell <span class="token number">3.12</span>.16     <span class="token comment"># 仅当前 shell 会话生效</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure></li>
+<li>确认当前 python：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">which</span> python      <span class="token comment"># 应指向 ~/.pyenv/versions/3.12.16/bin/python</span>
+python <span class="token parameter variable">--version</span>  <span class="token comment"># Python 3.12.16</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure></li>
+<li>推荐每个项目建独立虚拟环境：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">python <span class="token parameter variable">-m</span> venv .venv
+<span class="token builtin class-name">source</span> .venv/bin/activate<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure></li>
+<li>pip 国内镜像（普通 PyPI 包加速；<strong>不含</strong> PyTorch 的 +cu 轮子）：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">pip config <span class="token builtin class-name">set</span> global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+<span class="token comment"># 或单次：pip install &lt;包> -i https://pypi.tuna.tsinghua.edu.cn/simple</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure></li>
+</ul>
+<hr>
+<h2 id="8-Node-js（fnm）"><a href="#8-Node-js（fnm）" class="headerlink" title="8. Node.js（fnm）"></a>8. Node.js（fnm）</h2><ul>
+<li>版本管理器：fnm。当前默认 Node v26.13.0。</li>
+<li>用法：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">fnm list            <span class="token comment"># 已装版本</span>
+fnm <span class="token function">install</span> <span class="token number">20</span>      <span class="token comment"># 装某个大版本</span>
+fnm use <span class="token number">20</span>          <span class="token comment"># 当前 shell 切到 20</span>
+fnm default <span class="token number">20</span>      <span class="token comment"># 设为默认</span>
+<span class="token function">node</span> <span class="token parameter variable">-v</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure></li>
+<li>npm 国内镜像：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token function">npm</span> config <span class="token builtin class-name">set</span> registry https://registry.npmmirror.com<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure></li>
+</ul>
+<hr>
+<h2 id="9-Rust（rustup）"><a href="#9-Rust（rustup）" class="headerlink" title="9. Rust（rustup）"></a>9. Rust（rustup）</h2><ul>
+<li>当前 cargo 1.99.1。</li>
+<li>用法：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">rustup update            <span class="token comment"># 更新工具链</span>
+rustup toolchain list    <span class="token comment"># 查看已装工具链</span>
+<span class="token function">cargo</span> new hello <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">cd</span> hello <span class="token operator">&amp;&amp;</span> <span class="token function">cargo</span> run<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure></li>
+<li>crates 国内镜像（按需）在 <code>~/.cargo/config.toml</code> 配置，此处略。</li>
+</ul>
+<hr>
+<h2 id="10-Go"><a href="#10-Go" class="headerlink" title="10. Go"></a>10. Go</h2><ul>
+<li>安装位置：<code>~/.local/go</code>（二进制 <code>~/.local/go/bin/go</code>）。</li>
+<li>已把 <code>~/.local/go/bin</code> 加入 PATH（在 <code>~/.zshrc</code>）。</li>
+<li>用法：<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">go version
+go mod init example
+go run main.go<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></figure></li>
+</ul>
+<hr>
+<h2 id="11-基础-CLI-工具清单与示例"><a href="#11-基础-CLI-工具清单与示例" class="headerlink" title="11. 基础 CLI 工具清单与示例"></a>11. 基础 CLI 工具清单与示例</h2><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>命令&#x2F;别名</th>
+<th>用途</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fd</td>
+<td><code>fd</code>（&#x3D;fdfind）</td>
+<td>快速找文件</td>
+<td><code>fd &quot;*.py&quot;</code></td>
+</tr>
+<tr>
+<td>bat</td>
+<td><code>bat</code>（&#x3D;batcat）</td>
+<td>带高亮看文件</td>
+<td><code>bat file.py</code></td>
+</tr>
+<tr>
+<td>rg</td>
+<td><code>rg</code></td>
+<td>内容搜索（ripgrep）</td>
+<td><code>rg &quot;TODO&quot;</code></td>
+</tr>
+<tr>
+<td>cmake</td>
+<td><code>cmake</code></td>
+<td>C&#x2F;C++ 构建</td>
+<td><code>cmake -B build</code></td>
+</tr>
+<tr>
+<td>pipx</td>
+<td><code>pipx</code></td>
+<td>隔离安装 Python CLI 工具</td>
+<td><code>pipx install poetry</code></td>
+</tr>
+<tr>
+<td>nvim</td>
+<td><code>nvim</code></td>
+<td>终端编辑器</td>
+<td><code>nvim file</code></td>
+</tr>
+<tr>
+<td>fastfetch</td>
+<td><code>fastfetch</code></td>
+<td>打印系统&#x2F;硬件信息</td>
+<td><code>fastfetch</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="12-PyTorch-CUDA-使用（重点，已实测）"><a href="#12-PyTorch-CUDA-使用（重点，已实测）" class="headerlink" title="12. PyTorch + CUDA 使用（重点，已实测）"></a>12. PyTorch + CUDA 使用（重点，已实测）</h2><h3 id="12-1-当前状态（已验证可用）"><a href="#12-1-当前状态（已验证可用）" class="headerlink" title="12.1 当前状态（已验证可用）"></a>12.1 当前状态（已验证可用）</h3><ul>
+<li>torch：<code>2.5.1+cu121</code>，runtime CUDA <strong>12.1</strong></li>
+<li><code>torch.cuda.is_available()</code> → <strong>True</strong></li>
+<li>设备：<code>NVIDIA GeForce RTX 4060 Laptop GPU</code>，device_count &#x3D; 1</li>
+<li>实测 FP32 8k×8k 矩阵乘 ~<strong>7.94 TFLOPS</strong>（真能算，不是「假可用」）</li>
+</ul>
+<h3 id="12-2-为什么锁-cu121-而不是更新的版本"><a href="#12-2-为什么锁-cu121-而不是更新的版本" class="headerlink" title="12.2 为什么锁 cu121 而不是更新的版本"></a>12.2 为什么锁 cu121 而不是更新的版本</h3><ul>
+<li>主机 NVIDIA 驱动只支持到 <strong>CUDA 12.7</strong>。</li>
+<li>PyTorch 的 <code>+cuXXX</code> 轮子对 CUDA 版本有要求，且<strong>驱动向下兼容</strong>：<br>cu121 &#x2F; cu124 &#x2F; cu126 都能在 12.7 驱动上跑；但 cu132 需要 CUDA 13.2，当前环境不支持，<br>会报 <code>NVIDIA driver too old (found version 12070)</code>。</li>
+<li>因此当前环境安全上限是 <strong>cu121</strong>（稳妥），cu124&#x2F;cu126 也可。</li>
+</ul>
+<h3 id="12-3-激活并使用（务必用-pyenv-的-3-12-16）"><a href="#12-3-激活并使用（务必用-pyenv-的-3-12-16）" class="headerlink" title="12.3 激活并使用（务必用 pyenv 的 3.12.16）"></a>12.3 激活并使用（务必用 pyenv 的 3.12.16）</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">pyenv shell <span class="token number">3.12</span>.16        <span class="token comment"># 或 pyenv local 3.12.16</span>
+python <span class="token parameter variable">-c</span> <span class="token string">"import torch; print(torch.cuda.is_available())"</span>   <span class="token comment"># 应输出 True</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<h3 id="12-4-安装-重装-CUDA-版-torch-的正确姿势"><a href="#12-4-安装-重装-CUDA-版-torch-的正确姿势" class="headerlink" title="12.4 安装 &#x2F; 重装 CUDA 版 torch 的正确姿势"></a>12.4 安装 &#x2F; 重装 CUDA 版 torch 的正确姿势</h3><blockquote>
+<p>⚠️ <code>+cuXXX</code> 轮子只在<strong>官方 &#x2F; 专用 whl 镜像</strong>，<strong>不在</strong>普通 PyPI 镜像<br>（如清华 <code>pypi.tuna.tsinghua.edu.cn/simple</code> 找不到这些版本，会报<br><code>Could not find a version that satisfies the requirement torch==x.x.x+cu121</code>）。<br>国内镜像（清华&#x2F;北外）对 <code>cu121</code> 路径大多返回 404，最终用<strong>官方索引</strong>最稳：</p>
+</blockquote>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">pip <span class="token function">install</span> <span class="token assign-left variable">torch</span><span class="token operator">==</span><span class="token number">2.5</span>.1+cu121 numpy <span class="token punctuation">\</span>
+  --index-url https://download.pytorch.org/whl/cu121<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<p>（官方索引下载可能较慢，但能成功；所有 <code>nvidia-cu12*</code> 依赖会一并装上。）</p>
+<h3 id="12-5-一段验证脚本（复制即用）"><a href="#12-5-一段验证脚本（复制即用）" class="headerlink" title="12.5 一段验证脚本（复制即用）"></a>12.5 一段验证脚本（复制即用）</h3><figure class="code-block" data-lang="python"><figcaption class="code-block__bar"><span class="code-block__lang">PYTHON</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-python" data-language="python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> torch
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"torch"</span><span class="token punctuation">,</span> torch<span class="token punctuation">.</span>__version__<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"cuda"</span><span class="token punctuation">,</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>is_available<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"device"</span><span class="token punctuation">,</span> torch<span class="token punctuation">.</span>cuda<span class="token punctuation">.</span>get_device_name<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+dev <span class="token operator">=</span> <span class="token string">"cuda:0"</span>
+a <span class="token operator">=</span> torch<span class="token punctuation">.</span>randn<span class="token punctuation">(</span><span class="token number">2000</span><span class="token punctuation">,</span> <span class="token number">2000</span><span class="token punctuation">,</span> device<span class="token operator">=</span>dev<span class="token punctuation">)</span>
+b <span class="token operator">=</span> torch<span class="token punctuation">.</span>randn<span class="token punctuation">(</span><span class="token number">2000</span><span class="token punctuation">,</span> <span class="token number">2000</span><span class="token punctuation">,</span> device<span class="token operator">=</span>dev<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"compute_ok"</span><span class="token punctuation">,</span> torch<span class="token punctuation">.</span>allclose<span class="token punctuation">(</span><span class="token punctuation">(</span>a @ b<span class="token punctuation">)</span><span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> a<span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span> @ b<span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> atol<span class="token operator">=</span><span class="token number">1e-3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<h3 id="12-6-显存-GPU-占用查看"><a href="#12-6-显存-GPU-占用查看" class="headerlink" title="12.6 显存 &#x2F; GPU 占用查看"></a>12.6 显存 &#x2F; GPU 占用查看</h3><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">nvidia-smi                 <span class="token comment"># Windows 和 WSL 里都能看 GPU 状态</span>
+<span class="token function">watch</span> <span class="token parameter variable">-n1</span> nvidia-smi       <span class="token comment"># 每秒刷新</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="13-从-Windows-的-Git-Bash-调用-WSL-的坑（排错用）"><a href="#13-从-Windows-的-Git-Bash-调用-WSL-的坑（排错用）" class="headerlink" title="13. 从 Windows 的 Git Bash 调用 WSL 的坑（排错用）"></a>13. 从 Windows 的 Git Bash 调用 WSL 的坑（排错用）</h2><p>在 Windows Git Bash 里写 <code>wsl -e bash -c &#39;...&#39;</code> 时有两个雷：</p>
+<ol>
+<li><strong>MSYS 路径转换</strong>：Git Bash 会把 <code>~/...</code> 这种 Unix 路径改坏<br>（解析成 Git Bash 自己的安装根，例如 <code>D:\software\workbuddy\...</code>）。<br><strong>解决</strong>：命令前加 <code>MSYS_NO_PATHCONV=1</code>。</li>
+<li><strong>变量展开</strong>：引号里的 <code>$HOME</code>、<code>$PATH</code> 会被 Windows 环境变量展开，污染脚本。<br><strong>解决</strong>：避免在引号内写这些变量；或把脚本写成文件再用 <code>wsl bash 文件</code> 执行。</li>
+</ol>
+<p>示例（正确写法）：</p>
+<figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash"><span class="token assign-left variable">MSYS_NO_PATHCONV</span><span class="token operator">=</span><span class="token number">1</span> wsl <span class="token parameter variable">-e</span> <span class="token function">bash</span> <span class="token parameter variable">-c</span> <span class="token string">'~/.pyenv/versions/3.12.16/bin/python -c "import torch; print(torch.cuda.is_available())"'</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="14-常见问题-FAQ"><a href="#14-常见问题-FAQ" class="headerlink" title="14. 常见问题 FAQ"></a>14. 常见问题 FAQ</h2><ul>
+<li><p><strong>Q：进 wsl 还报 starship <code>Scanning current directory timed out</code>？</strong><br>A：确认 <code>~/.config/starship.toml</code> 顶层有 <code>scan_timeout = 1000</code>（不是 <code>[starship]</code> 表里）。</p>
+</li>
+<li><p><strong>Q：<code>python</code> 不是 3.12？</strong><br>A：执行 <code>pyenv shell 3.12.16</code>；并确认 <code>~/.zshrc</code> 里有 pyenv 初始化块<br>（<code>export PYENV_ROOT=&quot;$HOME/.pyenv&quot;</code> + <code>eval &quot;$(pyenv init - zsh)&quot;</code>）。</p>
+</li>
+<li><p><strong>Q：torch 装了但 <code>cuda.is_available()</code> 是 False？</strong><br>A：多半装了要求更高 CUDA 的版本（如 cu132）。重装 <code>torch==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121</code>。</p>
+</li>
+<li><p><strong>Q：pip 报 <code>Could not find a version that satisfies the requirement torch==x.x.x+cu121</code>？</strong><br>A：必须加 <code>--index-url https://download.pytorch.org/whl/cu121</code>，普通 PyPI 镜像没有这些轮子。</p>
+</li>
+<li><p><strong>Q：在 <code>/mnt/c</code> 里跑 <code>npm install</code> &#x2F; 编译特别慢？</strong><br>A：把项目移到 <code>~/</code>（WSL 原生目录）再操作。</p>
+</li>
+<li><p><strong>Q：WSL 里 <code>nvidia-smi</code> 看不到 GPU？</strong><br>A：确认 Windows 侧已装 NVIDIA 驱动（含 WSL 支持的组件）；WSL2 默认直通 GPU。</p>
+</li>
+</ul>
+<hr>
+<h2 id="15-速查表（Cheat-Sheet）"><a href="#15-速查表（Cheat-Sheet）" class="headerlink" title="15. 速查表（Cheat Sheet）"></a>15. 速查表（Cheat Sheet）</h2><figure class="code-block" data-lang="bash"><figcaption class="code-block__bar"><span class="code-block__lang">SHELL</span><button type="button" class="code-block__copy" data-code-copy aria-label="复制代码" title="复制代码"><i class="fas fa-copy" aria-hidden="true"></i><span class="code-block__copy-text">复制</span></button></figcaption><pre class="line-numbers language-bash" data-language="bash" tabindex="0"><code class="language-bash">wsl                                   <span class="token comment"># 进入 WSL（默认进家目录）</span>
+wsl <span class="token parameter variable">-u</span> root                          <span class="token comment"># 以 root 进入</span>
+<span class="token builtin class-name">source</span> ~/.zshrc                      <span class="token comment"># 重新加载 shell 配置</span>
+pyenv shell <span class="token number">3.12</span>.16                  <span class="token comment"># 切 Python 版本</span>
+fnm use <span class="token number">20</span>                           <span class="token comment"># 切 Node 版本</span>
+<span class="token function">cargo</span> run                            <span class="token comment"># 跑 Rust 项目</span>
+go run main.go                       <span class="token comment"># 跑 Go 程序</span>
+fastfetch                            <span class="token comment"># 看系统/硬件信息</span>
+nvidia-smi                           <span class="token comment"># 看 GPU 状态</span>
+python <span class="token parameter variable">-c</span> <span class="token string">"import torch; print(torch.cuda.is_available())"</span>   <span class="token comment"># 验证 CUDA</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></figure>
+
+<hr>
+<h2 id="16-zsh-实用插件（2026-10-30-追加）"><a href="#16-zsh-实用插件（2026-10-30-追加）" class="headerlink" title="16. zsh 实用插件（2026-10-30 追加）"></a>16. zsh 实用插件（2026-10-30 追加）</h2><blockquote>
+<p>沿用「框架无关、手动 source」风格，插件源码在 <code>~/.zsh/plugins/</code>，统一在 <code>~/.zshrc</code> 末尾的「额外实用插件」块里加载。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>插件</th>
+<th>作用</th>
+<th>效果 &#x2F; 用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zsh-history-substring-search</td>
+<td>用 <code>↑/↓</code> 按已输入内容<strong>模糊匹配</strong>历史</td>
+<td>输入 <code>git</code> 后按 <code>↑</code> 只翻出以 git 开头的历史，比默认历史搜索好用</td>
+</tr>
+<tr>
+<td>zsh-completions</td>
+<td>补全库，让更多命令有补全</td>
+<td>fpath 已插到 <code>compinit</code> 之前，开新终端即生效</td>
+</tr>
+<tr>
+<td>zsh-autopair</td>
+<td>自动配对 &#x2F; 补全括号、引号</td>
+<td>输入 <code>(</code> 自动补 <code>)</code>，选中文本输入引号自动包裹</td>
+</tr>
+<tr>
+<td>thefuck</td>
+<td>命令打错自动纠正</td>
+<td>输完错命令后敲 <code>fuck</code>，按提示回车采纳（如 <code>puthon</code>→<code>python3</code>、<code>git sta</code>→<code>git stash</code>）</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>想再加插件：把仓库 clone 到 <code>~/.zsh/plugins/&lt;名&gt;/</code>，在 <code>~/.zshrc</code> 末尾「额外实用插件」块里 <code>source</code> 对应文件即可。</li>
+<li>thefuck 装在 pyenv 的 Python 3.12 下；其官方版用了 Python 3.12 已删除的 <code>imp</code> 模块，已打 <strong>importlib 兼容补丁</strong>（<code>~/.pyenv/versions/3.12.16/lib/python3.12/site-packages/thefuck/&#123;conf,types&#125;.py</code> 两处）。<strong>注意：重装 &#x2F; 升级 thefuck 后该补丁会被覆盖，需重打</strong>（或改用独立的 py3.11 venv 装 thefuck 以避开此问题）。</li>
+</ul>
+<hr>
+<p><em>维护提示：本文件与 WSL 家目录里的 <code>wsl-usage.md</code> 内容一致，改一处记得同步另一处。</em></p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/10/30/wsl-guide/">https://mirror18.github.io/2026/10/30/wsl-guide/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/">
+                                    <span class="chip bg-color">开发环境</span>
+                                </a>
+                            
+                                <a href="/tags/WSL/">
+                                    <span class="chip bg-color">WSL</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">
+                                    <span class="chip bg-color">环境配置</span>
+                                </a>
+                            
+                                <a href="/tags/zsh/">
+                                    <span class="chip bg-color">zsh</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%BB%88%E7%AB%AF/">
+                                    <span class="chip bg-color">终端</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/11/01/docker-middleware/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-1.svg" class="responsive-img" alt="Docker 中间件部署速查">
+                        
+                        <span class="card-title">Docker 中间件部署速查</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-11-01
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E8%BF%90%E7%BB%B4/" class="post-category">
+                                    运维
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/docker/">
+                        <span class="chip bg-color">docker</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%83%A8%E7%BD%B2/">
+                        <span class="chip bg-color">部署</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%BF%90%E7%BB%B4/">
+                        <span class="chip bg-color">运维</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6/">
+                        <span class="chip bg-color">中间件</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/10/26/my-agent-harness/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-0.svg" class="responsive-img" alt="my-agent 个人 Agent Harness 构建与实践">
+                        
+                        <span class="card-title">my-agent 个人 Agent Harness 构建与实践</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-10-26
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-%E5%B7%A5%E7%A8%8B/">
+                        <span class="chip bg-color">Agent 工程</span>
+                    </a>
+                    
+                    <a href="/tags/Pi-Agent/">
+                        <span class="chip bg-color">Pi Agent</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%B8%AA%E4%BA%BA%E5%B7%A5%E5%85%B7%E9%93%BE/">
+                        <span class="chip bg-color">个人工具链</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>

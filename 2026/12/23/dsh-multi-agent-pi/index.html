@@ -1,0 +1,1242 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="dsh-多agent能力原理与Pi落法, Mirror&#39;s blog">
+    <meta name="description" content="核心要点
+四个能力是栈：Subagents（执行原语）→ Agent Teams（治理层）→ Workflow（编程层）→ Ralph（固定配方）；subagent&amp;#x2F;subagent_fork 是 Subagents 的两个工具面">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>dsh-多agent能力原理与Pi落法 | Mirror&#39;s blog</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/dark.css" media="none" onload="if(media!='all')media='all'">
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Mirror's blog" type="application/atom+xml">
+</head>
+
+
+<body>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color nav-transparent">
+        <div id="navContainer" class="nav-wrapper container">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light brand-link">
+                    <span class="logo-mark">18</span>
+                    <span class="logo-span">MIRROR<span class="logo-num">18</span></span>
+                    <span class="logo-sub">TECH.LOG</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">01</span>
+      
+      <i class="fas fa-home"></i>
+      
+      <span class="nav-tab__label">首页</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories/%E6%9E%B6%E6%9E%84/" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">02</span>
+      
+      <i class="fas fa-sitemap"></i>
+      
+      <span class="nav-tab__label">架构</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/library" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">03</span>
+      
+      <i class="fas fa-layer-group"></i>
+      
+      <span class="nav-tab__label">知识库</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/graph" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">04</span>
+      
+      <i class="fas fa-project-diagram"></i>
+      
+      <span class="nav-tab__label">图谱</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">05</span>
+      
+      <i class="fas fa-archive"></i>
+      
+      <span class="nav-tab__label">归档</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/projects" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">06</span>
+      
+      <i class="fas fa-code-branch"></i>
+      
+      <span class="nav-tab__label">项目</span>
+    </a>
+    
+  </li>
+  
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light nav-tab">
+      <span class="nav-tab__idx">07</span>
+      
+      <i class="fas fa-user-circle"></i>
+      
+      <span class="nav-tab__label">关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="nav-item nav-item--search">
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light nav-tab nav-tab--icon">
+      <i id="searchIcon" class="fas fa-search" title="搜索"></i>
+    </a>
+  </li>
+</ul>
+
+
+        </div>
+
+        
+    </nav>
+
+</header>
+
+    
+<div id="mobile-nav" class="cyber-drawer">
+    <div class="cyber-drawer__head">
+        <button type="button" class="cyber-drawer__close" id="drawerClose" aria-label="关闭菜单"><i class="fas fa-times"></i></button>
+        <div class="cyber-drawer__brand">
+            <span class="logo-mark">18</span>
+            <div>
+                <div class="cyber-drawer__title">MIRROR<span>18</span></div>
+                <div class="cyber-drawer__sub">TECH.LOG</div>
+            </div>
+        </div>
+        <div class="cyber-drawer__status">
+            <span class="cyber-dot"></span>
+            <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="cyber-drawer__tagline">后端架构 · Agent 基础设施 · 全栈交付</div>
+    </div>
+
+    <div class="cyber-drawer__nav" role="navigation" aria-label="移动端导航">
+        <div class="cyber-drawer__label">主导航 / MENU</div>
+        <ul class="cyber-drawer__list">
+            
+            
+            
+            <li>
+                <a href="/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="cyber-drawer__name">首页</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/categories/%E6%9E%B6%E6%9E%84/" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">02</span>
+                    <i class="fas fa-sitemap"></i>
+                    <span class="cyber-drawer__name">架构</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/library" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">03</span>
+                    <i class="fas fa-layer-group"></i>
+                    <span class="cyber-drawer__name">知识库</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/graph" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">04</span>
+                    <i class="fas fa-project-diagram"></i>
+                    <span class="cyber-drawer__name">图谱</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/archives" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">05</span>
+                    <i class="fas fa-archive"></i>
+                    <span class="cyber-drawer__name">归档</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/projects" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">06</span>
+                    <i class="fas fa-code-branch"></i>
+                    <span class="cyber-drawer__name">项目</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+            
+            
+            <li>
+                <a href="/about" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">07</span>
+                    <i class="fas fa-user-circle"></i>
+                    <span class="cyber-drawer__name">关于</span>
+                    <i class="fas fa-chevron-right cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="cyber-drawer__label">外部链接 / LINKS</div>
+        <ul class="cyber-drawer__list">
+            <li>
+                <a href="https://github.com/Mirror18" target="_blank" rel="noopener" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">GH</span>
+                    <i class="fab fa-github"></i>
+                    <span class="cyber-drawer__name">GitHub</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/atom.xml" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">RSS</span>
+                    <i class="fas fa-rss"></i>
+                    <span class="cyber-drawer__name">RSS 订阅</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/node-rts/" target="_blank" class="cyber-drawer__link">
+                    <span class="cyber-drawer__idx">APP</span>
+                    <i class="fas fa-gamepad"></i>
+                    <span class="cyber-drawer__name">星核征服 · 子站</span>
+                    <i class="fas fa-external-link-alt cyber-drawer__arrow"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="cyber-drawer__foot">
+        <div class="cyber-drawer__meta">
+            <span>110 POSTS</span>
+            <span>8 CATEGORIES</span>
+        </div>
+        <div class="cyber-drawer__jp">未来へ、記録する。</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var drawer = document.getElementById('mobile-nav');
+    var trigger = document.querySelector('#headNav .button-collapse');
+    var closeBtn = document.getElementById('drawerClose');
+    if (!drawer) return;
+    // create dedicated overlay
+    document.querySelectorAll('.sidenav-overlay, .drag-target').forEach(function (el) { el.remove(); });
+    var overlay = document.createElement('div');
+    overlay.className = 'cyber-drawer-overlay';
+    document.body.appendChild(overlay);
+    function open() { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('drawer-open'); }
+    function close() { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('drawer-open'); }
+    if (trigger) trigger.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/cyber/covers/cover-3.svg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">dsh-多agent能力原理与Pi落法</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    <div class="row">
+    <div id="main-content" class="col s12 m12 l9">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/DSH/">
+                                <span class="chip bg-color">DSH</span>
+                            </a>
+                        
+                            <a href="/tags/dsh/">
+                                <span class="chip bg-color">dsh</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/">
+                                <span class="chip bg-color">多智能体</span>
+                            </a>
+                        
+                            <a href="/tags/%E4%BC%9A%E8%AF%9D%E6%A0%91/">
+                                <span class="chip bg-color">会话树</span>
+                            </a>
+                        
+                            <a href="/tags/agent-teams/">
+                                <span class="chip bg-color">agent-teams</span>
+                            </a>
+                        
+                            <a href="/tags/workflow/">
+                                <span class="chip bg-color">workflow</span>
+                            </a>
+                        
+                            <a href="/tags/ralph/">
+                                <span class="chip bg-color">ralph</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                架构
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-23
+                </div>
+                
+
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
+                    2026-12-31
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    2.8k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    11 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><ul>
+<li>四个能力是栈：Subagents（执行原语）→ Agent Teams（治理层）→ Workflow（编程层）→ Ralph（固定配方）；<code>subagent</code>&#x2F;<code>subagent_fork</code> 是 Subagents 的两个工具面，不是两个能力。</li>
+<li>共同底座：多智能体&#x3D;普通工具调用；父子是会话树、子代理是独立 Session；持久状态在 Session 日志，内存只是驻留；共享工作区、无 worktree，<code>writeScopes</code> 只是建议。</li>
+<li>spawn 零父对话；fork 只带父到最后一个 <code>turn/end</code> 的已完成轮次前缀（在飞 turn 永不进入）。普通失败→<code>null</code>，超限&#x2F;误用&#x2F;基础设施→fatal；<code>maxActiveSubagents=8</code> 满即 <code>ACTIVATION_LIMIT_REACHED</code>，<code>maxDepth=1</code>。</li>
+<li>Team 是 root Session 日志上的任务板；内核 <code>defaultEnabled</code> 默认 <code>false</code>，<strong>当前环境 web profile <code>defaultEnabled: true</code>、<code>maxTasks: 256</code></strong>。</li>
+<li>Pi 1.11.0 原生无子代理&#x2F;goal；已装 <code>pi-sessions</code> 0.26.0 关闭 subagents&#x2F;handoff&#x2F;messaging（只留 search&#x2F;recall&#x2F;hooks），其子代理是 fresh+LLM 蒸馏而非 fork；<code>pi-subagents@0.91.0</code>、<code>@tintinweb/pi-subagents@0.27.0</code> 未实测。工具选用&#x2F;治理见 dsh-多agent与编排。</li>
+</ul>
+<h2 id="详细内容"><a href="#详细内容" class="headerlink" title="详细内容"></a>详细内容</h2><h3 id="1-四层栈与共同设计哲学"><a href="#1-四层栈与共同设计哲学" class="headerlink" title="1. 四层栈与共同设计哲学"></a>1. 四层栈与共同设计哲学</h3><div class="table-wrap table-wrap--wide"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>能力</th>
+<th>模型可见入口</th>
+<th>运行时底座</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 执行原语</td>
+<td>Subagents</td>
+<td><code>subagent</code>&#x2F;<code>subagent_fork</code> + 控制工具</td>
+<td><code>ctx.subagents</code> + 子 Session 日志</td>
+</tr>
+<tr>
+<td>② 治理层</td>
+<td>Agent Teams</td>
+<td><code>team_task_*</code> + <code>team:policy</code></td>
+<td>root 日志 <code>team/task</code> + <code>agentTeam</code> 投影</td>
+</tr>
+<tr>
+<td>③ 编程层</td>
+<td>Workflow</td>
+<td><code>workflow(&#123;meta,script,args?,run_in_background?&#125;)</code></td>
+<td><code>ctx.workflowEngine</code> + <code>dsh-workflow-ptc</code></td>
+</tr>
+<tr>
+<td>④ 固定配方</td>
+<td>Ralph</td>
+<td><code>ralph(&#123;objective,maxRounds?&#125;)</code></td>
+<td>固定脚本 + 隔离 workflow-ptc + spawn</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>只有 Subagents 起子 Session；Workflow&#x2F;Ralph 调 <code>ctx.subagents.startActivation()</code>；Teams 不碰执行；成员用普通 <code>subagent</code>&#x2F;<code>subagent_fork</code> 创建（返回名字即 <code>owner</code>）；旧 team 专属消息工具已移除。</li>
+<li>共同哲学：模型只见少量工具+提示，启动&#x2F;排队&#x2F;消息&#x2F;持久化&#x2F;取消在运行时；状态在日志、投影重放；默认共享 cwd、无 worktree；两档失败；容量&#x2F;深度硬上限不排队。</li>
+</ul>
+<h3 id="2-Subagents：执行原语"><a href="#2-Subagents：执行原语" class="headerlink" title="2. Subagents：执行原语"></a>2. Subagents：执行原语</h3><ul>
+<li><strong>工具面</strong>：<code>subagent</code>（spawn，看不到本对话）返回 <code>started subagent &lt;name&gt;</code> 即结束、不等待，完成通知进父会话；<code>subagent_fork</code>（看不到当前 in-flight turn）。<code>send_message</code> 运行中&#x3D;steer、空闲唤醒新回合；<code>list_agents</code> root 为 <code>lead</code>、后代路径名；<code>wait_agent</code> 只等调用者自己 inbox。fork 不开放模型选择。</li>
+<li><strong>服务&#x2F;种子</strong>：<code>ctx.subagents</code> 是命名 provider 注册表；<code>startActivation</code> 校验 provider&#x2F;能力&#x2F;深度&#x2F;父 Agent 是活实例，本地有 <code>prepareContinuable()</code> 交 <code>SubagentManager</code> 起子 Agent，否则外部 <code>start()</code>；当前环境只有进程内 spawn&#x2F;fork。spawn 返回 <code>&#123;&#125;</code>、<code>inheritsParentContext=false</code>；fork 用 <code>completedTurnPrefix</code> 取父日志 seq 0 到最后一个 <code>turn/end</code> 的平衡前缀作 seed，只抓一次写子日志。</li>
+<li><strong>调用&#x2F;交付</strong>：占名→深度→路由→权限&#x2F;描述符快照→cwd→子锁内 <code>ctx.agents.create</code>（子 Session；仅显式 preset 写 <code>agent-preset/selected</code>）→初始 prompt 入子 inbox→父写 <code>subagent/catalog</code> v3→回执。子结束→等 idle→捕获最终文本&#x2F;structured&#x2F;stopReason→释放句柄与容量槽→<code>delivery:&#39;parent&#39;</code> 生成 <code>subagent-settled</code> user 消息→发 <code>subagent/end</code>；<code>delivery:&#39;caller&#39;</code>（Workflow&#x2F;Ralph）不发通知、交调用方 await。</li>
+<li><strong>继承&#x2F;持久</strong>：默认沿用父 preset&#x2F;人格（spawn 可独立 preset，fork 不行）；模型路由取父最新已记录请求；cwd 默认父当前目录；深度写 header。父 catalog+子 descriptor+header；<code>send_message</code> 恢复已结束子代理只恢复目标、要求 root 在线、<code>sessionPersistence</code>+<code>sessionQuery</code>；限制 <code>maxActiveSubagents=8</code>、<code>maxDepth=1</code>。</li>
+</ul>
+<h3 id="3-Agent-Teams：治理层"><a href="#3-Agent-Teams：治理层" class="headerlink" title="3. Agent Teams：治理层"></a>3. Agent Teams：治理层</h3><ul>
+<li><strong>定义&#x2F;开关</strong>：root Session 日志上的任务板，<code>TeamId=root Session id</code>；成员资格&#x3D;<code>subagents.rootOf(caller)</code>+catalog。<code>team/mode &#123;enabled&#125;</code> 追加 root 日志并 flush；只有 root 能改（<code>TEAM_LEAD_REQUIRED</code>）；子级读活着的 root 模式。<strong>内核 <code>defaultEnabled</code> 默认 <code>false</code>；当前环境 web profile <code>defaultEnabled: true</code>、<code>maxTasks: 256</code></strong>。</li>
+<li><strong>四工具</strong>：<code>team_task_create</code>、<code>team_task_list</code>（≤100&#x2F;默认 50）、<code>team_task_get</code>（含墓碑）、<code>team_task_update(task_id,expected_revision,action,...)</code>（<code>claim|release|edit|set_dependencies|complete|reopen|reassign|delete</code>）。</li>
+<li><strong>数据&#x2F;CAS</strong>：快照 <code>&#123;id(task-N), revision, subject, description, status(pending|in_progress|completed|deleted), ownerId?, ownerName?, blockedBy[], writeScopes[]&#125;</code>；删除是墓碑（get 可见、list 不可见、不占 <code>maxTasks</code>、id 不复用）。<code>TeamJournal.transact</code> 按 root 串 Promise；更新要 <code>expected_revision</code>，冲突 <code>TEAM_TASK_STALE_REVISION</code>，提交 revision+1；每次 append <code>team/task</code> v2 到 root 日志并 flush；失败抛 <code>TEAM_TASK_PERSISTENCE_UNCONFIRMED</code>。</li>
+<li><strong>授权&#x2F;DAG</strong>：<code>lead=caller===root</code>；owner&#x2F;Lead 可改自己任务；只有 Lead 能 reassign；<code>claim</code> 要无人拥有+pending+所有 blocker completed；<code>complete</code> 只要求 <code>in_progress</code>。DAG 整板校验拒绝自阻&#x2F;重复&#x2F;缺失&#x2F;环；<code>ready</code> 需 pending 且 blocker 全完成；<strong>就绪不会自动分配、唤醒或启动任何人</strong>。</li>
+<li><strong>writeScopes&#x2F;消息</strong>：路径前缀去重；与另一 <code>in_progress</code> 重叠给 <code>writeScopeWarnings</code>，<strong>不阻止 claim&#x2F;edit、不是锁、不授权写入</strong>；无 worktree&#x2F;文件锁。任务变更不结束 <code>wait_agent</code>、不写 inbox、不启动空闲 Agent，要行动用 <code>send_message</code>；无自动释放 owner。全部在 root 日志（<code>team/task</code> v2、<code>team/mode</code>、<code>agentTeam</code> 投影 v7）。</li>
+</ul>
+<h3 id="4-Workflow：编程层"><a href="#4-Workflow：编程层" class="headerlink" title="4. Workflow：编程层"></a>4. Workflow：编程层</h3><ul>
+<li><strong>工具</strong>：<code>workflow(&#123;meta,script,args?,run_in_background?&#125;)</code>；<code>meta</code> 纯 JSON（<code>name</code>&#x2F;<code>description</code> 必填，<code>whenToUse</code>&#x2F;<code>phases</code> 可选）；<code>args</code> 原样作脚本全局；<code>script</code> 是<strong>纯 JS 脚本体</strong>（不是 TS、不含 <code>export const meta</code>），可顶层 <code>await</code>、<code>return &lt;JSON 值&gt;</code>。前台返回 result，后台返回 <code>&#123;jobId,runId&#125;</code> 并注册为 <code>kind:&#39;workflow&#39;</code> owned job；非 completed 一律 <code>isError</code>。</li>
+<li><strong>脚本全局</strong>六个：<code>agent(prompt,opts?)</code>、<code>parallel(thunks)</code>、<code>pipeline(items,...stages)</code>、<code>phase(title)</code>、<code>log(message)</code>、<code>args</code>；无 console&#x2F;定时器&#x2F;process&#x2F;require&#x2F;fetch。</li>
+<li><strong><code>agent()</code></strong>：<code>opts</code> 仅 <code>label/phase/provider/model/schema</code>；先占并发槽（FIFO），再以调用方 Agent 为 <code>parent</code>、<code>delivery:&#39;caller&#39;</code> 调 <code>ctx.subagents.startActivation</code>；无 schema 返回最终文本（无文本 <code>&#39;&#39;</code>），有 schema 返回 <code>structured_output</code> 校验对象，子代理非 completed 或未提交结构化结果→<code>null</code>；基础设施故障→fatal。<code>parallel</code> 是屏障，普通 thunk 抛错变 <code>null</code>；<code>pipeline</code> 每 item 独立 stage 链、跨 item 无屏障，stage 抛错让该 item 变 <code>null</code> 并跳过剩余；fatal <code>WorkflowError</code> 都重抛终止脚本。<code>result</code> 永不 reject；取消立即 abort PTC 进程。</li>
+<li><strong>引擎&#x2F;沙箱</strong>：<code>dsh-workflow</code> 只定义 seam（<code>ctx.workflowEngine</code>、类型、事件、错误码）；唯一执行引擎 <code>dsh-workflow-ptc</code>，把自包含 guest 程序交给共享 Node PTC 运行时：受管 Node 进程 + <code>node:vm</code> 裸上下文。<strong>VM 不是安全边界</strong>；真正约束是 PTC 子进程 + 调用 Session 的 OS 文件策略；网络不受文件策略限制。</li>
+<li><strong>资源&#x2F;持久</strong>：默认 <code>maxConcurrentAgents: 0 → 自动</code>（<code>min(16, max(1, cores-2))</code>）、<code>maxTotalAgents: 1000</code>、<code>maxItemsPerCall: 4096</code>、<code>syncTimeoutMs: 5000</code>；无整体时间&#x2F;token&#x2F;费用预算。默认 <code>maxActiveSubagents=8</code> 可能先于 Workflow 并发上限触发 <code>ACTIVATION_LIMIT_REACHED</code>（fatal <code>AGENT_START</code>）。只有顶层调用写 <code>tool-workflow/run-start|agent-start|agent-end|run-end</code> 四个 log-only 事件；<code>phase/log</code> 不落盘；无 journal&#x2F;恢复，重启不能续跑。</li>
+</ul>
+<h3 id="5-Ralph：固定配方"><a href="#5-Ralph：固定配方" class="headerlink" title="5. Ralph：固定配方"></a>5. Ralph：固定配方</h3><ul>
+<li><strong>接口&#x2F;配置</strong>：<code>ralph(&#123;objective,maxRounds?&#125;)</code>；模型只给数据，不能改循环、provider 路由、报告 schema、交接校验。<code>subagentProvider</code> 默认 <code>spawn</code>；<code>maxRounds</code> 默认 256（也是覆盖上限）；<code>maxHandoffChars</code> 16384；<code>maxResultChars</code> 16384。</li>
+<li><strong>消费者&#x2F;上限</strong>：<code>ctx.workflowEngine</code> 的普通消费者，固定 <code>RALPH_SCRIPT</code>+<code>RALPH_META</code>，<code>subagentProvider</code> 经 <code>WorkflowStartRequest.subagentProvider</code> 传给引擎，<code>maxTotalAgents: maxRounds</code>，前台阻塞直到整个 run 结算。<code>dsh-experimental-ralph-bundle</code> 用 <code>isolate:&#123;workflowEngine:true&#125;</code> 挂自己的引擎；bundle 配 <code>maxRounds:64</code>，当前环境 web profile 覆盖为 16——当前环境 ceiling&#x3D;16（工具默认 256→bundle 64→profile 16）。</li>
+<li><strong>fresh 强制&#x2F;输入</strong>：启动前要求 provider 已注册、<code>capabilities.outputSchema===true</code>、<code>inheritsParentContext===false</code>（fork 被拒）；spawn 返回空 seed；每轮都是新 <code>startActivation</code>&#x2F;新 childId&#x2F;新空 Session；轮间只把 <code>previous</code> 报告 JSON 拼进下一轮 prompt。一轮输入&#x3D;身份声明（fresh worker，不收父对话&#x2F;先前子会话，不要调 ralph）+ 不可变 objective + <code>round of maxRounds</code> + 共享工作区是长期记忆与真源 + 上一份 handoff + 报告规则。</li>
+<li><strong>报告 schema</strong>：<code>&#123;status: continue|complete|blocked, summary, evidence[], nextSteps[], blocker&#125;</code>，对象根，required 全字段，<code>additionalProperties:false</code>；<code>validateReport</code> 与 <code>readReport</code> 双重校验，长度 <code>≤ maxHandoffChars</code>；非法&#x2F;超长让整个 workflow 失败，不截断、不当成 budget-limited。</li>
+<li><strong>终止&#x2F;边界</strong>：worker 报 <code>complete</code>&#x2F;<code>blocked</code> → 返回并渲染 <code>Ralph worker reported …</code>；轮次耗尽 → <code>budget-limited</code>；某轮 <code>agent()</code> 返回 <code>null</code> → <code>round-failed</code> 工具错误；完成&#x2F;阻塞是 worker 自述，只有结构&#x2F;长度&#x2F;状态自洽校验，无独立 evaluator；无 job&#x2F;后台&#x2F;恢复检查点；无 worktree；无 token&#x2F;时间预算；每轮一个子代理、轮内不扇出；递归 Ralph 无结构性禁止。</li>
+</ul>
+<h3 id="6-Pi-侧现状与落法"><a href="#6-Pi-侧现状与落法" class="headerlink" title="6. Pi 侧现状与落法"></a>6. Pi 侧现状与落法</h3><ul>
+<li><strong>现状</strong>（Pi 1.11.0；已装 pi-model-cycler 1.0.1、pi-sessions 0.26.0、pi-hermes-memory 0.14.2）：原生有 SDK、CLI、扩展 API、codemode（QuickJS）与会话树 JSONL v3。<strong>Pi 原生无内置子代理&#x2F;团队&#x2F;编排器&#x2F;Ralph、无 goal、无 worktree，也没有给脚本直接调的“父 Agent 句柄”</strong>。</li>
+<li><strong>当前 <code>pi-sessions</code> 0.26.0</strong>：<code>settings.json</code> 关闭 <code>autoTitle/subagents/handoff/messaging</code>，只留 <code>search/recall/hooks</code>——子代理&#x2F;handoff 当前不可用。按 0.25.2 源码（0.26.0 未复核）：<code>subagent_launch</code> <strong>不是 fork</strong>——<code>SessionManager.create</code> 建空会话，在 detached tmux 窗口跑交互式 TUI <code>pi</code> 进程，由一次抽取 LLM 调用生成 handoff 拼首条 prompt。是 <strong>fresh + LLM 蒸馏</strong>，不继承父完整对话&#x2F;工具结果&#x2F;首轮缓存；依赖 tmux&#x2F;Herdr；无并发上限、递归深度默认 2、<code>--approve</code> 自动信任目标目录。</li>
+<li><strong>生态包（均未在当前环境安装&#x2F;实测）</strong>：<code>pi-subagents@0.91.0</code>（Pi ≥1.2）有 <code>context:&quot;fork&quot;</code> 真 fork、<code>worktree</code>、外部 CLI、受限 Node 进程 workflow；<code>@tintinweb/pi-subagents@0.27.0</code>（Pi ≥1.1）全部 in-process SDK，<code>inherit_context</code> 只是父对话文本摘要前置、<strong>不是会话树 fork</strong>，workflow 用 <code>node:vm</code>（不是安全边界）；<code>pi-goal-x@0.39.2</code> 的 <code>/goal</code> 不是 Ralph。团队&#x2F;任务板类无成熟整包。</li>
+<li><strong>落法</strong>：<strong>四个都能搞，但没有一个能靠 Pi 原生配置直接得到。</strong> Subagents：轻量继续 <code>pi-sessions</code>（需建 <code>~/.pi/agent/agents/*.md</code> profile、关掉重复子代理），要真 fork&#x2F;续聊&#x2F;worktree&#x2F;外部 CLI 装 <code>pi-subagents@0.91.0</code>，<strong>二者二选一且别和 pi-sessions 子代理同开</strong>。Agent Teams：无成熟整包，需自写薄扩展（任务板+CAS 锁+就绪 DAG+成员消息；<code>writeScopes</code> 建议级，Bash 拦不住→真隔离靠 worktree&#x2F;容器）。Workflow：现成包最接近（<code>@tintinweb</code> 的 <code>SubagentWorkflow</code> 最像 DSH）。Ralph：最容易，自写 ≤200 行循环器（每轮 <code>spawn(&quot;pi&quot;, [&quot;--mode&quot;,&quot;json&quot;,&quot;-p&quot;,&quot;--no-session&quot;,&quot;--tools&quot;,...])</code> 或 SDK <code>inMemory</code> 新会话；<code>--no-session</code> 是最硬 fresh）。</li>
+<li><strong>路线</strong>：A 不装新包（<code>pi-sessions</code> 搜索&#x2F;recall&#x2F;hooks+自写 Ralph+薄任务板，限制无真 fork&#x2F;worktree、依赖 tmux）；B 装 <code>pi-subagents@0.91.0</code> 或 <code>@tintinweb</code>（二选一、关 pi-sessions 子代理）+自写任务板+Ralph（装前审码+锁版本+headless 验证）。不建议同时装两个子代理包、把 <code>pi-goal-x</code> 当 Ralph、把 <code>node:vm</code>&#x2F;QuickJS 当安全边界。</li>
+</ul>
+<h2 id="个人思考与应用场景"><a href="#个人思考与应用场景" class="headerlink" title="个人思考与应用场景"></a>个人思考与应用场景</h2><ul>
+<li>四层栈把「多智能体」拆成可独立替换的机制：执行原语（会话树+provider）、治理（任务板 CAS）、编程（VM 里的 JS）、配方（固定脚本）各管一段；自写 Pi 版也应按这个顺序补。</li>
+<li>Team 的边界最能说明取舍：它只给共享任务板与授权，不创建成员、不发送消息、不唤醒 Agent——所有让队友行动的动作都必须显式 <code>send_message</code>。</li>
+<li>对 Pi 落法：先用 <code>pi-sessions</code> 现有 search&#x2F;recall&#x2F;hooks + 自写 Ralph 与薄任务板验证原理，再决定是否引入 <code>pi-subagents</code>；fork 与 worktree 是真隔离&#x2F;前缀复用的关键。</li>
+<li>适用边界：机制以 DSH 0.2.2-rc.5 源码为准；Pi 生态包未实测，版本&#x2F;API 可能已变。</li>
+</ul>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">mirror</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="https://mirror18.github.io/2026/12/23/dsh-multi-agent-pi/">https://mirror18.github.io/2026/12/23/dsh-multi-agent-pi/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">mirror</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/DSH/">
+                                    <span class="chip bg-color">DSH</span>
+                                </a>
+                            
+                                <a href="/tags/dsh/">
+                                    <span class="chip bg-color">dsh</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/">
+                                    <span class="chip bg-color">多智能体</span>
+                                </a>
+                            
+                                <a href="/tags/%E4%BC%9A%E8%AF%9D%E6%A0%91/">
+                                    <span class="chip bg-color">会话树</span>
+                                </a>
+                            
+                                <a href="/tags/agent-teams/">
+                                    <span class="chip bg-color">agent-teams</span>
+                                </a>
+                            
+                                <a href="/tags/workflow/">
+                                    <span class="chip bg-color">workflow</span>
+                                </a>
+                            
+                                <a href="/tags/ralph/">
+                                    <span class="chip bg-color">ralph</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="twitter,facebook,google,qq,qzone,wechat,weibo,douban,linkedin" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/23/dsh-architecture-deep-dive/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-7.svg" class="responsive-img" alt="dsh-架构深潜-从Cordis到AgentLoop">
+                        
+                        <span class="card-title">dsh-架构深潜-从Cordis到AgentLoop</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-23
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/Cordis/">
+                        <span class="chip bg-color">Cordis</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%BA%8B%E4%BB%B6%E6%97%A5%E5%BF%97/">
+                        <span class="chip bg-color">事件日志</span>
+                    </a>
+                    
+                    <a href="/tags/AgentLoop/">
+                        <span class="chip bg-color">AgentLoop</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%83%BD%E5%8A%9Bseam/">
+                        <span class="chip bg-color">能力seam</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9E%B6%E6%9E%84/">
+                        <span class="chip bg-color">架构</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/23/dsh-presets/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/cyber/covers/cover-4.svg" class="responsive-img" alt="dsh-四个内置预设模式">
+                        
+                        <span class="card-title">dsh-四个内置预设模式</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-23
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E6%9E%B6%E6%9E%84/" class="post-category">
+                                    架构
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/DSH/">
+                        <span class="chip bg-color">DSH</span>
+                    </a>
+                    
+                    <a href="/tags/dsh/">
+                        <span class="chip bg-color">dsh</span>
+                    </a>
+                    
+                    <a href="/tags/Agent%E9%A2%84%E8%AE%BE/">
+                        <span class="chip bg-color">Agent预设</span>
+                    </a>
+                    
+                    <a href="/tags/PTC/">
+                        <span class="chip bg-color">PTC</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9E%81%E7%AE%80%E6%A8%A1%E5%BC%8F/">
+                        <span class="chip bg-color">极简模式</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%88%9B%E9%80%A0%E6%A8%A1%E5%BC%8F/">
+                        <span class="chip bg-color">创造模式</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8F%92%E4%BB%B6%E7%BB%84%E5%90%88/">
+                        <span class="chip bg-color">插件组合</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+
+
+    </div>
+    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
+        <div class="toc-widget card" style="background-color: white;">
+            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
+            <div id="toc-content"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            if ($tocAside.hasClass(expandedClass)) {
+                $tocAside.removeClass(expandedClass).hide();
+                $mainContent.removeClass('l9');
+            } else {
+                $tocAside.addClass(expandedClass).show();
+                $mainContent.addClass('l9');
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+
+
+
+    <footer class="page-footer bg-color">
+    
+
+    <div class="container row center-align"
+         style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2024-2026</span>
+            
+            <a href="/about" target="_blank">mirror</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+                <span id="translate">|&nbsp;繁/简：</span><a id="translateLink" href="javascript:translatePage();">繁</a>
+            
+            <br>
+            
+                &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                        class="white-color">424.8k</span>
+            
+            
+            
+                
+            
+            
+                <span id="busuanzi_container_site_pv">
+                &nbsp;|&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;
+                    <span id="busuanzi_value_site_pv" class="white-color"></span>
+            </span>
+            
+            
+                <span id="busuanzi_container_site_uv">
+                &nbsp;|&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;
+                    <span id="busuanzi_value_site_uv" class="white-color"></span>
+            </span>
+            
+            <br>
+
+            <!-- 运行天数提醒. -->
+            
+                <span id="sitetime"> Loading ...</span>
+                <script>
+                    var calcSiteTime = function () {
+                        var seconds = 1000;
+                        var minutes = seconds * 60;
+                        var hours = minutes * 60;
+                        var days = hours * 24;
+                        var years = days * 365;
+                        var today = new Date();
+                        var startYear = "2024";
+                        var startMonth = "7";
+                        var startDate = "2";
+                        var startHour = "0";
+                        var startMinute = "0";
+                        var startSecond = "0";
+                        var todayYear = today.getFullYear();
+                        var todayMonth = today.getMonth() + 1;
+                        var todayDate = today.getDate();
+                        var todayHour = today.getHours();
+                        var todayMinute = today.getMinutes();
+                        var todaySecond = today.getSeconds();
+                        var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                        var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                        var diff = t2 - t1;
+                        var diffYears = Math.floor(diff / years);
+                        var diffDays = Math.floor((diff / days) - diffYears * 365);
+
+                        // 区分是否有年份.
+                        var language = 'zh-CN';
+                        if (startYear === String(todayYear)) {
+                            document.getElementById("year").innerHTML = todayYear;
+                            var daysTip = 'This site has been running for ' + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                daysTip = '本站已运行 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                daysTip = '本站已運行 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = daysTip;
+                        } else {
+                            document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                            var yearsAndDaysTip = 'This site has been running for ' + diffYears + ' years and '
+                                + diffDays + ' days';
+                            if (language === 'zh-CN') {
+                                yearsAndDaysTip = '本站已运行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            } else if (language === 'zh-HK') {
+                                yearsAndDaysTip = '本站已運行 ' + diffYears + ' 年 ' + diffDays + ' 天';
+                            }
+                            document.getElementById("sitetime").innerHTML = yearsAndDaysTip;
+                        }
+                    }
+
+                    calcSiteTime();
+                </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Mirror18" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+    <script src="/js/cyber-code.js" defer></script>
+
+    
+
+    
+        <script type="text/javascript" src="/js/tw_cn.js"></script>
+        <script type="text/javascript">
+          var defaultEncoding = 2; //网站编写字体是否繁体，1-繁体，2-简体
+          var translateDelay = 0; //延迟时间,若不在前, 要设定延迟翻译时间, 如100表示100ms,默认为0
+          var cookieDomain = "https://mirror18.github.io"; //Cookie地址, 一定要设定, 通常为你的网址
+          var msgToTraditionalChinese = "繁"; //此处可以更改为你想要显示的文字
+          var msgToSimplifiedChinese = "简"; //同上，但两处均不建议更改
+          var translateButtonId = "translateLink"; //默认互换id
+          translateInitilization();
+        </script>
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+</body>
+
+</html>
